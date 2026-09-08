@@ -76,28 +76,19 @@ section{padding:52px 0}
 .tag.navy{color:var(--navy);background:#e6eef7}
 .meta{font-size:11.5px;color:#93a8bc;display:flex;gap:10px}
 
-/* Khuyến nghị giao dịch (thẻ tín hiệu) */
-.signal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.signal-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;transition:.15s}
-.signal-card:hover{box-shadow:0 10px 30px rgba(18,58,99,.1)}
-.signal-card.demo::after{content:"DỮ LIỆU MẪU";position:absolute;top:16px;right:16px;background:#fef3e2;color:#b45309;font-size:10px;font-weight:800;letter-spacing:.5px;padding:4px 10px;border-radius:99px}
-.signal-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.signal-pair{display:flex;align-items:center;gap:12px}
-.signal-avatar{width:48px;height:48px;border-radius:12px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
-.signal-name{font-size:18px;font-weight:800;color:var(--navy)}
-.signal-time{font-size:11.5px;color:#93a8bc;margin-top:1px}
-.sig-badge{padding:5px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.3px;display:inline-flex;align-items:center;gap:5px;text-transform:uppercase}
-.sig-badge.buy{background:#e8f7ee;color:#15803d}
-.sig-badge.sell{background:#fdecec;color:var(--red)}
-.sig-badge.status-success{background:#e8f7ee;color:#15803d}
-.sig-badge.status-danger{background:#fdecec;color:var(--red)}
-.sig-badge.status-neutral{background:#f2f8fd;color:var(--muted)}
-.signal-tags{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.signal-divider{border-top:1px solid var(--line);margin:18px 0 14px}
-.signal-row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;padding:6px 0}
-.signal-row .label{color:var(--muted)}
-.signal-row .val{font-weight:700;color:var(--navy)}
+/* Ghi chú dạng cảnh báo (dùng ở trang bảng ký quỹ) */
 .signal-footnote{margin-top:18px;font-size:12.5px;color:var(--muted);background:#fef8ec;border:1px solid #f3e3bd;border-radius:10px;padding:12px 16px;line-height:1.6}
+
+/* Tin tức nổi bật */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.news-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.15s}
+.news-card:hover{box-shadow:0 10px 30px rgba(18,58,99,.1)}
+.news-thumb{width:100%;aspect-ratio:16/9;background-color:#f2f8fd;background-size:cover;background-position:center}
+.news-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px}
+.news-meta{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#93a8bc}
+.news-body h3{font-size:14.5px;font-weight:700;color:var(--navy);line-height:1.45}
+.news-card:hover h3{color:var(--red)}
+.news-grid .loading,.news-grid .error{color:var(--muted);font-size:13.5px;padding:6px 2px}
 
 /* Bảng ký quỹ */
 .margin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin-bottom:16px}
@@ -274,7 +265,7 @@ footer{margin-top:60px;background:var(--navy-deep);color:#9fbbd4;padding:44px 0 
 @media(max-width:600px){
   .hero h1{font-size:24px}
   .logo-img{width:58px}
-  .signal-grid{grid-template-columns:1fr}
+  .news-grid{grid-template-columns:1fr}
   .sec-head{flex-direction:column;align-items:flex-start;gap:8px}
   .sec-head h2{font-size:22px}
   .cta h2{font-size:20px}

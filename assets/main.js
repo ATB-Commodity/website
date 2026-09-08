@@ -70,59 +70,6 @@ function parseDate(d){
   return new Date(yyyy,mm-1,dd);
 }
 
-/* ===== TRANG CHỦ: RENDER "KHUYẾN NGHỊ GIAO DỊCH" (tín hiệu TradingView qua Make.com) ===== */
-// Dán Sheet ID vào đây sau khi tạo Google Sheet (đoạn giữa /d/ và /edit trên URL).
-// Chưa cấu hình (để nguyên placeholder) thì site tự hiện dữ liệu mẫu có nhãn "DỮ LIỆU MẪU".
-const SIGNALS_SHEET_ID = "146SPjk_Oa1aWCLUJZh2NqGpjarNIL9ZegUB4DELrKcY";
-const SIGNALS_SHEET_NAME = "Sheet1";
-const SIGNALS_MAX_COUNT = 6; // chỉ hiện N lệnh mới nhất trên trang chủ
-
-// Đúng 9 trường webhook TradingView gửi qua Make.com: action, tradeType,
-// ticker, entry, price, sl, tp1, tp2, tp3 — cột "Time" là tùy chọn (Make.com
-// có thể tự điền thời gian khi ghi vào Sheet).
-const DEMO_SIGNALS = [
-  { ticker: "SOYOILU2026", time: "", action: "SELL", tradeType: "", entry: "", price: "73.66", sl: "74.63", tp1: "73.18", tp2: "72.69", tp3: "72.21" }
-];
-
-function signalCardHTML(s, isDemo){
-  // TradeType luôn giữ hướng lệnh gốc (BUY/SELL), kể cả ở dòng cập nhật
-  // trạng thái sau này. Action có thể là "BUY"/"SELL" (lệnh mới) hoặc
-  // "TP1_HIT"/"TP2_HIT"/"TP3_HIT"/"SL_HIT" (dòng báo đã chạm mốc).
-  const dir = String(s.tradeType || s.action || '').toUpperCase();
-  const dirClass = dir==='SELL' ? 'sell' : 'buy';
-  const dirIcon = dir==='SELL' ? '↘' : '↗';
-  const dirLabel = s.tradeType || s.action || '';
-
-  const actionUpper = String(s.action || '').toUpperCase();
-  const isStatus = actionUpper && actionUpper!=='BUY' && actionUpper!=='SELL' && actionUpper!==dir;
-  const statusClass = actionUpper.includes('SL') ? 'status-danger' : (actionUpper.includes('HIT') ? 'status-success' : 'status-neutral');
-  const statusLabel = String(s.action || '').replace(/_/g, ' ');
-
-  const row=(label,val)=> (val!==undefined && val!==null && val!=='') ? `
-    <div class="signal-row"><span class="label">${label}</span><span class="val">${val}</span></div>` : '';
-
-  return `
-    <div class="signal-card${isDemo?' demo':''}">
-      <div class="signal-top">
-        <div class="signal-pair">
-          <div class="signal-avatar">${(s.ticker||'').slice(0,2).toUpperCase()}</div>
-          <div><div class="signal-name">${s.ticker}</div>${s.time?`<div class="signal-time">${s.time}</div>`:''}</div>
-        </div>
-        ${isStatus?`<span class="sig-badge ${statusClass}">${statusLabel}</span>`:''}
-      </div>
-      <div class="signal-tags">
-        <span class="sig-badge ${dirClass}">${dirIcon} ${dirLabel}</span>
-      </div>
-      <div class="signal-divider"></div>
-      ${row('Entry', s.entry)}
-      ${row('Giá', s.price)}
-      ${row('Take profit 1', s.tp1)}
-      ${row('Take profit 2', s.tp2)}
-      ${row('Take profit 3', s.tp3)}
-      ${row('Stop loss', s.sl)}
-    </div>`;
-}
-
 /* ===== TIỆN ÍCH DÙNG CHUNG: ĐỌC GOOGLE SHEET CÔNG KHAI QUA JSONP =====
    Google Sheets gviz endpoint không trả header CORS nên fetch() từ trình
    duyệt sẽ bị chặn âm thầm. Dùng JSONP (nạp qua thẻ <script>) thay vì
@@ -147,52 +94,66 @@ function loadGvizJSONP(sheetId, opts, onData, onError){
   document.body.appendChild(script);
 }
 
-function renderSignals(){
-  const el=document.getElementById('signalGrid');
+/* ===== TRANG CHỦ: RENDER "TIN TỨC NỔI BẬT" (RSS Investing.com qua rss2json) =====
+   rss2json.com đọc RSS hộ trình duyệt vì investing.com không bật CORS cho
+   fetch() trực tiếp. Free tier không cần API key nhưng bị giới hạn lượt gọi
+   dùng chung toàn rss2json — nếu cần ổn định hơn, đăng ký API key miễn phí
+   tại rss2json.com rồi gán vào NEWS_API_KEY bên dưới. */
+const NEWS_RSS_URL = "https://vn.investing.com/rss/news_11.rss";
+const NEWS_API_KEY = ""; // để trống nếu chưa có key riêng
+const NEWS_MAX_COUNT = 6;
+
+// Dữ liệu dự phòng khi không tải được RSS (mất mạng, rss2json chặn quota…).
+const NEWS_FALLBACK = [
+  { title:"Chỉ số hàng hải Baltic tăng nhẹ nhờ tàu capesize khởi sắc", pubDate:"2026-09-08 12:49:56", author:"Investing.com", link:"https://vn.investing.com/news/commodities-news/chi-so-hang-hai-baltic-tang-nhe-nho-tau-capesize-khoi-sac-93CH-2708017", thumbnail:"https://content-media.investing.com/news/LYNXNPEC9611I_M.jpg" },
+  { title:"Giá khí đốt châu Âu tăng vọt lên mức cao nhất kể từ năm 2023 do căng thẳng Iran", pubDate:"2026-09-08 11:10:36", author:"Investing.com", link:"https://vn.investing.com/news/commodities-news/gia-khi-dot-chau-au-tang-vot-len-muc-cao-nhat-ke-tu-nam-2023-do-cang-thang-iran-2707826", thumbnail:"https://content-media.investing.com/news/NaturalGas_800x533_L_1744805528.jpg" },
+  { title:"Vì sao giá vàng nhẫn cao hơn vàng SJC?", pubDate:"2026-09-08 09:46:22", author:"Vietstock", link:"https://vn.investing.com/news/commodities-news/vi-sao-gia-vang-nhan-cao-hon-vang-sjc-2707698", thumbnail:"https://content-media.investing.com/vn/content/pic7eb5890a578f6ae703c074b30252a1bd.png" },
+  { title:"Nhu cầu nhiên liệu của Ấn Độ giảm 2,8% trong tháng 8", pubDate:"2026-09-08 08:57:12", author:"Investing.com", link:"https://vn.investing.com/news/commodities-news/nhu-cau-nhien-lieu-cua-an-do-giam-28-trong-thang-8-93CH-2707650", thumbnail:"https://content-media.investing.com/news/OilwellinColorado_800x533_L_1645345712.jpg" },
+  { title:"Goldman Sachs nâng dự báo giá dầu khi gián đoạn Trung Đông kéo dài đến 2027", pubDate:"2026-09-08 07:27:48", author:"Investing.com", link:"https://vn.investing.com/news/commodities-news/goldman-sachs-nang-du-bao-gia-dau-khi-gian-doan-trung-dong-keo-dai-den-2027-2707596", thumbnail:"https://content-media.investing.com/news/moved_LYNXNPEKB40PZ_L.jpg" },
+  { title:"PBoC mua 20,2 tấn vàng trong tháng 8, kéo dài chuỗi mua ròng 22 tháng", pubDate:"2026-09-08 04:52:08", author:"Investing.com", link:"https://vn.investing.com/news/commodities-news/pboc-mua-202-tan-vang-trong-thang-8-keo-dai-chuoi-mua-rong-22-thang-2707517", thumbnail:"https://content-media.investing.com/news/moved_LYNXMPEHAF0OM-ORUBS_L.jpg" }
+];
+
+function formatNewsDate(pubDate){
+  // rss2json chuẩn hóa pubDate về dạng "YYYY-MM-DD HH:mm:ss".
+  const m=/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/.exec(pubDate||'');
+  return m ? `${m[3]}/${m[2]} ${m[4]}:${m[5]}` : (pubDate||'');
+}
+
+function newsCardHTML(n){
+  const thumb=n.thumbnail||'';
+  return `
+    <a class="news-card" href="${n.link}" target="_blank" rel="noopener">
+      <div class="news-thumb" style="${thumb?`background-image:url('${thumb}')`:''}"></div>
+      <div class="news-body">
+        <div class="news-meta"><span>${n.author||'Investing.com'}</span><span>·</span><span>${formatNewsDate(n.pubDate)}</span></div>
+        <h3>${n.title}</h3>
+      </div>
+    </a>`;
+}
+
+function renderNews(){
+  const el=document.getElementById('newsGrid');
   if(!el)return;
 
-  const showDemo=()=>{ el.innerHTML=DEMO_SIGNALS.map(s=>signalCardHTML(s,true)).join(''); };
+  const showFallback=()=>{ el.innerHTML=NEWS_FALLBACK.slice(0,NEWS_MAX_COUNT).map(newsCardHTML).join(''); };
 
-  if(!SIGNALS_SHEET_ID || SIGNALS_SHEET_ID==='YOUR_GOOGLE_SHEET_ID_HERE'){
-    showDemo();
-    return;
-  }
+  el.innerHTML=`<p class="loading">Đang tải tin tức…</p>`;
 
-  loadGvizJSONP(SIGNALS_SHEET_ID, {sheetName:SIGNALS_SHEET_NAME, headers:1}, (json)=>{
-    const cols=json.table.cols.map(c=>c.label);
-    const get=(row,name)=>{
-      const idx=cols.indexOf(name);
-      return idx>-1 && row.c[idx] ? row.c[idx].v : '';
-    };
+  // "count" là tham số trả phí trên rss2json (báo lỗi nếu không có api_key)
+  // nên cắt bớt danh sách ở client bằng slice() thay vì gửi count= lên API.
+  const apiUrl=`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(NEWS_RSS_URL)}${NEWS_API_KEY?`&api_key=${NEWS_API_KEY}`:''}`;
 
-    // Nhiều dòng có thể cùng 1 lệnh (Entry/SL/TP1-3 giống nhau) — dòng
-    // sau chỉ là cập nhật trạng thái (Action đổi thành TPx_HIT/SL_HIT)
-    // cho CÙNG lệnh đó, không phải lệnh mới. Gộp lại, giữ dòng mới nhất
-    // cho mỗi lệnh, và xếp theo lệnh nào vừa được cập nhật gần đây nhất.
-    const tradeOrder=[];
-    const tradeData={};
-    json.table.rows.forEach(row=>{
-      const s={
-        ticker:get(row,'Ticker'), time:get(row,'Time'), action:get(row,'Action'), tradeType:get(row,'TradeType'),
-        entry:get(row,'Entry'), price:get(row,'Price'), sl:get(row,'SL'),
-        tp1:get(row,'TP1'), tp2:get(row,'TP2'), tp3:get(row,'TP3')
-      };
-      if(!s.ticker)return;
-      const key=[s.ticker,s.entry,s.sl,s.tp1,s.tp2,s.tp3].join('|');
-      tradeData[key]=s;
-      const pos=tradeOrder.indexOf(key);
-      if(pos>-1)tradeOrder.splice(pos,1);
-      tradeOrder.push(key);
-    });
-
-    const signals=tradeOrder.slice().reverse().slice(0,SIGNALS_MAX_COUNT).map(key=>tradeData[key]);
-
-    if(signals.length){
-      el.innerHTML=signals.map(s=>signalCardHTML(s,false)).join('');
-    }else{
-      showDemo();
-    }
-  }, showDemo);
+  fetch(apiUrl)
+    .then(res=>res.json())
+    .then(json=>{
+      if(json.status!=='ok' || !json.items || !json.items.length){ showFallback(); return; }
+      const items=json.items.slice(0,NEWS_MAX_COUNT).map(it=>({
+        title:it.title, pubDate:it.pubDate, link:it.link, author:it.author,
+        thumbnail:(it.enclosure&&it.enclosure.link) || it.thumbnail || ''
+      }));
+      el.innerHTML=items.map(newsCardHTML).join('');
+    })
+    .catch(showFallback);
 }
 
 /* ===== TRANG BẢNG KÝ QUỸ (ky-quy.html) ===== */
@@ -389,7 +350,7 @@ function renderListPage(){
     <a class="btn ghost article-back" style="margin-top:30px" href="index.html">← Quay lại trang chủ</a>`;
 }
 
-renderSignals();
+renderNews();
 renderMxvList();
 renderArticlePage();
 renderListPage();
