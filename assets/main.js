@@ -202,25 +202,35 @@ function renderMxvMarketNews(){
 }
 
 /* ===== TRANG BẢNG KÝ QUỸ (ky-quy.html) ===== */
-const MARGIN_SHEET_ID = "1h8m7s5nwlbJ_vgwlF7Q645K_Upmv1QzXz8xTlPt791s";
-const MARGIN_SHEET_GID = 0;
-
 let MARGIN_ROWS_CACHE = [];
 let MARGIN_ACTIVE_GROUP = '';
+
+function marginGroupLabel(group){
+  return group==='Nguyên liệu công nghiệp'?'NLCN':group;
+}
 
 function marginRowHTML(r){
   return `<tr>
     <td>${r.stt}</td>
-    <td>${r.name}</td>
-    <td class="code">${r.code}</td>
-    <td>${r.group}</td>
-    <td>${r.exchange}</td>
-    <td class="num">${r.marginOrg}</td>
-    <td class="num">${r.marginPersonal}</td>
-    <td class="num">${r.feeTrade}</td>
-    <td class="num">${r.feeSettle}</td>
-    <td class="num">${r.tick}</td>
+    <td class="code">${escapeHTML(r.code)}</td>
+    <td><div class="margin-product"><span>${escapeHTML(r.name)}</span><small class="margin-group-badge">${escapeHTML(marginGroupLabel(r.group))}</small></div></td>
+    <td class="num">${new Intl.NumberFormat('vi-VN').format(r.requiredMarginVnd)} đ</td>
+    <td class="num">${new Intl.NumberFormat('vi-VN').format(r.feeVnd)} đ</td>
+    <td class="num">$${new Intl.NumberFormat('en-US').format(r.usdPerPrice)}</td>
   </tr>`;
+}
+
+function marginTableRowsHTML(rows){
+  const grouped=rows.reduce((groups,row)=>{
+    (groups[row.exchange] ||= []).push(row);
+    return groups;
+  },{});
+  const exchangeOrder=['ACM','ICE EU','ICE US','CBOT','COMEX','NYMEX'];
+  return exchangeOrder.filter(exchange=>grouped[exchange]).map(exchange=>
+    [exchange,grouped[exchange]]
+  ).map(([exchange,products])=>
+    `<tr class="margin-exchange-row"><td colspan="6">${escapeHTML(exchange)}</td></tr>${products.map(marginRowHTML).join('')}`
+  ).join('');
 }
 
 function filterMarginTable(){
@@ -232,11 +242,11 @@ function filterMarginTable(){
   let filtered=MARGIN_ACTIVE_GROUP
     ? MARGIN_ROWS_CACHE.filter(r=>r.group===MARGIN_ACTIVE_GROUP)
     : MARGIN_ROWS_CACHE;
-  if(q)filtered=filtered.filter(r=>(r.name+' '+r.code+' '+r.group).toLowerCase().includes(q));
+  if(q)filtered=filtered.filter(r=>(r.name+' '+r.code+' '+r.group+' '+r.exchange).toLowerCase().includes(q));
 
   body.innerHTML=filtered.length
-    ? filtered.map(marginRowHTML).join('')
-    : `<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:24px">Không tìm thấy hàng hóa phù hợp.</td></tr>`;
+    ? marginTableRowsHTML(filtered)
+    : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px">Không tìm thấy hàng hóa phù hợp.</td></tr>`;
   if(count)count.textContent=filtered.length+' sản phẩm';
 }
 
@@ -251,63 +261,43 @@ function setMarginGroup(group){
 function renderMarginTable(){
   const root=document.getElementById('marginTableRoot');
   if(!root)return;
+  if(typeof MXV_TRADING_INFO==='undefined' || !MXV_TRADING_INFO.items?.length){
+    root.innerHTML=`<p style="color:var(--red)">Chưa tải được dữ liệu giao dịch MXV.</p>`;
+    return;
+  }
 
-  // Ưu tiên giá trị đã định dạng sẵn (VD "12.576.000 đ") thay vì số thô.
-  const cell=(c)=> c ? (c.f!=null ? c.f : (c.v!=null?c.v:'')) : '';
-
-  loadGvizJSONP(MARGIN_SHEET_ID, {gid:MARGIN_SHEET_GID}, (json)=>{
-    // Đọc theo đúng vị trí cột (không dựa tên cột) vì ô tiêu đề "Mã hàng
-    // hóa" bị dính chung với dòng tiêu đề gộp (merge cell) phía trên.
-    MARGIN_ROWS_CACHE = json.table.rows.map(row=>({
-      stt: cell(row.c[1]),
-      name: cell(row.c[2]),
-      code: cell(row.c[3]),
-      group: cell(row.c[4]),
-      exchange: cell(row.c[5]),
-      marginOrg: cell(row.c[6]),
-      marginPersonal: cell(row.c[7]),
-      feeTrade: cell(row.c[8]),
-      feeSettle: cell(row.c[9]),
-      tick: cell(row.c[13])
-    })).filter(r=>r.name);
-
-    if(!MARGIN_ROWS_CACHE.length){
-      root.innerHTML=`<p style="color:var(--muted)">Chưa có dữ liệu ký quỹ.</p>`;
-      return;
-    }
-
-    MARGIN_ACTIVE_GROUP='';
-    const groups=[...new Set(MARGIN_ROWS_CACHE.map(r=>r.group).filter(Boolean))];
-    const chipsHTML=[`<button class="margin-chip active" data-group="" onclick="setMarginGroup('')">Tất cả</button>`]
-      .concat(groups.map(g=>`<button class="margin-chip" data-group="${g}" onclick="setMarginGroup('${g}')">${g}</button>`))
-      .join('');
-
-    root.innerHTML=`
-      <div class="margin-toolbar">
-        <div class="margin-toolbar-left">
-          <b>Biểu ký quỹ &amp; phí</b>
-          <span id="marginCount">${MARGIN_ROWS_CACHE.length} sản phẩm</span>
-        </div>
-        <div class="margin-toolbar-right">
-          <div class="margin-filters">${chipsHTML}</div>
-          <input type="text" id="marginSearch" class="margin-search" placeholder="Tìm mã / tên...">
-        </div>
+  const sequenceByExchange={};
+  MARGIN_ROWS_CACHE=MXV_TRADING_INFO.items.map(item=>({
+    ...item,
+    stt:sequenceByExchange[item.exchange]=(sequenceByExchange[item.exchange]||0)+1
+  }));
+  MARGIN_ACTIVE_GROUP='';
+  const groups=[...new Set(MARGIN_ROWS_CACHE.map(row=>row.group).filter(Boolean))];
+  const chipsHTML=[`<button class="margin-chip active" data-group="" onclick="setMarginGroup('')">Tất cả</button>`]
+    .concat(groups.map(group=>`<button class="margin-chip" data-group="${escapeHTML(group)}" onclick="setMarginGroup('${escapeHTML(group)}')">${escapeHTML(marginGroupLabel(group))}</button>`))
+    .join('');
+  root.innerHTML=`
+    <div class="margin-toolbar">
+      <div class="margin-toolbar-left">
+        <b>Biểu ký quỹ &amp; phí Futures</b>
+        <span id="marginCount">${MARGIN_ROWS_CACHE.length} sản phẩm</span>
       </div>
-      <div class="margin-table-wrap">
-        <table class="margin-table">
-          <thead><tr>
-            <th>STT</th><th>Hàng hóa</th><th>Mã hàng hóa</th><th>Nhóm hàng hóa</th>
-            <th>Sở liên thông</th><th>Mức ký quỹ tổ chức</th><th>Mức ký quỹ cá nhân</th>
-            <th>Phí Giao Dịch</th><th>Phí Thanh Toán Hợp Đồng</th><th>Biến Động Trên 1 Giá</th>
-          </tr></thead>
-          <tbody id="marginTableBody">${MARGIN_ROWS_CACHE.map(marginRowHTML).join('')}</tbody>
-        </table>
-      </div>`;
+      <div class="margin-toolbar-right">
+        <div class="margin-filters">${chipsHTML}</div>
+        <input type="text" id="marginSearch" class="margin-search" placeholder="Tìm mã / tên / sàn...">
+      </div>
+    </div>
+    <div class="margin-table-wrap">
+      <table class="margin-table">
+        <thead><tr>
+          <th>STT</th><th>Mã HH</th><th>Tên hàng hóa</th><th>Ký quỹ yêu cầu</th>
+          <th>Phí giao dịch</th><th>Biến động 1 giá</th>
+        </tr></thead>
+        <tbody id="marginTableBody">${marginTableRowsHTML(MARGIN_ROWS_CACHE)}</tbody>
+      </table>
+    </div>`;
 
-    document.getElementById('marginSearch').addEventListener('input', filterMarginTable);
-  }, ()=>{
-    root.innerHTML=`<p style="color:var(--red)">Không tải được dữ liệu ký quỹ. Vui lòng thử lại sau.</p>`;
-  });
+  document.getElementById('marginSearch').addEventListener('input',filterMarginTable);
 }
 
 /* ===== TIN ĐIỀU HÀNH MXV: DỮ LIỆU ĐỒNG BỘ TỪ VĂN BẢN GỐC ===== */

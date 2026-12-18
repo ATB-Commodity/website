@@ -26,9 +26,12 @@ jobs:
       - name: Fetch MXV market news
         run: python sync_mxv_market.py
 
+      - name: Fetch MXV trading information
+        run: python sync_mxv_trading_info.py
+
       - name: Commit changed notices
         run: |
-          if git diff --quiet -- data/mxv-documents.js data/mxv-market-news.js; then
+          if git diff --quiet -- data/mxv-documents.js data/mxv-market-news.js data/mxv-trading-info.js; then
             echo "MXV data is unchanged."
             exit 0
           fi
@@ -36,5 +39,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/mxv-documents.js
           git add data/mxv-market-news.js
+          git add data/mxv-trading-info.js
           git commit -m "chore: sync MXV content"
           git push
