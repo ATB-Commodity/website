@@ -156,6 +156,51 @@ function renderNews(){
     .catch(showFallback);
 }
 
+/* ===== SLIDER: TIN THỊ TRƯỜNG MXV ===== */
+function renderMxvMarketNews(){
+  const slider=document.getElementById('marketSlider');
+  const track=document.getElementById('marketNews');
+  if(!slider || !track)return;
+
+  const articles=typeof MXV_MARKET_NEWS==='undefined'?[]:MXV_MARKET_NEWS.articles||[];
+  if(!articles.length){
+    track.innerHTML='<p class="market-empty">Chưa tải được tin thị trường MXV.</p>';
+    return;
+  }
+
+  track.innerHTML=articles.slice(0,5).map(article=>{
+    const [year,month,day]=(article.date||'').split('-');
+    const date=year&&month&&day?`${day}/${month}/${year}`:'';
+    const image=article.image
+      ? `<img class="market-card-image" src="${escapeHTML(article.image)}" alt="" loading="lazy">`
+      : '<div class="market-card-image market-card-image-empty"></div>';
+    return `<a class="market-card" href="${escapeHTML(article.url)}" target="_blank" rel="noopener noreferrer">
+      ${image}
+      <div class="market-card-body">
+        <div class="market-card-meta"><span>${escapeHTML(article.category)}</span><time>${escapeHTML(date)}</time></div>
+        <h3>${escapeHTML(article.title)}</h3>
+      </div>
+    </a>`;
+  }).join('');
+
+  const previous=document.querySelector('[data-market-prev]');
+  const next=document.querySelector('[data-market-next]');
+  const updateControls=()=>{
+    previous.disabled=slider.scrollLeft<=1;
+    next.disabled=slider.scrollLeft+slider.clientWidth>=slider.scrollWidth-1;
+  };
+  const scrollByCard=direction=>{
+    const card=track.querySelector('.market-card');
+    const gap=parseFloat(getComputedStyle(track).columnGap)||0;
+    slider.scrollBy({left:direction*(card.getBoundingClientRect().width+gap),behavior:'smooth'});
+  };
+  previous.addEventListener('click',()=>scrollByCard(-1));
+  next.addEventListener('click',()=>scrollByCard(1));
+  slider.addEventListener('scroll',updateControls,{passive:true});
+  window.addEventListener('resize',updateControls);
+  updateControls();
+}
+
 /* ===== TRANG BẢNG KÝ QUỸ (ky-quy.html) ===== */
 const MARGIN_SHEET_ID = "1h8m7s5nwlbJ_vgwlF7Q645K_Upmv1QzXz8xTlPt791s";
 const MARGIN_SHEET_GID = 0;
@@ -265,19 +310,32 @@ function renderMarginTable(){
   });
 }
 
-/* ===== TRANG CHỦ: RENDER "TIN ĐIỀU HÀNH MXV" TỪ data/articles.js ===== */
+/* ===== TIN ĐIỀU HÀNH MXV: DỮ LIỆU ĐỒNG BỘ TỪ VĂN BẢN GỐC ===== */
+function escapeHTML(value){
+  return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+function getMxvDocuments(){
+  return typeof MXV_DOCUMENTS==='undefined'?[]:MXV_DOCUMENTS.documents||[];
+}
+function mxvDocumentHTML(item){
+  const [year,month,day]=item.date.split('-');
+  const category=item.category==='ky-quy'?'Ký quỹ':'Lịch nghỉ';
+  const details=[category,item.number,item.summary].filter(Boolean).map(escapeHTML).join(' · ');
+  return `<a class="mxv-item" href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">
+    <div class="mxv-date"><b>${escapeHTML(day)}</b>${escapeHTML(month+'/'+year)}</div>
+    <div><h3>${escapeHTML(item.title)}</h3><small>${details}</small></div>
+  </a>`;
+}
 function renderMxvList(){
   const el=document.getElementById('mxvList');
-  if(!el || typeof ARTICLES==='undefined')return;
-
-  const items=ARTICLES.filter(a=>a.type==='mxv');
-  el.innerHTML=items.map(a=>{
-    const {day,monthYear}=splitDate(a.date);
-    return `<a class="mxv-item" href="bai-viet.html?slug=${encodeURIComponent(a.slug)}">
-      <div class="mxv-date"><b>${day}</b>${monthYear}</div>
-      <div><h3>${a.title}</h3><small>${a.note||''}</small></div>
-    </a>`;
-  }).join('');
+  if(!el)return;
+  const documents=getMxvDocuments();
+  const items=['ky-quy','lich-nghi']
+    .flatMap(category=>documents.filter(item=>item.category===category).slice(0,3))
+    .sort((a,b)=>b.date.localeCompare(a.date));
+  el.innerHTML=items.length
+    ? items.map(mxvDocumentHTML).join('')
+    : '<p style="color:var(--muted)">Chưa tải được thông báo MXV.</p>';
 }
 
 /* ===== TRANG CHI TIẾT BÀI VIẾT (bai-viet.html) ===== */
@@ -327,21 +385,15 @@ function renderArticlePage(){
 /* ===== TRANG DANH SÁCH (danh-sach.html) ===== */
 function renderListPage(){
   const el=document.getElementById('listRoot');
-  if(!el || typeof ARTICLES==='undefined')return;
+  if(!el)return;
 
-  const items=ARTICLES.slice().sort((a,b)=>parseDate(b.date)-parseDate(a.date));
+  const items=getMxvDocuments();
   const pageTitle='Tin điều hành MXV';
   document.title=pageTitle+' — ATB Commodity';
 
   const listHTML=!items.length
     ? '<p style="color:var(--muted)">Chưa có bài viết nào.</p>'
-    : `<div class="mxv-list">${items.map(a=>{
-        const {day,monthYear}=splitDate(a.date);
-        return `<a class="mxv-item" href="bai-viet.html?slug=${encodeURIComponent(a.slug)}">
-          <div class="mxv-date"><b>${day}</b>${monthYear}</div>
-          <div><h3>${a.title}</h3><small>${a.note||''}</small></div>
-        </a>`;
-      }).join('')}</div>`;
+    : `<div class="mxv-list">${items.map(mxvDocumentHTML).join('')}</div>`;
 
   el.innerHTML=`
     <div class="breadcrumb"><a href="index.html">Trang chủ</a> / <span>${pageTitle}</span></div>
@@ -350,7 +402,126 @@ function renderListPage(){
     <a class="btn ghost article-back" style="margin-top:30px" href="index.html">← Quay lại trang chủ</a>`;
 }
 
+/* ===== BARCHART CALENDAR: CONVERT SOURCE TIMES TO VIETNAM ===== */
+function renderBarchartCalendar(){
+  const root=document.getElementById('barchartCalendar');
+  if(!root || typeof BARCHART_CALENDAR==='undefined')return;
+
+  const sourceZone=BARCHART_CALENDAR.sourceTimeZone;
+  const localZone='Asia/Ho_Chi_Minh';
+  const pad=value=>String(value).padStart(2,'0');
+  const partsFor=(date,timeZone)=>Object.fromEntries(
+    new Intl.DateTimeFormat('en-CA',{
+      timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+    }).formatToParts(date).filter(part=>part.type!=='literal').map(part=>[part.type,part.value])
+  );
+  const convertSourceTime=(sourceDate,sourceTime)=>{
+    const [year,month,day]=sourceDate.split('-').map(Number);
+    const [hour,minute]=sourceTime.split(':').map(Number);
+    const sourceWall=Date.UTC(year,month-1,day,hour,minute);
+    let utcGuess=sourceWall;
+    for(let attempt=0;attempt<3;attempt++){
+      const sourceParts=partsFor(new Date(utcGuess),sourceZone);
+      const renderedWall=Date.UTC(Number(sourceParts.year),Number(sourceParts.month)-1,Number(sourceParts.day),Number(sourceParts.hour),Number(sourceParts.minute));
+      utcGuess=sourceWall-(renderedWall-utcGuess);
+    }
+    const localParts=partsFor(new Date(utcGuess),localZone);
+    return {
+      date:`${localParts.year}-${localParts.month}-${localParts.day}`,
+      time:`${localParts.hour}:${localParts.minute}`
+    };
+  };
+  const allDayEvents=new Set([
+    'Ash Wednesday','Australia Day','Boxing Day Observed (Canada)','Christmas','Christmas Eve',
+    'Coming of Age Day (Japan)','Easter','Easter Monday','Emperor\'s Birthday (Japan)','Golden Week (China)',
+    'Good Friday','Holiday: New Year\'s Day','Lincoln\'s Birthday','Lunar New Year (China)',
+    'Martin Luther King, Jr. Day','National Foundation Day (Japan)','New Years Eve','Presidents\' Day',
+    'Ramadan Begins','Spring Equinox Day Observed (Japan)','St. Patrick\'s Day','Washington\'s Birthday',
+    'FOMC Meeting (first day)'
+  ]);
+  const events=BARCHART_CALENDAR.rows.map(row=>{
+    const localized=allDayEvents.has(row.title)
+      ? {date:row.date,time:'Cả ngày'}
+      : row.title.includes('(no time listed)')
+        ? {date:row.date,time:'Chưa công bố giờ'}
+        : convertSourceTime(row.date,row.time);
+    return {...row,localizedTitle:BARCHART_CALENDAR.translations[row.title]||row.title,localDate:localized.date,localTime:localized.time};
+  }).sort((a,b)=>a.localDate.localeCompare(b.localDate)||a.localTime.localeCompare(b.localTime)||a.title.localeCompare(b.title));
+  const eventsByDate=events.reduce((groups,event)=>{
+    (groups[event.localDate] ||= []).push(event);
+    return groups;
+  },{});
+
+  const titleEl=root.querySelector('#calendarMonthTitle');
+  const tabsEl=root.querySelector('#calendarMonthTabs');
+  const gridEl=root.querySelector('#calendarGrid');
+  const dayTitleEl=root.querySelector('#calendarDayTitle');
+  const dayCountEl=root.querySelector('#calendarDayCount');
+  const eventsEl=root.querySelector('#calendarEvents');
+  const previous=root.querySelector('[data-calendar-prev]');
+  const next=root.querySelector('[data-calendar-next]');
+  let monthIndex=Math.max(0,BARCHART_CALENDAR.months.indexOf(BARCHART_CALENDAR.snapshotDate.slice(0,7)));
+  let selectedDate=BARCHART_CALENDAR.snapshotDate;
+
+  if(!eventsByDate[selectedDate])selectedDate=Object.keys(eventsByDate).find(date=>date.startsWith(BARCHART_CALENDAR.months[monthIndex]))||selectedDate;
+
+  const monthLabel=month=>{
+    const [year,monthNumber]=month.split('-').map(Number);
+    return new Intl.DateTimeFormat('vi-VN',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(year,monthNumber-1,1)));
+  };
+  const dateLabel=date=>new Intl.DateTimeFormat('vi-VN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(`${date}T12:00:00Z`));
+  const renderSelectedDay=()=>{
+    const selectedEvents=eventsByDate[selectedDate]||[];
+    dayTitleEl.textContent=dateLabel(selectedDate);
+    dayCountEl.textContent=selectedEvents.length?`${selectedEvents.length} sự kiện`:'Không có sự kiện';
+    eventsEl.innerHTML=selectedEvents.length
+      ? selectedEvents.map(event=>`<div class="calendar-event"><time>${escapeHTML(event.localTime)}</time><span class="calendar-event-title">${escapeHTML(event.localizedTitle)}</span></div>`).join('')
+      : '<p class="calendar-no-events">Không có sự kiện trong ngày này.</p>';
+  };
+  const renderMonth=()=>{
+    const month=BARCHART_CALENDAR.months[monthIndex];
+    const [year,monthNumber]=month.split('-').map(Number);
+    const firstWeekday=new Date(Date.UTC(year,monthNumber-1,1)).getUTCDay();
+    const mondayOffset=(firstWeekday+6)%7;
+    const daysInMonth=new Date(Date.UTC(year,monthNumber,0)).getUTCDate();
+    titleEl.textContent=monthLabel(month);
+    previous.disabled=monthIndex===0;
+    next.disabled=monthIndex===BARCHART_CALENDAR.months.length-1;
+    tabsEl.innerHTML=BARCHART_CALENDAR.months.map((item,index)=>`<button class="calendar-month-tab" type="button" role="tab" aria-selected="${index===monthIndex}" data-month-index="${index}">${escapeHTML(monthLabel(item))}</button>`).join('');
+
+    const cells=[];
+    for(let blank=0;blank<mondayOffset;blank++)cells.push('<div class="calendar-day is-empty" aria-hidden="true"></div>');
+    for(let day=1;day<=daysInMonth;day++){
+      const date=`${year}-${pad(monthNumber)}-${pad(day)}`;
+      const dayEvents=eventsByDate[date]||[];
+      const classes=['calendar-day',dayEvents.length?'has-events':'',date===BARCHART_CALENDAR.snapshotDate?'is-today':''].filter(Boolean).join(' ');
+      cells.push(`<button class="${classes}" type="button" role="gridcell" data-date="${date}" aria-pressed="${date===selectedDate}" aria-label="${escapeHTML(dateLabel(date))}${dayEvents.length?`, ${dayEvents.length} sự kiện`:''}"><span class="calendar-day-number">${day}</span>${dayEvents.length?`<span class="calendar-day-count">${dayEvents.length}</span>`:''}</button>`);
+    }
+    while(cells.length%7)cells.push('<div class="calendar-day is-empty" aria-hidden="true"></div>');
+    gridEl.innerHTML=cells.join('');
+    renderSelectedDay();
+  };
+
+  previous.addEventListener('click',()=>{if(monthIndex>0){monthIndex--;renderMonth()}});
+  next.addEventListener('click',()=>{if(monthIndex<BARCHART_CALENDAR.months.length-1){monthIndex++;renderMonth()}});
+  tabsEl.addEventListener('click',event=>{
+    const tab=event.target.closest('[data-month-index]');
+    if(!tab)return;
+    monthIndex=Number(tab.dataset.monthIndex);
+    renderMonth();
+  });
+  gridEl.addEventListener('click',event=>{
+    const day=event.target.closest('[data-date]');
+    if(!day)return;
+    selectedDate=day.dataset.date;
+    renderMonth();
+  });
+  renderMonth();
+}
+
 renderNews();
+renderBarchartCalendar();
+renderMxvMarketNews();
 renderMxvList();
 renderArticlePage();
 renderListPage();

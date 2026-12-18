@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ATB Commodity — Tin tức & Thị trường Hàng hóa Phái sinh MXV</title>
-<meta name="description" content="Tin tức nổi bật thị trường hàng hóa, lịch kinh tế, tin điều hành từ Sở Giao dịch Hàng hóa Việt Nam và các ứng dụng giao dịch đáng tin cậy từ ATB Commodity.">
-<link rel="icon" type="image/png" href="https://pixabay.com/images/download/atb_commodity-logo-10395673_1920.png">
+<meta name="description" content="Tin tức nổi bật thị trường hàng hóa, lịch kinh tế và tin điều hành từ Sở Giao dịch Hàng hóa Việt Nam, được ATB Commodity cập nhật.">
+<link rel="icon" type="image/png" href="assets/atb-footer-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
@@ -15,7 +15,7 @@
 <header>
   <div class="wrap nav">
     <div class="logo-container">
-      <img src="https://pixabay.com/images/download/atb_commodity-logo-10395673_1920.png" alt="ATB Commodity" class="logo-img">
+      <img src="assets/atb-logo.png" alt="ATB Commodity" class="logo-img">
     </div>
     <nav class="menu" id="mainMenu">
       <a href="#" class="active">Trang chủ</a>
@@ -42,10 +42,10 @@
     <div>
       <span class="eyebrow">Hàng hóa phái sinh · Liên thông MXV</span>
       <h1>Nắm thị trường hàng hóa <em>trước khi phiên mở cửa</em></h1>
-      <p class="lead">Tin tức nổi bật thị trường hàng hóa cập nhật liên tục, lịch kinh tế quan trọng, tin điều hành từ Sở Giao dịch Hàng hóa Việt Nam và các ứng dụng giao dịch đáng tin cậy được ATB Commodity đồng hành.</p>
+      <p class="lead">Tin tức nổi bật thị trường hàng hóa cập nhật liên tục, lịch kinh tế quan trọng và tin điều hành từ Sở Giao dịch Hàng hóa Việt Nam được ATB Commodity đồng hành.</p>
       <div class="hero-cta">
         <button class="btn" onclick="openModal()">Mở tài khoản giao dịch</button>
-        <a class="btn ghost" href="https://zalo.me/g/chbvho189" target="_blank" rel="noopener noreferrer">Tham gia Cộng Đồng ATB Commodity</a>
+        <a class="btn ghost" href="https://zalo.me/g/hkerku225" target="_blank" rel="noopener noreferrer">Tham gia Cộng Đồng ATB Commodity</a>
       </div>
       <p class="hero-note">✓ Miễn phí bản tin hằng ngày &nbsp;·&nbsp; ✓ Hỗ trợ 1-1 qua Zalo &nbsp;·&nbsp; ✓ Đồng hành từ 2017</p>
     </div>
@@ -63,10 +63,30 @@
     <div class="sec-head">
       <div>
         <h2>Lịch <span>kinh tế</span></h2>
-        <p class="sec-sub">Các sự kiện vĩ mô quan trọng ảnh hưởng trực tiếp đến giá hàng hóa: lãi suất Fed, CPI, tồn kho EIA, báo cáo USDA…</p>
+        <p class="sec-sub">Lịch công bố các dự liệu và báo cáo quan trọng được tổng hợp bởi ATB Commodity.</p>
       </div>
     </div>
-    <iframe src="https://tool.fastbull.com/vi/calendar?theme=white&ftToken=f4facccde9ed4374a9b82cdea31bc9c4" frameborder="0" class="calendar-frame" loading="lazy"></iframe>
+    <div class="barchart-calendar" id="barchartCalendar">
+      <div class="calendar-toolbar">
+        <div class="calendar-month-nav">
+          <button class="calendar-nav-btn" type="button" data-calendar-prev aria-label="Tháng trước" title="Tháng trước">‹</button>
+          <h3 id="calendarMonthTitle"></h3>
+          <button class="calendar-nav-btn" type="button" data-calendar-next aria-label="Tháng sau" title="Tháng sau">›</button>
+        </div>
+      </div>
+      <div class="calendar-month-tabs" id="calendarMonthTabs" role="tablist" aria-label="Chọn tháng"></div>
+      <div class="calendar-weekdays" aria-hidden="true">
+        <span>Th 2</span><span>Th 3</span><span>Th 4</span><span>Th 5</span><span>Th 6</span><span>Th 7</span><span>CN</span>
+      </div>
+      <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="Lịch sự kiện"></div>
+      <section class="calendar-day-panel" aria-live="polite">
+        <div class="calendar-day-heading">
+          <h4 id="calendarDayTitle"></h4>
+          <span id="calendarDayCount"></span>
+        </div>
+        <div class="calendar-events" id="calendarEvents"></div>
+      </section>
+    </div>
   </section>
 
   <!-- TIN TỨC NỔI BẬT -->
@@ -85,43 +105,11 @@
     <div class="sec-head">
       <div>
         <h2>Biểu đồ <span>giá</span></h2>
-        <p class="sec-sub">Theo dõi biến động giá theo thời gian thực, tích hợp công cụ phân tích kỹ thuật từ TradingView.</p>
       </div>
     </div>
     <div class="chart-frame">
-      <!-- TradingView Widget BEGIN -->
-      <div class="tradingview-widget-container" style="height:100%;width:100%">
-        <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
-        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
-        {
-        "allow_symbol_change": false,
-        "calendar": false,
-        "details": true,
-        "hide_side_toolbar": true,
-        "hide_top_toolbar": true,
-        "hide_legend": true,
-        "hide_volume": false,
-        "hotlist": false,
-        "interval": "60",
-        "locale": "vi_VN",
-        "save_image": false,
-        "style": "1",
-        "symbol": "TVC:SILVER",
-        "theme": "light",
-        "timezone": "Asia/Ho_Chi_Minh",
-        "backgroundColor": "#ffffff",
-        "gridColor": "rgba(46, 46, 46, 0.06)",
-        "watchlist": [],
-        "withdateranges": false,
-        "compareSymbols": [],
-        "studies": [
-          "STD;MA%1Cross"
-        ],
-        "autosize": true
-      }
-        </script>
-      </div>
-      <!-- TradingView Widget END -->
+      <script type="module" src="https://widgets.tradingview-widget.com/w/vi_VN/tv-advanced-chart.js"></script>
+      <tv-advanced-chart class="silver-chart" symbol="TVC:SILVER" interval="240" timezone="Asia/Ho_Chi_Minh" allow-symbol-change show-drawing-toolbar show-details></tv-advanced-chart>
     </div>
   </section>
 
@@ -137,77 +125,20 @@
     <div class="mxv-list" id="mxvList"></div>
   </section>
 
-  <!-- ỨNG DỤNG GIAO DỊCH ĐÁNG TIN CẬY -->
-  <section id="ung-dung">
+  <!-- TIN THỊ TRƯỜNG MXV -->
+  <section id="tin-thi-truong">
     <div class="sec-head">
       <div>
-        <h2>Ứng dụng giao dịch <span>đáng tin cậy</span></h2>
-        <p class="sec-sub">Các nền tảng giao dịch hàng hóa phái sinh liên thông MXV được ATB Commodity đồng hành và nhiều nhà đầu tư tin dùng.</p>
+        <h2>Tin <span>thị trường</span></h2>
+        <p class="sec-sub">Diễn biến giá Nông Sản, Kim Loại, Nguyên liệu công nghiệp</p>
+      </div>
+      <div class="market-slider-controls" aria-label="Điều khiển tin thị trường">
+        <button class="market-slider-btn" type="button" data-market-prev aria-label="Tin trước" title="Tin trước">‹</button>
+        <button class="market-slider-btn" type="button" data-market-next aria-label="Tin tiếp theo" title="Tin tiếp theo">›</button>
       </div>
     </div>
-    <div class="app-list">
-      <div class="app-card recommended">
-        <span class="app-badge">Lựa chọn hàng đầu</span>
-        <div class="app-brand">
-          <img src="https://play-lh.googleusercontent.com/IlQ4KyrD7xRKpLhhnew-KG9NMAdPKGqFwAL6YHrQcYLHTevdGM1-oSMJOPkrq-dj-pw1_gM8QQs8Bge7Hy5_=w480-h960-rw" alt="SFI Trade" class="app-logo">
-          <b>SFI Trade</b>
-          <span class="app-stars">★ 5.0<small>/5</small></span>
-        </div>
-        <ul class="app-points">
-          <li>Thành viên kinh doanh đầu tiên và luôn nằm trong TOP tại MXV nhiều năm liền</li>
-          <li>Giao diện thông minh, tối ưu trải nghiệm cho cả nhà đầu tư mới lẫn chuyên nghiệp</li>
-          <li>Đa dạng hóa danh mục đầu tư hiệu quả với chi phí bắt đầu cực thấp</li>
-        </ul>
-        <div class="app-cta">
-          <a class="btn" href="https://app.saigonfutures.com/mg/00299919" target="_blank" rel="noopener">Mở tài khoản</a>
-        </div>
-      </div>
-      <div class="app-card recommended">
-        <span class="app-badge">Khuyên dùng</span>
-        <div class="app-brand">
-          <img src="https://play-lh.googleusercontent.com/AiSqxR6uY3SyVwIPjg6z6_0ZcKm4UQBTYNqxI9yrrCb6ePKR8OurczpTLyopnMUzS-A6O7w_RQ0SJxSNUcqgIA=w240-h480-rw" alt="HTF Trading" class="app-logo">
-          <b>HTF Trading</b>
-          <span class="app-stars">★ 5.0<small>/5</small></span>
-        </div>
-        <ul class="app-points">
-          <li>TOP thành viên kinh doanh uy tín của Sở Giao Dịch Hàng Hóa Việt Nam</li>
-          <li>Nạp tiền tức thì, rút tiền nhanh chóng, quản lý dòng tiền và ký quỹ an toàn 24/7</li>
-          <li>Khởi động hành trình đầu tư hàng hóa quốc tế chỉ với vốn 10 triệu đồng</li>
-        </ul>
-        <div class="app-cta">
-          <a class="btn" href="https://trade.hitechfinance.vn/accountregister?refcustodycd=03666888" target="_blank" rel="noopener">Mở tài khoản</a>
-        </div>
-      </div>
-      <div class="app-card">
-        <div class="app-brand">
-          <img src="https://play-lh.googleusercontent.com/vzokMEvvu2aHpTAGBPl-InYr2X5bjtNUh5OlO-VcE5MQKZdU04SNPnz2pVaqOWKHS5arlQX98xuQp70V6dy_aA=w240-h480-rw" alt="HCT Trading" class="app-logo">
-          <b>HCT Trading</b>
-          <span class="app-stars">★ 4.0<small>/5</small></span>
-        </div>
-        <ul class="app-points">
-          <li>Cơ hội gia tăng lợi nhuận 24/5 từ thị trường hàng hóa toàn cầu rộng lớn</li>
-          <li>Cập nhật bảng giá real-time không độ trễ ngay trên điện thoại</li>
-          <li>Giao dịch 2 chiều, tối ưu cơ hội đầu tư</li>
-        </ul>
-        <div class="app-cta">
-          <a class="btn" href="https://trade.hct.vn/accountregister?refcustodycd=012012675" target="_blank" rel="noopener">Mở tài khoản</a>
-        </div>
-      </div>
-      <div class="app-card">
-        <div class="app-brand">
-          <img src="https://play-lh.googleusercontent.com/jLbHxCmw5NocBG4GiE7uvuUZc07btgZu6VDATzaBB6an5YTQV5T3k_1_6Ui6SwRWopfdtGXbhIgVeL22tR0Jcg=w240-h480-rw" alt="SFVN" class="app-logo">
-          <b>SFVN</b>
-          <span class="app-stars">★ 4.0<small>/5</small></span>
-        </div>
-        <ul class="app-points">
-          <li>Thiết kế tối ưu cho Nano Size</li>
-          <li>Giao dịch T+0 linh hoạt, chốt lời ngay trong ngày không cần chờ đợi</li>
-          <li>Nắm bắt biến động của Bạc, Bạch Kim và Đồng mọi lúc mọi nơi</li>
-        </ul>
-        <div class="app-cta">
-          <a class="btn" href="https://onboarding.sfvn-invest.com.vn/register?code=T4U" target="_blank" rel="noopener">Mở tài khoản</a>
-        </div>
-      </div>
+    <div class="market-slider" id="marketSlider" aria-label="Tin thị trường mới nhất từ MXV" tabindex="0">
+      <div class="market-track" id="marketNews"></div>
     </div>
   </section>
 
@@ -229,7 +160,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <div class="logo-container">
-          <img src="https://pixabay.com/images/download/atb_commodity-image-10396136_1920.png" alt="ATB Commodity" class="logo-img">
+          <img src="assets/atb-footer-logo.png" alt="ATB Commodity" class="logo-img">
         </div>
         <p>Cổng thông tin thị trường hàng hóa phái sinh: tin tức, lịch kinh tế, tin điều hành MXV và nhận định mỗi ngày.</p>
       </div>
@@ -238,7 +169,7 @@
         <a href="#lich-kinh-te">Lịch kinh tế</a>
         <a href="#tin-tuc">Tin tức nổi bật</a>
         <a href="#mxv">Tin điều hành MXV</a>
-        <a href="#ung-dung">Ứng dụng giao dịch</a>
+        <a href="#tin-thi-truong">Tin thị trường</a>
         <a href="ky-quy.html">Bảng ký quỹ</a>
       </div>
       <div>
@@ -276,7 +207,7 @@
     <button class="close" onclick="closeModal()" aria-label="Đóng">×</button>
     <div id="modalForm">
       <div class="modal-head">
-        <img src="https://pixabay.com/images/download/atb_commodity-logo-10395673_1920.png" alt="ATB Commodity" class="modal-logo">
+        <img src="assets/atb-logo.png" alt="ATB Commodity" class="modal-logo">
         <h3 id="modalTitle">Đăng ký tư vấn mở tài khoản</h3>
         <p>Để lại thông tin, đội ngũ ATB Commodity sẽ liên hệ trong vòng 24 giờ làm việc.</p>
       </div>
@@ -305,6 +236,9 @@
 </div>
 
 <script src="data/articles.js"></script>
+<script src="data/mxv-documents.js"></script>
+<script src="data/mxv-market-news.js"></script>
+<script src="data/barchart-calendar.js"></script>
 <script src="assets/main.js"></script>
 </body>
 </html>
