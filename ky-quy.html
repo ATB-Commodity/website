@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bảng ký quỹ giao dịch — ATB Commodity</title>
 <meta name="description" content="Bảng ký quỹ, phí giao dịch và biến động trên 1 giá theo từng loại hàng hóa phái sinh liên thông MXV.">
-<link rel="icon" type="image/png" href="assets/atb-footer-logo.png">
+<link rel="icon" type="image/png" href="assets/atb-logo.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="assets/atb-footer-logo.png" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
@@ -15,7 +16,7 @@
 <header>
   <div class="wrap nav">
     <div class="logo-container">
-      <a href="index.html"><img src="assets/atb-logo.png" alt="ATB Commodity" class="logo-img"></a>
+      <a href="index.html"><picture class="logo-switch"><source srcset="assets/atb-footer-logo.png" media="(prefers-color-scheme: dark)"><img src="assets/atb-logo.png" alt="ATB Commodity" class="logo-img"></picture></a>
     </div>
     <nav class="menu" id="mainMenu">
       <a href="index.html">Trang chủ</a>
@@ -111,7 +112,10 @@
     <button class="close" onclick="closeModal()" aria-label="Đóng">×</button>
     <div id="modalForm">
       <div class="modal-head">
-        <img src="assets/atb-logo.png" alt="ATB Commodity" class="modal-logo">
+        <picture class="logo-switch modal-logo-switch">
+          <source srcset="assets/atb-footer-logo.png" media="(prefers-color-scheme: dark)">
+          <img src="assets/atb-logo.png" alt="ATB Commodity" class="modal-logo">
+        </picture>
         <h3 id="modalTitle">Đăng ký tư vấn mở tài khoản</h3>
         <p>Để lại thông tin, đội ngũ ATB Commodity sẽ liên hệ trong vòng 24 giờ làm việc.</p>
       </div>
