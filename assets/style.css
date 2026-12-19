@@ -311,17 +311,25 @@ section{padding:52px 0}
 footer{margin-top:60px;background:var(--navy-deep);color:#9fbbd4;padding:48px 0 24px}
 footer a{color:inherit;transition:color .15s}
 footer h4{color:#fff;font-size:13.5px;font-weight:700;margin:0 0 16px;letter-spacing:.6px;text-transform:uppercase}
-.foot-main{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.05fr);gap:36px;padding-bottom:32px;border-bottom:1px solid #1d4269;align-items:start}
-.foot-logo-col{display:flex;justify-content:center}
-.foot-logo{display:block;width:104px;height:auto}
-.foot-about p{font-size:13px;line-height:1.7;margin:0;text-align:justify}
-.foot-company{color:#fff;font-size:13.5px;font-weight:700;margin:0 0 14px}
-.foot-info{list-style:none;margin:0;padding:0}
+.foot-main{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.3fr) minmax(0,1.05fr);align-items:stretch;padding-bottom:32px;border-bottom:1px solid #1d4269}
+.foot-col{display:flex;flex-direction:column;padding:0 36px}
+.foot-col:first-child{padding-left:0}
+.foot-col:last-child{padding-right:0}
+.foot-col+.foot-col{border-left:1px solid #1d4269}
+.foot-logo{display:block;width:120px;height:auto;margin-bottom:18px}
+.foot-company-info{margin-top:auto}
+.foot-company{color:#fff;font-size:13px;font-weight:800;line-height:1.5;letter-spacing:.3px;margin:0 0 6px}
+.foot-tax{font-size:13px;margin:0}
+.foot-tax b{color:#d3e2ef;font-weight:600}
+.foot-about{justify-content:center}
+.foot-about p{font-size:13.5px;line-height:1.8;margin:0;text-align:justify}
+.foot-contact .social-list{margin-top:auto;padding-top:8px}
+.foot-info{list-style:none;margin:0 0 14px;padding:0}
 .foot-info li{display:flex;gap:10px;font-size:13px;line-height:1.6;margin-bottom:11px}
 .foot-info svg{width:16px;height:16px;flex:none;margin-top:3px;color:#7dd3e8}
 .foot-info b{color:#d3e2ef;font-weight:600}
 .foot-info a:hover,.foot-policy a:hover{color:#7dd3e8}
-.social-list{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.social-list{display:flex;gap:10px;flex-wrap:wrap}
 .social-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;transition:background .15s,color .15s,transform .15s}
 .social-btn svg{width:20px;height:20px;display:block}
 .social-btn:hover{background:#fff;color:#0b2743;transform:translateY(-2px)}
@@ -349,16 +357,19 @@ footer h4{color:#fff;font-size:13.5px;font-weight:700;margin:0 0 16px;letter-spa
   .legal-notice,.legal-table th{background:#1d2b3a}
 }
 @media(max-width:1024px){
-  .foot-main{grid-template-columns:110px minmax(0,1fr);row-gap:8px}
-  .foot-contact{grid-column:2}
+  .foot-main{grid-template-columns:minmax(200px,.8fr) minmax(0,1.4fr);row-gap:28px}
+  .foot-about{padding-right:0}
+  .foot-contact{grid-column:1/-1;border-left:none !important;border-top:1px solid #1d4269;padding:28px 0 0}
 }
 @media(max-width:920px){
   .nav{gap:14px}
   .hero{grid-template-columns:1fr;gap:28px;padding:36px 0 32px}
   .hero h1{font-size:30px}
-  .foot-main{grid-template-columns:1fr;gap:24px}
-  .foot-logo-col{justify-content:flex-start}
-  .foot-contact{grid-column:auto}
+  .foot-main{grid-template-columns:1fr;row-gap:0}
+  .foot-col,.foot-contact{padding:24px 0 0;border-left:none !important;border-top:1px solid #1d4269}
+  .foot-col:first-child{padding-top:0;border-top:none}
+  .foot-brand,.foot-about{padding-bottom:24px}
+  .foot-contact .social-list{padding-top:0}
   .foot-bottom{flex-direction:column;align-items:flex-start}
   .legal-table th{width:auto;white-space:normal}
   section{padding:38px 0}
