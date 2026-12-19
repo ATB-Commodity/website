@@ -319,6 +319,7 @@ footer h4{color:#fff;font-size:13.5px;font-weight:700;margin:0 0 16px;letter-spa
 .foot-logo{display:block;width:120px;height:auto;margin-bottom:18px}
 .foot-company-info{margin-top:auto}
 .foot-company{color:#fff;font-size:13px;font-weight:800;line-height:1.5;letter-spacing:.3px;margin:0 0 6px}
+.foot-company .nowrap{white-space:nowrap}
 .foot-tax{font-size:13px;margin:0}
 .foot-tax b{color:#d3e2ef;font-weight:600}
 .foot-about{justify-content:center}
