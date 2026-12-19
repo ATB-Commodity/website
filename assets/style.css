@@ -311,8 +311,9 @@ section{padding:52px 0}
 footer{margin-top:60px;background:var(--navy-deep);color:#9fbbd4;padding:48px 0 24px}
 footer a{color:inherit;transition:color .15s}
 footer h4{color:#fff;font-size:13.5px;font-weight:700;margin:0 0 16px;letter-spacing:.6px;text-transform:uppercase}
-.foot-main{display:grid;grid-template-columns:1.3fr 1.3fr .9fr;gap:44px;padding-bottom:32px;border-bottom:1px solid #1d4269;align-items:start}
-.foot-logo{display:block;width:104px;height:auto;margin-bottom:16px}
+.foot-main{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.05fr);gap:36px;padding-bottom:32px;border-bottom:1px solid #1d4269;align-items:start}
+.foot-logo-col{display:flex;justify-content:center}
+.foot-logo{display:block;width:104px;height:auto}
 .foot-about p{font-size:13px;line-height:1.7;margin:0;text-align:justify}
 .foot-company{color:#fff;font-size:13.5px;font-weight:700;margin:0 0 14px}
 .foot-info{list-style:none;margin:0;padding:0}
@@ -320,8 +321,7 @@ footer h4{color:#fff;font-size:13.5px;font-weight:700;margin:0 0 16px;letter-spa
 .foot-info svg{width:16px;height:16px;flex:none;margin-top:3px;color:#7dd3e8}
 .foot-info b{color:#d3e2ef;font-weight:600}
 .foot-info a:hover,.foot-policy a:hover{color:#7dd3e8}
-.foot-social p{font-size:13px;line-height:1.6;margin:0 0 16px}
-.social-list{display:flex;gap:10px;flex-wrap:wrap}
+.social-list{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .social-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;transition:background .15s,color .15s,transform .15s}
 .social-btn svg{width:20px;height:20px;display:block}
 .social-btn:hover{background:#fff;color:#0b2743;transform:translateY(-2px)}
@@ -349,14 +349,16 @@ footer h4{color:#fff;font-size:13.5px;font-weight:700;margin:0 0 16px;letter-spa
   .legal-notice,.legal-table th{background:#1d2b3a}
 }
 @media(max-width:1024px){
-  .foot-main{grid-template-columns:1fr 1fr}
-  .foot-about{grid-column:1/-1}
+  .foot-main{grid-template-columns:110px minmax(0,1fr);row-gap:8px}
+  .foot-contact{grid-column:2}
 }
 @media(max-width:920px){
   .nav{gap:14px}
   .hero{grid-template-columns:1fr;gap:28px;padding:36px 0 32px}
   .hero h1{font-size:30px}
-  .foot-main{grid-template-columns:1fr;gap:30px}
+  .foot-main{grid-template-columns:1fr;gap:24px}
+  .foot-logo-col{justify-content:flex-start}
+  .foot-contact{grid-column:auto}
   .foot-bottom{flex-direction:column;align-items:flex-start}
   .legal-table th{width:auto;white-space:normal}
   section{padding:38px 0}
