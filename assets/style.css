@@ -309,17 +309,23 @@ section{padding:52px 0}
 
 /* Footer */
 footer{margin-top:60px;background:var(--navy-deep);color:#9fbbd4;padding:44px 0 24px}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding-bottom:28px;border-bottom:1px solid #1d4269}
+.foot-grid{display:grid;grid-template-columns:110px minmax(280px,340px) minmax(0,1fr) minmax(0,1fr);gap:24px;padding-bottom:28px;border-bottom:1px solid #1d4269;align-items:start}
 .foot-grid h4{color:#fff;font-size:13.5px;font-weight:700;margin-bottom:14px;letter-spacing:.5px}
 .foot-grid a{display:block;font-size:13px;margin-bottom:9px}
 .foot-grid a:hover{color:#7dd3e8}
-.foot-brand p{font-size:13px;line-height:1.65;margin-top:12px;max-width:300px}
+.foot-brand-logo{display:flex;justify-content:center;align-items:flex-start}
+.foot-brand-logo .logo-img{width:104px}
+.foot-brand-copy p{font-size:13px;line-height:1.65;margin:0;text-align:justify}
 .foot-legal{padding-top:20px;font-size:11.5px;line-height:1.7;color:#6c8cab}
 @media(max-width:920px){
   .nav{gap:14px}
   .hero{grid-template-columns:1fr;gap:28px;padding:36px 0 32px}
   .hero h1{font-size:30px}
   .foot-grid{grid-template-columns:1fr}
+  .foot-brand-logo{justify-content:center}
+  .foot-brand-logo .logo-img{width:112px}
+  .foot-brand-copy{max-width:680px}
+  .foot-brand-copy p{text-align:justify}
   section{padding:38px 0}
 
   .menu-toggle{display:inline-block}
