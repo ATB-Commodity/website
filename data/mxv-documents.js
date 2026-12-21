@@ -1,10 +1,19 @@
 window.MXV_DOCUMENTS = {
-  "updatedAt": "2026-12-18T14:03:24+00:00",
+  "updatedAt": "2026-12-21T05:52:34+00:00",
   "sources": {
     "ky-quy": "https://mxv.com.vn/vi/van-ban-dieu-hanh?cat=ky-quy",
     "lich-nghi": "https://mxv.com.vn/vi/van-ban-dieu-hanh?cat=lich-nghi"
   },
   "documents": [
+    {
+      "id": "01a2968e-40b7-744a-9a84-69eeda07a372",
+      "category": "lich-nghi",
+      "number": "946/TB/GD-MXV",
+      "title": "Thông báo nghỉ giao dịch một số mặt hàng tại Sở Giao dịch Hàng hóa Việt Nam",
+      "date": "2026-12-21",
+      "summary": "",
+      "url": "https://mxv.com.vn/uploads/documents/2026/12/a8fd4138-f2a0-4d55-950a-26bbac22c83d.pdf"
+    },
     {
       "id": "01a27e44-3d58-777e-8e2e-74b8f855e53b",
       "category": "ky-quy",
@@ -175,15 +184,6 @@ window.MXV_DOCUMENTS = {
       "date": "2026-05-20",
       "summary": "",
       "url": "https://mxv.com.vn/uploads/documents/2026/12/10099287-6942-4691-a3e6-65050469414c.pdf"
-    },
-    {
-      "id": "01a27e66-4952-7518-8940-1095a408af00",
-      "category": "lich-nghi",
-      "number": "426/TB/GD-MXV",
-      "title": "Thông báo nghỉ giao dịch một số mặt hàng tại Sở Giao dịch Hàng hóa Việt Nam",
-      "date": "2026-04-28",
-      "summary": "",
-      "url": "https://mxv.com.vn/uploads/documents/2026/12/fe3cda4d-0869-4722-a735-5253e7ae2783.pdf"
     }
   ]
 };

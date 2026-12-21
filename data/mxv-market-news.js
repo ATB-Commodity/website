@@ -1,7 +1,14 @@
 window.MXV_MARKET_NEWS = {
-  "updatedAt": "2026-12-18T15:10:11+00:00",
+  "updatedAt": "2026-12-21T05:52:35+00:00",
   "source": "https://mxv.com.vn/vi/tin-tuc?tab=market",
   "articles": [
+    {
+      "title": "MXV-Index tăng gần 1,5%, giá ca cao và dầu thô dẫn dắt đà khởi sắc",
+      "date": "2026-12-20",
+      "category": "Năng lượng",
+      "url": "https://mxv.com.vn/vi/tin-tuc/mxv-index-tang-gan-15percent-gia-ca-cao-va-dau-tho-dan-dat-da-khoi-sac",
+      "image": "https://mxv.com.vn/uploads/news/2026/12/bacdb3c7-38a6-4d4b-878e-e892cb43abf9.webp"
+    },
     {
       "title": "Sản lượng gạo toàn cầu đảo chiều suy giảm, chỉ số giá tăng 34%",
       "date": "2026-12-18",
@@ -29,13 +36,6 @@ window.MXV_MARKET_NEWS = {
       "category": "Tin thị trường",
       "url": "https://mxv.com.vn/vi/tin-tuc/usda-du-bao-san-luong-ca-phe-toan-cau-lap-ky-luc-ap-luc-du-cung-gia-tang",
       "image": "https://mxv.com.vn/uploads/news/2026/12/e07451e5-8834-4817-9693-c1364f22ca1e.webp"
-    },
-    {
-      "title": "Dư cung và nhu cầu Trung Quốc suy yếu gây sức ép lên dầu thô và đậu tương",
-      "date": "2026-12-16",
-      "category": "Năng lượng",
-      "url": "https://mxv.com.vn/vi/tin-tuc/du-cung-va-nhu-cau-trung-quoc-suy-yeu-gay-suc-ep-len-dau-tho-va-dau-tuong",
-      "image": "https://mxv.com.vn/uploads/news/2026/12/61300902-aaf0-4006-801e-8faab6000634.webp"
     }
   ]
 };
