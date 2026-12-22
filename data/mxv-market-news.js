@@ -1,7 +1,21 @@
 window.MXV_MARKET_NEWS = {
-  "updatedAt": "2026-12-21T15:44:47+00:00",
+  "updatedAt": "2026-12-22T14:19:50+00:00",
   "source": "https://mxv.com.vn/vi/tin-tuc?tab=market",
   "articles": [
+    {
+      "title": "Sát hạn EUDR ngày 30/12: 45% lượng cà phê xuất khẩu Brazil đối mặt rào cản truy xuất",
+      "date": "2026-12-22",
+      "category": "Tin thị trường",
+      "url": "https://mxv.com.vn/vi/tin-tuc/sat-han-eudr-ngay-3012-45percent-luong-ca-phe-xuat-khau-brazil-doi-mat-rao-can-truy-xuat",
+      "image": "https://mxv.com.vn/uploads/news/2026/12/2c8cbd58-53aa-4bad-b0d9-b5906e58d85e.webp"
+    },
+    {
+      "title": "Sắc xanh bao phủ nông sản, MXV-Index nối dài đà tăng 4 phiên liên tiếp",
+      "date": "2026-12-22",
+      "category": "Nông sản",
+      "url": "https://mxv.com.vn/vi/tin-tuc/sac-xanh-bao-phu-nong-san-mxv-index-noi-dai-da-tang-4-phien-lien-tiep",
+      "image": "https://mxv.com.vn/uploads/news/2026/12/ce78bc7e-9692-42df-b5e7-7cc72390f689.webp"
+    },
     {
       "title": "Nga cân nhắc gia hạn thuế xuất khẩu ngũ cốc 0% đến hết quý I/2027",
       "date": "2026-12-21",
@@ -22,20 +36,6 @@ window.MXV_MARKET_NEWS = {
       "category": "Tin thị trường",
       "url": "https://mxv.com.vn/vi/tin-tuc/san-luong-gao-toan-cau-dao-chieu-suy-giam-chi-so-gia-tang-34percent",
       "image": "https://mxv.com.vn/uploads/news/2026/12/87a90c21-a2f0-412f-965d-4a60dcf529d1.webp"
-    },
-    {
-      "title": "Lực mua chiếm áp đảo, MXV-Index vượt khỏi vùng 2.400 điểm",
-      "date": "2026-12-18",
-      "category": "Kim loại",
-      "url": "https://mxv.com.vn/vi/tin-tuc/luc-mua-chiem-ap-dao-mxv-index-vuot-khoi-vung-2400-diem",
-      "image": "https://mxv.com.vn/uploads/news/2026/12/aa02dbfe-feaf-4af2-ad4e-e6bc821e02c2.webp"
-    },
-    {
-      "title": "Thị trường hàng hóa phân hóa, MXV-Index bật tăng sau 4 phiên giảm liên tiếp",
-      "date": "2026-12-17",
-      "category": "Năng lượng",
-      "url": "https://mxv.com.vn/vi/tin-tuc/thi-truong-hang-hoa-phan-hoa-mxv-index-bat-tang-sau-4-phien-giam-lien-tiep",
-      "image": "https://mxv.com.vn/uploads/news/2026/12/4d9a20e9-fe5a-45ec-b822-9291c0f47f0b.webp"
     }
   ]
 };
