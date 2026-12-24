@@ -1,5 +1,5 @@
 window.MXV_DOCUMENTS = {
-  "updatedAt": "2026-12-21T05:52:34+00:00",
+  "updatedAt": "2026-12-24T18:55:30+00:00",
   "sources": {
     "ky-quy": "https://mxv.com.vn/vi/van-ban-dieu-hanh?cat=ky-quy",
     "lich-nghi": "https://mxv.com.vn/vi/van-ban-dieu-hanh?cat=lich-nghi"
@@ -13,6 +13,15 @@ window.MXV_DOCUMENTS = {
       "date": "2026-12-21",
       "summary": "",
       "url": "https://mxv.com.vn/uploads/documents/2026/12/a8fd4138-f2a0-4d55-950a-26bbac22c83d.pdf"
+    },
+    {
+      "id": "01a2a634-8e8d-705b-a7d5-49c86f3ba845",
+      "category": "ky-quy",
+      "number": "941/QĐ/TGĐ-MXV",
+      "title": "Quyết định ban hành mức ký quỹ giao dịch hàng hóa tại Sở Giao dich Hàng hóa Việt Nam",
+      "date": "2026-12-17",
+      "summary": "",
+      "url": "https://mxv.com.vn/uploads/documents/2026/12/9c1c5d6b-43d9-4b7b-8ee1-b1e7b615c032.pdf"
     },
     {
       "id": "01a27e44-3d58-777e-8e2e-74b8f855e53b",
@@ -103,15 +112,6 @@ window.MXV_DOCUMENTS = {
       "date": "2026-11-19",
       "summary": "",
       "url": "https://mxv.com.vn/uploads/documents/legacy/vi/upload/file/2026/11/874qd-vv-ban-hanh-muc-ky-quy-giao-dich-hang-hoa-tai-so-giao-dich-hang-hoa-viet-nam.pdf"
-    },
-    {
-      "id": "01a1f32d-8959-732e-b703-7c654e315603",
-      "category": "ky-quy",
-      "number": "872/QĐ/TGĐ-MXV",
-      "title": "Quyết định ban hành mức ký quỹ giao dịch hàng hóa tại Sở Giao dich Hàng hóa Việt Nam",
-      "date": "2026-11-18",
-      "summary": "",
-      "url": "https://mxv.com.vn/uploads/documents/legacy/vi/upload/file/2026/11/872qd-vv-ban-hanh-muc-ky-quy-giao-dich-hang-hoa-tai-so-giao-dich-hang-hoa-viet-nam.pdf"
     },
     {
       "id": "01a27e89-8abe-704b-a41b-93d49ba0a887",
