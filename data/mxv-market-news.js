@@ -1,7 +1,21 @@
 window.MXV_MARKET_NEWS = {
-  "updatedAt": "2026-12-22T14:19:50+00:00",
+  "updatedAt": "2026-12-24T06:21:44+00:00",
   "source": "https://mxv.com.vn/vi/tin-tuc?tab=market",
   "articles": [
+    {
+      "title": "Mưa dư thừa tại Brazil, rủi ro năng suất cà phê Arabica niên vụ 2027 gia tăng",
+      "date": "2026-12-24",
+      "category": "Tin thị trường",
+      "url": "https://mxv.com.vn/vi/tin-tuc/mua-du-thua-tai-brazil-rui-ro-nang-suat-ca-phe-arabica-nien-vu-2027-gia-tang",
+      "image": "https://mxv.com.vn/uploads/news/2026/12/538d0cc3-f73b-4816-ac65-ebc39d62054c.webp"
+    },
+    {
+      "title": "Năng lượng gây sức ép lên MXV-Index, bất chấp cà phê tăng hơn 5%",
+      "date": "2026-12-24",
+      "category": "Nguyên liệu công nghiệp",
+      "url": "https://mxv.com.vn/vi/tin-tuc/nang-luong-gay-suc-ep-len-mxv-index-bat-chap-ca-phe-tang-hon-5percent",
+      "image": "https://mxv.com.vn/uploads/news/2026/12/0c89b6e6-69fc-4e31-82e5-383fd3557282.webp"
+    },
     {
       "title": "Sát hạn EUDR ngày 30/12: 45% lượng cà phê xuất khẩu Brazil đối mặt rào cản truy xuất",
       "date": "2026-12-22",
@@ -22,20 +36,6 @@ window.MXV_MARKET_NEWS = {
       "category": "Tin thị trường",
       "url": "https://mxv.com.vn/vi/tin-tuc/nga-can-nhac-gia-han-thue-xuat-khau-ngu-coc-0percent-den-het-quy-i2027",
       "image": "https://mxv.com.vn/uploads/news/2026/12/dc9f2b11-9182-46de-a736-e9392e477829.webp"
-    },
-    {
-      "title": "MXV-Index tăng gần 1,5%, giá ca cao và dầu thô dẫn dắt đà khởi sắc",
-      "date": "2026-12-21",
-      "category": "Năng lượng",
-      "url": "https://mxv.com.vn/vi/tin-tuc/mxv-index-tang-gan-15percent-gia-ca-cao-va-dau-tho-dan-dat-da-khoi-sac",
-      "image": "https://mxv.com.vn/uploads/news/2026/12/bacdb3c7-38a6-4d4b-878e-e892cb43abf9.webp"
-    },
-    {
-      "title": "Sản lượng gạo toàn cầu đảo chiều suy giảm, chỉ số giá tăng 34%",
-      "date": "2026-12-18",
-      "category": "Tin thị trường",
-      "url": "https://mxv.com.vn/vi/tin-tuc/san-luong-gao-toan-cau-dao-chieu-suy-giam-chi-so-gia-tang-34percent",
-      "image": "https://mxv.com.vn/uploads/news/2026/12/87a90c21-a2f0-412f-965d-4a60dcf529d1.webp"
     }
   ]
 };
