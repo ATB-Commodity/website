@@ -1,7 +1,14 @@
 window.MXV_MARKET_NEWS = {
-  "updatedAt": "2026-12-24T06:21:44+00:00",
+  "updatedAt": "2026-12-25T06:24:08+00:00",
   "source": "https://mxv.com.vn/vi/tin-tuc?tab=market",
   "articles": [
+    {
+      "title": "Giá bạc bật tăng 2,3%, bông trượt đáy hai tuần trước kỳ nghỉ Giáng sinh",
+      "date": "2026-12-25",
+      "category": "Kim loại",
+      "url": "https://mxv.com.vn/vi/tin-tuc/gia-bac-bat-tang-23percent-bong-truot-day-hai-tuan-truoc-ky-nghi-giang-sinh",
+      "image": "https://mxv.com.vn/uploads/news/2026/12/38373776-aca2-4c61-ab20-00400b19ca57.webp"
+    },
     {
       "title": "Mưa dư thừa tại Brazil, rủi ro năng suất cà phê Arabica niên vụ 2027 gia tăng",
       "date": "2026-12-24",
@@ -29,13 +36,6 @@ window.MXV_MARKET_NEWS = {
       "category": "Nông sản",
       "url": "https://mxv.com.vn/vi/tin-tuc/sac-xanh-bao-phu-nong-san-mxv-index-noi-dai-da-tang-4-phien-lien-tiep",
       "image": "https://mxv.com.vn/uploads/news/2026/12/ce78bc7e-9692-42df-b5e7-7cc72390f689.webp"
-    },
-    {
-      "title": "Nga cân nhắc gia hạn thuế xuất khẩu ngũ cốc 0% đến hết quý I/2027",
-      "date": "2026-12-21",
-      "category": "Tin thị trường",
-      "url": "https://mxv.com.vn/vi/tin-tuc/nga-can-nhac-gia-han-thue-xuat-khau-ngu-coc-0percent-den-het-quy-i2027",
-      "image": "https://mxv.com.vn/uploads/news/2026/12/dc9f2b11-9182-46de-a736-e9392e477829.webp"
     }
   ]
 };
