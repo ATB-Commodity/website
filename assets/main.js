@@ -201,6 +201,136 @@ function renderMxvMarketNews(){
   updateControls();
 }
 
+/* ===== NHẬN ĐỊNH TỪ ATB COMMODITY (data/ai-analysis.js) ===== */
+function aiPrice(item,value){
+  return value.toLocaleString('vi-VN',{minimumFractionDigits:item.decimals,maximumFractionDigits:item.decimals});
+}
+function aiReadout(item,bar){
+  const [,month,day]=bar[0].split('-');
+  const [open,high,low,close]=bar.slice(1).map(v=>aiPrice(item,v));
+  return `${day}/${month} · Mở ${open} · Cao ${high} · Thấp ${low} · Đóng ${close}`;
+}
+// Nến 40 phiên. Nến tăng rỗng, nến giảm đặc để không chỉ phân biệt bằng màu.
+function aiChartHTML(item){
+  const W=320,H=190,plotW=256,top=10,plotH=156,step=plotW/item.bars.length;
+  const high=Math.max(item.resistance,...item.bars.map(b=>b[2]));
+  const low=Math.min(item.support,...item.bars.map(b=>b[3]));
+  const y=v=>top+(high-v)/(high-low)*plotH;
+  const candles=item.bars.map(([,o,h,l,c],i)=>{
+    const x=(i+.5)*step,bodyTop=y(Math.max(o,c)),bodyBottom=y(Math.min(o,c));
+    return `<g class="${c>=o?'up':'down'}"><path d="M${x} ${y(h)}V${bodyTop}M${x} ${bodyBottom}V${y(l)}"/><rect x="${x-2}" y="${bodyTop}" width="4" height="${Math.max(1,bodyBottom-bodyTop)}"/></g>`;
+  }).join('');
+  const level=(name,value)=>`<path class="ai-level" d="M0 ${y(value)}H${plotW}"/><text x="${plotW+5}" y="${y(value)-2}">${name}</text><text class="ai-level-value" x="${plotW+5}" y="${y(value)+10}">${aiPrice(item,value)}</text>`;
+  const dayMonth=bar=>bar[0].split('-').reverse().slice(0,2).join('/');
+  const last=item.bars.at(-1);
+  return `<div class="ai-chart" tabindex="0" role="group" aria-label="Biểu đồ nến ${escapeHTML(item.symbol)}, dùng phím mũi tên trái phải để xem từng phiên">
+    <p class="ai-readout" aria-live="polite">${aiReadout(item,last)}</p>
+    <svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+      ${candles}${level('Kháng cự',item.resistance)}${level('Hỗ trợ',item.support)}
+      <path class="ai-cursor" d="M0 ${top}V${top+plotH}" visibility="hidden"/>
+      <text x="0" y="${H-4}">${dayMonth(item.bars[0])}</text><text x="${plotW}" y="${H-4}" text-anchor="end">${dayMonth(last)}</text>
+    </svg>
+  </div>`;
+}
+function bindAiChart(chart,item){
+  const svg=chart.querySelector('svg'),cursor=chart.querySelector('.ai-cursor'),readout=chart.querySelector('.ai-readout');
+  const count=item.bars.length;
+  let index=count-1;
+  const show=next=>{
+    index=Math.max(0,Math.min(count-1,next));
+    cursor.setAttribute('transform',`translate(${(index+.5)*256/count} 0)`);
+    cursor.setAttribute('visibility','visible');
+    readout.textContent=aiReadout(item,item.bars[index]);
+  };
+  const reset=()=>{
+    index=count-1;
+    cursor.setAttribute('visibility','hidden');
+    readout.textContent=aiReadout(item,item.bars[index]);
+  };
+  const point=event=>{
+    const box=svg.getBoundingClientRect();
+    show(Math.floor((event.clientX-box.left)/box.width*320/256*count));
+  };
+  svg.addEventListener('pointermove',point);
+  svg.addEventListener('pointerdown',point);
+  svg.addEventListener('pointerleave',reset);
+  chart.addEventListener('blur',reset);
+  chart.addEventListener('keydown',event=>{
+    const move={ArrowLeft:-1,ArrowRight:1}[event.key];
+    if(!move)return;
+    event.preventDefault();
+    show(index+move);
+  });
+}
+function aiCardHTML(item){
+  const tone={'Tăng':'green','Giảm':'red'}[item.trend]||'navy';
+  // Dữ liệu do AI viết: chỉ nhận link https để chặn javascript: và link lạ kiểu khác.
+  const sources=(item.sources||[]).filter(s=>/^https:\/\//i.test(s.url))
+    .map(s=>`<a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(s.name)}</a>`).join(', ');
+  const chart=item.bars
+    ? aiChartHTML(item)
+    : `<div class="ai-tv"><tv-advanced-chart symbol="${escapeHTML(item.tradingview)}" interval="D" timezone="Asia/Ho_Chi_Minh" hide-top-toolbar hide-side-toolbar></tv-advanced-chart></div>
+    <p class="ai-card-note">Biểu đồ là giá CFD từ TradingView, có thể lệch với giá kỳ hạn dùng trong nhận định.</p>`;
+  return `<article class="ai-card">
+    <div class="ai-card-head"><h3>${escapeHTML(item.symbol)}</h3><span class="tag ${tone}">${escapeHTML(item.trend)}</span></div>
+    ${chart}
+    <dl>
+      <div><dt>Hỗ trợ (đáy 20 phiên)</dt><dd>${aiPrice(item,item.support)}</dd></div>
+      <div><dt>Kháng cự (đỉnh 20 phiên)</dt><dd>${aiPrice(item,item.resistance)}</dd></div>
+      <div class="ai-unit">Đơn vị: ${escapeHTML(item.unit)}</div>
+    </dl>
+    <p>${escapeHTML(item.summary)}</p>
+    <p><b>Rủi ro:</b> ${escapeHTML(item.risk)}</p>
+    ${sources?`<p class="ai-card-sources">Nguồn: ${sources}</p>`:''}
+  </article>`;
+}
+function renderAiAnalysis(){
+  const section=document.getElementById('nhan-dinh');
+  if(!section || typeof AI_ANALYSIS==='undefined' || !AI_ANALYSIS.items?.length)return;
+  const tabs=document.getElementById('aiTabs'),grid=document.getElementById('aiGrid');
+  const groups=[...new Set(AI_ANALYSIS.items.map(item=>item.group))];
+  const date=AI_ANALYSIS.date.split('-').reverse().join('/');
+  document.getElementById('aiMeta').innerHTML=(AI_ANALYSIS.draft?'<b class="tag amber">Bản nháp chờ duyệt</b> ':'')+`Số liệu đến hết phiên ${escapeHTML(date)}`;
+  tabs.innerHTML=groups.map(group=>`<button class="margin-chip" type="button" role="tab" aria-controls="aiGrid" data-ai-group="${escapeHTML(group)}">${escapeHTML(group)}</button>`).join('');
+  const controls=document.getElementById('aiControls');
+  const previous=controls.querySelector('[data-ai-prev]'),next=controls.querySelector('[data-ai-next]');
+  const updateControls=()=>{
+    const end=grid.scrollWidth-grid.clientWidth;
+    controls.hidden=end<=1;
+    previous.disabled=grid.scrollLeft<=1;
+    next.disabled=grid.scrollLeft>=end-1;
+  };
+  const scrollByCard=direction=>{
+    const gap=parseFloat(getComputedStyle(grid).columnGap)||0;
+    grid.scrollBy({left:direction*(grid.firstElementChild.getBoundingClientRect().width+gap),behavior:'smooth'});
+  };
+  previous.addEventListener('click',()=>scrollByCard(-1));
+  next.addEventListener('click',()=>scrollByCard(1));
+  grid.addEventListener('scroll',updateControls,{passive:true});
+  window.addEventListener('resize',updateControls);
+  const select=group=>{
+    tabs.querySelectorAll('button').forEach(button=>{
+      const active=button.dataset.aiGroup===group;
+      button.classList.toggle('active',active);
+      button.setAttribute('aria-selected',active);
+    });
+    const items=AI_ANALYSIS.items.filter(item=>item.group===group);
+    grid.setAttribute('aria-label',group);
+    grid.innerHTML=items.map(aiCardHTML).join('');
+    grid.querySelectorAll('.ai-card').forEach((card,i)=>{
+      if(items[i].bars)bindAiChart(card.querySelector('.ai-chart'),items[i]);
+    });
+    grid.scrollLeft=0;
+    updateControls();
+  };
+  tabs.addEventListener('click',event=>{
+    const button=event.target.closest('[data-ai-group]');
+    if(button)select(button.dataset.aiGroup);
+  });
+  section.hidden=false; // hiện trước để đo được bề rộng slide
+  select(groups[0]);
+}
+
 /* ===== TRANG BẢNG KÝ QUỸ (ky-quy.html) ===== */
 let MARGIN_ROWS_CACHE = [];
 let MARGIN_ACTIVE_GROUP = '';
@@ -512,6 +642,7 @@ function renderBarchartCalendar(){
 renderNews();
 renderBarchartCalendar();
 renderMxvMarketNews();
+renderAiAnalysis();
 renderMxvList();
 renderArticlePage();
 renderListPage();

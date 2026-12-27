@@ -117,6 +117,23 @@
     </div>
   </section>
 
+  <!-- NHẬN ĐỊNH: dữ liệu trong data/ai-analysis.js, ẩn khi chưa có bài -->
+  <section id="nhan-dinh" hidden>
+    <div class="sec-head">
+      <div>
+        <h2>Nhận định từ <span>ATB Commodity</span></h2>
+        <p class="sec-sub" id="aiMeta"></p>
+      </div>
+      <div class="margin-filters" id="aiTabs" role="tablist" aria-label="Chọn nhóm hàng hóa"></div>
+    </div>
+    <div class="ai-slider" id="aiGrid" role="tabpanel"></div>
+    <div class="market-slider-controls ai-slider-controls" id="aiControls" aria-label="Điều khiển thẻ nhận định">
+      <button class="market-slider-btn" type="button" data-ai-prev aria-label="Thẻ trước" title="Thẻ trước">‹</button>
+      <button class="market-slider-btn" type="button" data-ai-next aria-label="Thẻ tiếp theo" title="Thẻ tiếp theo">›</button>
+    </div>
+    <p class="signal-footnote">Nội dung do AI tổng hợp, chỉ mang tính tham khảo, không phải khuyến nghị đầu tư. Nhà đầu tư nên cân nhắc và chịu trách nhiệm về quyết định giao dịch của mình.</p>
+  </section>
+
   <!-- TIN ĐIỀU HÀNH MXV -->
   <section id="mxv">
     <div class="sec-head">
@@ -266,6 +283,7 @@
 <script src="data/mxv-documents.js"></script>
 <script src="data/mxv-market-news.js"></script>
 <script src="data/barchart-calendar.js"></script>
+<script src="data/ai-analysis.js"></script>
 <script src="assets/main.js"></script>
 </body>
 </html>

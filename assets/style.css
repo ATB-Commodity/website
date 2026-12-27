@@ -126,6 +126,35 @@ section{padding:52px 0}
 .news-card:hover h3{color:var(--red)}
 .news-grid .loading,.news-grid .error{color:var(--muted);font-size:13.5px;padding:6px 2px}
 
+/* Nhận định từ ATB Commodity */
+.ai-slider{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain}
+.ai-slider::-webkit-scrollbar{display:none}
+.ai-slider-controls{justify-content:center;margin-top:16px}
+.ai-slider-controls[hidden]{display:none}
+.ai-card{min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;font-size:13.5px;line-height:1.6}
+.ai-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ai-card-head h3{font-size:17px;font-weight:800;color:var(--navy)}
+.ai-card-head .tag{align-self:center}
+.ai-card dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0;border:solid var(--line);border-width:1px 0}
+.ai-card dt{font-size:12px;color:var(--muted)}
+.ai-card dd{font-weight:700;color:var(--navy)}
+.ai-card .ai-unit{grid-column:1/-1;font-size:12px;color:var(--muted)}
+.ai-chart{border-radius:6px}
+.ai-chart:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.ai-chart svg{display:block;width:100%}
+.ai-chart text{fill:var(--muted);font-size:10px}
+.ai-chart .ai-level-value{fill:var(--navy);font-size:11px;font-weight:700}
+.ai-chart .up{stroke:var(--teal);fill:var(--card)}
+.ai-chart .down{stroke:var(--down);fill:var(--down)}
+.ai-level{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 4}
+.ai-cursor{stroke:var(--muted)}
+.ai-readout{min-height:32px;font-size:11px;line-height:16px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ai-tv{height:222px}
+.ai-card-note{font-size:12px;color:var(--muted)}
+.ai-tv tv-advanced-chart{display:block;width:100%;height:100%}
+.ai-card-sources{margin-top:auto;font-size:12px;color:var(--muted)}
+.ai-card-sources a{color:var(--teal);font-weight:600}
+
 /* Bảng ký quỹ */
 .margin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin-bottom:16px}
 .margin-toolbar-left{display:flex;flex-direction:column;gap:2px}
@@ -411,6 +440,7 @@ footer h4{color:#fff;font-size:13.5px;font-weight:700;margin:0 0 10px;line-heigh
   .calendar-event{grid-template-columns:70px minmax(0,1fr);gap:10px}
   .chart-frame{height:440px}
   .market-track{grid-auto-columns:calc((100% - 16px)/2)}
+  .ai-slider{grid-auto-columns:calc((100% - 20px)/2)}
 
   .cta{flex-direction:column;text-align:center;padding:36px 24px}
 }
@@ -420,6 +450,7 @@ footer h4{color:#fff;font-size:13.5px;font-weight:700;margin:0 0 10px;line-heigh
   .logo-img{width:58px}
   .news-grid{grid-template-columns:1fr}
   .market-track{grid-auto-columns:88%}
+  .ai-slider{grid-auto-columns:100%}
   .sec-head{flex-direction:column;align-items:flex-start;gap:8px}
   .sec-head h2{font-size:22px}
   .cta h2{font-size:20px}
