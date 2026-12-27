@@ -126,6 +126,9 @@ section{padding:52px 0}
 .news-card:hover h3{color:var(--red)}
 .news-grid .loading,.news-grid .error{color:var(--muted);font-size:13.5px;padding:6px 2px}
 
+/* Video YouTube */
+.video-frame{display:block;width:100%;max-width:900px;aspect-ratio:16/9;margin:0 auto;border:0;border-radius:var(--radius);background:var(--navy-deep)}
+
 /* Nhận định từ ATB Commodity */
 .ai-slider{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain}
 .ai-slider::-webkit-scrollbar{display:none}
