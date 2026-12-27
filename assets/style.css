@@ -126,14 +126,24 @@ section{padding:52px 0}
 .news-card:hover h3{color:var(--red)}
 .news-grid .loading,.news-grid .error{color:var(--muted);font-size:13.5px;padding:6px 2px}
 
+/* Slide thẻ dùng chung (nhận định, video) */
+.card-slider{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain}
+.card-slider::-webkit-scrollbar{display:none}
+.card-slider-controls{justify-content:center;margin-top:16px}
+.card-slider-controls[hidden]{display:none}
+
 /* Video YouTube */
-.video-frame{display:block;width:100%;max-width:900px;aspect-ratio:16/9;margin:0 auto;border:0;border-radius:var(--radius);background:var(--navy-deep)}
+.video-card{min-width:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.video-card h3{padding:14px 16px 16px;font-size:14.5px;font-weight:700;line-height:1.45;color:var(--navy)}
+.video-media{aspect-ratio:16/9;background:#0b2743}
+.video-media iframe{display:block;width:100%;height:100%;border:0}
+.video-thumb{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.video-thumb img{width:100%;height:100%;object-fit:cover}
+.video-thumb span{position:absolute;inset:0;margin:auto;width:52px;height:52px;display:grid;place-items:center;padding-left:4px;border-radius:50%;background:#e11f24;color:#fff;font-size:20px}
+.video-thumb:hover span{background:#c01318}
+.video-thumb:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
 
 /* Nhận định từ ATB Commodity */
-.ai-slider{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain}
-.ai-slider::-webkit-scrollbar{display:none}
-.ai-slider-controls{justify-content:center;margin-top:16px}
-.ai-slider-controls[hidden]{display:none}
 .ai-card{min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;font-size:13.5px;line-height:1.6}
 .ai-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .ai-card-head h3{font-size:17px;font-weight:800;color:var(--navy)}
@@ -443,7 +453,7 @@ footer h4{color:#fff;font-size:13.5px;font-weight:700;margin:0 0 10px;line-heigh
   .calendar-event{grid-template-columns:70px minmax(0,1fr);gap:10px}
   .chart-frame{height:440px}
   .market-track{grid-auto-columns:calc((100% - 16px)/2)}
-  .ai-slider{grid-auto-columns:calc((100% - 20px)/2)}
+  .card-slider{grid-auto-columns:calc((100% - 20px)/2)}
 
   .cta{flex-direction:column;text-align:center;padding:36px 24px}
 }
@@ -453,7 +463,7 @@ footer h4{color:#fff;font-size:13.5px;font-weight:700;margin:0 0 10px;line-heigh
   .logo-img{width:58px}
   .news-grid{grid-template-columns:1fr}
   .market-track{grid-auto-columns:88%}
-  .ai-slider{grid-auto-columns:100%}
+  .card-slider{grid-auto-columns:100%}
   .sec-head{flex-direction:column;align-items:flex-start;gap:8px}
   .sec-head h2{font-size:22px}
   .cta h2{font-size:20px}

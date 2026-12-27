@@ -1,0 +1,42 @@
+name: Sync YouTube playlist
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - sync_youtube.py
+      - .github/workflows/sync-youtube.yml
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Fetch playlist
+        run: python -m unittest test_sync_youtube && python sync_youtube.py
+
+      - name: Commit changed videos
+        run: |
+          git add data/youtube-videos.js
+          if git diff --cached --quiet; then
+            echo "Playlist is unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: sync YouTube playlist"
+          git pull --rebase
+          git push

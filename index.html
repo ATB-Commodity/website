@@ -126,24 +126,28 @@
       </div>
       <div class="margin-filters" id="aiTabs" role="tablist" aria-label="Chọn nhóm hàng hóa"></div>
     </div>
-    <div class="ai-slider" id="aiGrid" role="tabpanel"></div>
-    <div class="market-slider-controls ai-slider-controls" id="aiControls" aria-label="Điều khiển thẻ nhận định">
-      <button class="market-slider-btn" type="button" data-ai-prev aria-label="Thẻ trước" title="Thẻ trước">‹</button>
-      <button class="market-slider-btn" type="button" data-ai-next aria-label="Thẻ tiếp theo" title="Thẻ tiếp theo">›</button>
+    <div class="card-slider" id="aiGrid" role="tabpanel"></div>
+    <div class="market-slider-controls card-slider-controls" id="aiControls" aria-label="Điều khiển thẻ nhận định">
+      <button class="market-slider-btn" type="button" data-slider-prev aria-label="Thẻ trước" title="Thẻ trước">‹</button>
+      <button class="market-slider-btn" type="button" data-slider-next aria-label="Thẻ tiếp theo" title="Thẻ tiếp theo">›</button>
     </div>
     <p class="signal-footnote">Nội dung do AI tổng hợp, chỉ mang tính tham khảo, không phải khuyến nghị đầu tư. Nhà đầu tư nên cân nhắc và chịu trách nhiệm về quyết định giao dịch của mình.</p>
   </section>
 
-  <!-- VIDEO: nhúng cả playlist YouTube, video mới thêm vào playlist tự hiện -->
-  <section id="video">
+  <!-- VIDEO: danh sách tự đồng bộ từ playlist YouTube vào data/youtube-videos.js -->
+  <section id="video" hidden>
     <div class="sec-head">
       <div>
-        <h2>Cùng Buffy tìm hiểu về <span>hàng hóa phái sinh</span></h2>
+        <h2>Cùng Búp Phi tìm hiểu về <span>hàng hóa phái sinh</span></h2>
         <p class="sec-sub">Chuỗi video kiến thức cơ bản dành cho người mới bắt đầu.</p>
       </div>
       <a class="more" href="https://www.youtube.com/playlist?list=PLOZ9c4bP4Vsc" target="_blank" rel="noopener noreferrer">Xem trên YouTube →</a>
     </div>
-    <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLOZ9c4bP4Vsc" title="Playlist Cùng Buffy tìm hiểu về hàng hóa phái sinh" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="card-slider" id="videoSlider"></div>
+    <div class="market-slider-controls card-slider-controls" id="videoControls" aria-label="Điều khiển danh sách video">
+      <button class="market-slider-btn" type="button" data-slider-prev aria-label="Video trước" title="Video trước">‹</button>
+      <button class="market-slider-btn" type="button" data-slider-next aria-label="Video tiếp theo" title="Video tiếp theo">›</button>
+    </div>
   </section>
 
   <!-- TIN ĐIỀU HÀNH MXV -->
@@ -297,6 +301,7 @@
 <script src="data/barchart-calendar.js"></script>
 <script src="data/ai-analysis.js"></script>
 <script src="data/ai-prices.js"></script>
+<script src="data/youtube-videos.js"></script>
 <script src="assets/main.js"></script>
 </body>
 </html>

@@ -201,6 +201,57 @@ function renderMxvMarketNews(){
   updateControls();
 }
 
+/* ===== SLIDE THẺ DÙNG CHUNG (nhận định, video) ===== */
+function bindCardSlider(slider,controls){
+  const previous=controls.querySelector('[data-slider-prev]'),next=controls.querySelector('[data-slider-next]');
+  const updateControls=()=>{
+    const end=slider.scrollWidth-slider.clientWidth;
+    controls.hidden=end<=1;
+    previous.disabled=slider.scrollLeft<=1;
+    next.disabled=slider.scrollLeft>=end-1;
+  };
+  const scrollByCard=direction=>{
+    const gap=parseFloat(getComputedStyle(slider).columnGap)||0;
+    slider.scrollBy({left:direction*(slider.firstElementChild.getBoundingClientRect().width+gap),behavior:'smooth'});
+  };
+  previous.addEventListener('click',()=>scrollByCard(-1));
+  next.addEventListener('click',()=>scrollByCard(1));
+  slider.addEventListener('scroll',updateControls,{passive:true});
+  window.addEventListener('resize',updateControls);
+  return updateControls;
+}
+
+/* ===== VIDEO YOUTUBE (data/youtube-videos.js) ===== */
+function videoThumbHTML(video){
+  return `<button class="video-thumb" type="button" aria-label="Phát video: ${escapeHTML(video.title)}">
+    <img src="https://i.ytimg.com/vi/${escapeHTML(video.id)}/hqdefault.jpg" alt="" loading="lazy">
+    <span aria-hidden="true">▶</span>
+  </button>`;
+}
+function renderVideos(){
+  const section=document.getElementById('video');
+  if(!section || typeof YOUTUBE_VIDEOS==='undefined' || !YOUTUBE_VIDEOS.length)return;
+  const slider=document.getElementById('videoSlider');
+  slider.innerHTML=YOUTUBE_VIDEOS.map(video=>`<article class="video-card">
+    <div class="video-media">${videoThumbHTML(video)}</div>
+    <h3>${escapeHTML(video.title)}</h3>
+  </article>`).join('');
+  const media=[...slider.querySelectorAll('.video-media')];
+  let playing=-1;
+  slider.addEventListener('click',event=>{
+    const thumb=event.target.closest('.video-thumb');
+    if(!thumb)return;
+    // Chỉ phát một video: trả video đang phát về ảnh bìa.
+    if(playing>=0)media[playing].innerHTML=videoThumbHTML(YOUTUBE_VIDEOS[playing]);
+    playing=media.indexOf(thumb.parentElement);
+    const video=YOUTUBE_VIDEOS[playing];
+    media[playing].innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}?autoplay=1&rel=0" title="${escapeHTML(video.title)}" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    media[playing].firstElementChild.focus();
+  });
+  section.hidden=false;
+  bindCardSlider(slider,document.getElementById('videoControls'))();
+}
+
 /* ===== NHẬN ĐỊNH TỪ ATB COMMODITY (chữ: data/ai-analysis.js, giá: data/ai-prices.js) ===== */
 function aiPrice(item,value){
   return value.toLocaleString('vi-VN',{minimumFractionDigits:item.decimals,maximumFractionDigits:item.decimals});
@@ -309,22 +360,7 @@ function renderAiAnalysis(){
   const date=aiDate(allItems.map(item=>item.date).sort().at(-1));
   document.getElementById('aiMeta').innerHTML=(AI_ANALYSIS.draft?'<b class="tag amber">Bản nháp chờ duyệt</b> ':'')+`Số liệu đến hết phiên ${escapeHTML(date)}`;
   tabs.innerHTML=groups.map(group=>`<button class="margin-chip" type="button" role="tab" aria-controls="aiGrid" data-ai-group="${escapeHTML(group)}">${escapeHTML(group)}</button>`).join('');
-  const controls=document.getElementById('aiControls');
-  const previous=controls.querySelector('[data-ai-prev]'),next=controls.querySelector('[data-ai-next]');
-  const updateControls=()=>{
-    const end=grid.scrollWidth-grid.clientWidth;
-    controls.hidden=end<=1;
-    previous.disabled=grid.scrollLeft<=1;
-    next.disabled=grid.scrollLeft>=end-1;
-  };
-  const scrollByCard=direction=>{
-    const gap=parseFloat(getComputedStyle(grid).columnGap)||0;
-    grid.scrollBy({left:direction*(grid.firstElementChild.getBoundingClientRect().width+gap),behavior:'smooth'});
-  };
-  previous.addEventListener('click',()=>scrollByCard(-1));
-  next.addEventListener('click',()=>scrollByCard(1));
-  grid.addEventListener('scroll',updateControls,{passive:true});
-  window.addEventListener('resize',updateControls);
+  const updateControls=bindCardSlider(grid,document.getElementById('aiControls'));
   const select=group=>{
     tabs.querySelectorAll('button').forEach(button=>{
       const active=button.dataset.aiGroup===group;
@@ -660,6 +696,7 @@ renderNews();
 renderBarchartCalendar();
 renderMxvMarketNews();
 renderAiAnalysis();
+renderVideos();
 renderMxvList();
 renderArticlePage();
 renderListPage();
