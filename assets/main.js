@@ -201,9 +201,17 @@ function renderMxvMarketNews(){
   updateControls();
 }
 
-/* ===== NHẬN ĐỊNH TỪ ATB COMMODITY (data/ai-analysis.js) ===== */
+/* ===== NHẬN ĐỊNH TỪ ATB COMMODITY (chữ: data/ai-analysis.js, giá: data/ai-prices.js) ===== */
 function aiPrice(item,value){
   return value.toLocaleString('vi-VN',{minimumFractionDigits:item.decimals,maximumFractionDigits:item.decimals});
+}
+function aiDate(value){
+  return value.split('-').reverse().join('/');
+}
+function aiPriceSummary(item){
+  const change=item.change===0?'không đổi':`${item.change>0?'tăng':'giảm'} ${Math.abs(item.change).toLocaleString('vi-VN',{minimumFractionDigits:2})}%`;
+  const side=average=>item.close>average?'trên':item.close<average?'dưới':'ngang';
+  return `Phiên ${aiDate(item.date)}: giá ${change}, ở mức ${aiPrice(item,item.close)} ${item.unit}. Giá đang ${side(item.sma20)} trung bình 20 phiên (${aiPrice(item,item.sma20)}) và ${side(item.sma50)} trung bình 50 phiên (${aiPrice(item,item.sma50)}).`;
 }
 function aiReadout(item,bar){
   const [,month,day]=bar[0].split('-');
@@ -265,7 +273,8 @@ function bindAiChart(chart,item){
 function aiCardHTML(item){
   const tone={'Tăng':'green','Giảm':'red'}[item.trend]||'navy';
   // Dữ liệu do AI viết: chỉ nhận link https để chặn javascript: và link lạ kiểu khác.
-  const sources=(item.sources||[]).filter(s=>/^https:\/\//i.test(s.url))
+  const priceSource=item.source?[{name:'Yahoo Finance',url:`https://finance.yahoo.com/quote/${item.source}/history`}]:[];
+  const sources=[...(item.sources||[]),...priceSource].filter(s=>/^https:\/\//i.test(s.url))
     .map(s=>`<a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(s.name)}</a>`).join(', ');
   const chart=item.bars
     ? aiChartHTML(item)
@@ -279,17 +288,25 @@ function aiCardHTML(item){
       <div><dt>Kháng cự (đỉnh 20 phiên)</dt><dd>${aiPrice(item,item.resistance)}</dd></div>
       <div class="ai-unit">Đơn vị: ${escapeHTML(item.unit)}</div>
     </dl>
-    <p>${escapeHTML(item.summary)}</p>
+    <p>${escapeHTML(aiPriceSummary(item))}</p>
+    <p><b>Tin tác động (${escapeHTML(aiDate(AI_ANALYSIS.date))}):</b> ${escapeHTML(item.note)}</p>
     <p><b>Rủi ro:</b> ${escapeHTML(item.risk)}</p>
     ${sources?`<p class="ai-card-sources">Nguồn: ${sources}</p>`:''}
   </article>`;
 }
 function renderAiAnalysis(){
   const section=document.getElementById('nhan-dinh');
-  if(!section || typeof AI_ANALYSIS==='undefined' || !AI_ANALYSIS.items?.length)return;
+  if(!section || typeof AI_ANALYSIS==='undefined')return;
+  const prices=typeof AI_PRICES==='undefined'?{}:AI_PRICES;
+  // Thiếu giá thì bỏ thẻ đó, không hiện thẻ trống.
+  const allItems=AI_ANALYSIS.items
+    .map(item=>({...item,...(item.manualPrice||prices[item.price])}))
+    .filter(item=>item.date)
+    .map(item=>({...item,symbol:`${item.name} ${item.contract}`}));
+  if(!allItems.length)return;
   const tabs=document.getElementById('aiTabs'),grid=document.getElementById('aiGrid');
-  const groups=[...new Set(AI_ANALYSIS.items.map(item=>item.group))];
-  const date=AI_ANALYSIS.date.split('-').reverse().join('/');
+  const groups=[...new Set(allItems.map(item=>item.group))];
+  const date=aiDate(allItems.map(item=>item.date).sort().at(-1));
   document.getElementById('aiMeta').innerHTML=(AI_ANALYSIS.draft?'<b class="tag amber">Bản nháp chờ duyệt</b> ':'')+`Số liệu đến hết phiên ${escapeHTML(date)}`;
   tabs.innerHTML=groups.map(group=>`<button class="margin-chip" type="button" role="tab" aria-controls="aiGrid" data-ai-group="${escapeHTML(group)}">${escapeHTML(group)}</button>`).join('');
   const controls=document.getElementById('aiControls');
@@ -314,7 +331,7 @@ function renderAiAnalysis(){
       button.classList.toggle('active',active);
       button.setAttribute('aria-selected',active);
     });
-    const items=AI_ANALYSIS.items.filter(item=>item.group===group);
+    const items=allItems.filter(item=>item.group===group);
     grid.setAttribute('aria-label',group);
     grid.innerHTML=items.map(aiCardHTML).join('');
     grid.querySelectorAll('.ai-card').forEach((card,i)=>{

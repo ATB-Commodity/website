@@ -1,0 +1,47 @@
+name: Sync ATB outlook prices
+
+on:
+  schedule:
+    # 05:43 giờ Việt Nam, sau khi phiên Mỹ đóng; lần 10:43 lấy lại giá thanh toán đã chốt.
+    - cron: "43 22 * * 1-5"
+    - cron: "43 3 * * 2-6"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - sync_ai_prices.py
+      - .github/workflows/sync-ai-prices.yml
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Test price sync
+        run: python -m unittest test_sync_ai_prices
+
+      - name: Fetch prices
+        run: python sync_ai_prices.py
+
+      - name: Commit changed prices
+        run: |
+          git add data/ai-prices.js
+          if git diff --cached --quiet; then
+            echo "Prices are unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: sync ATB outlook prices"
+          git pull --rebase
+          git push
