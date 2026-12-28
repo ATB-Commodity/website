@@ -94,68 +94,6 @@ function loadGvizJSONP(sheetId, opts, onData, onError){
   document.body.appendChild(script);
 }
 
-/* ===== TRANG CHỦ: RENDER "TIN TỨC NỔI BẬT" (RSS Investing.com qua rss2json) =====
-   rss2json.com đọc RSS hộ trình duyệt vì investing.com không bật CORS cho
-   fetch() trực tiếp. Free tier không cần API key nhưng bị giới hạn lượt gọi
-   dùng chung toàn rss2json — nếu cần ổn định hơn, đăng ký API key miễn phí
-   tại rss2json.com rồi gán vào NEWS_API_KEY bên dưới. */
-const NEWS_RSS_URL = "https://vn.investing.com/rss/news_11.rss";
-const NEWS_API_KEY = ""; // để trống nếu chưa có key riêng
-const NEWS_MAX_COUNT = 6;
-
-// Dữ liệu dự phòng khi không tải được RSS (mất mạng, rss2json chặn quota…).
-const NEWS_FALLBACK = [
-  { title:"Chỉ số hàng hải Baltic tăng nhẹ nhờ tàu capesize khởi sắc", pubDate:"2026-09-08 12:49:56", author:"Investing.com", link:"https://vn.investing.com/news/commodities-news/chi-so-hang-hai-baltic-tang-nhe-nho-tau-capesize-khoi-sac-93CH-2708017", thumbnail:"https://content-media.investing.com/news/LYNXNPEC9611I_M.jpg" },
-  { title:"Giá khí đốt châu Âu tăng vọt lên mức cao nhất kể từ năm 2023 do căng thẳng Iran", pubDate:"2026-09-08 11:10:36", author:"Investing.com", link:"https://vn.investing.com/news/commodities-news/gia-khi-dot-chau-au-tang-vot-len-muc-cao-nhat-ke-tu-nam-2023-do-cang-thang-iran-2707826", thumbnail:"https://content-media.investing.com/news/NaturalGas_800x533_L_1744805528.jpg" },
-  { title:"Vì sao giá vàng nhẫn cao hơn vàng SJC?", pubDate:"2026-09-08 09:46:22", author:"Vietstock", link:"https://vn.investing.com/news/commodities-news/vi-sao-gia-vang-nhan-cao-hon-vang-sjc-2707698", thumbnail:"https://content-media.investing.com/vn/content/pic7eb5890a578f6ae703c074b30252a1bd.png" },
-  { title:"Nhu cầu nhiên liệu của Ấn Độ giảm 2,8% trong tháng 8", pubDate:"2026-09-08 08:57:12", author:"Investing.com", link:"https://vn.investing.com/news/commodities-news/nhu-cau-nhien-lieu-cua-an-do-giam-28-trong-thang-8-93CH-2707650", thumbnail:"https://content-media.investing.com/news/OilwellinColorado_800x533_L_1645345712.jpg" },
-  { title:"Goldman Sachs nâng dự báo giá dầu khi gián đoạn Trung Đông kéo dài đến 2027", pubDate:"2026-09-08 07:27:48", author:"Investing.com", link:"https://vn.investing.com/news/commodities-news/goldman-sachs-nang-du-bao-gia-dau-khi-gian-doan-trung-dong-keo-dai-den-2027-2707596", thumbnail:"https://content-media.investing.com/news/moved_LYNXNPEKB40PZ_L.jpg" },
-  { title:"PBoC mua 20,2 tấn vàng trong tháng 8, kéo dài chuỗi mua ròng 22 tháng", pubDate:"2026-09-08 04:52:08", author:"Investing.com", link:"https://vn.investing.com/news/commodities-news/pboc-mua-202-tan-vang-trong-thang-8-keo-dai-chuoi-mua-rong-22-thang-2707517", thumbnail:"https://content-media.investing.com/news/moved_LYNXMPEHAF0OM-ORUBS_L.jpg" }
-];
-
-function formatNewsDate(pubDate){
-  // rss2json chuẩn hóa pubDate về dạng "YYYY-MM-DD HH:mm:ss".
-  const m=/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/.exec(pubDate||'');
-  return m ? `${m[3]}/${m[2]} ${m[4]}:${m[5]}` : (pubDate||'');
-}
-
-function newsCardHTML(n){
-  const thumb=n.thumbnail||'';
-  return `
-    <a class="news-card" href="${n.link}" target="_blank" rel="noopener">
-      <div class="news-thumb" style="${thumb?`background-image:url('${thumb}')`:''}"></div>
-      <div class="news-body">
-        <div class="news-meta"><span>${n.author||'Investing.com'}</span><span>·</span><span>${formatNewsDate(n.pubDate)}</span></div>
-        <h3>${n.title}</h3>
-      </div>
-    </a>`;
-}
-
-function renderNews(){
-  const el=document.getElementById('newsGrid');
-  if(!el)return;
-
-  const showFallback=()=>{ el.innerHTML=NEWS_FALLBACK.slice(0,NEWS_MAX_COUNT).map(newsCardHTML).join(''); };
-
-  el.innerHTML=`<p class="loading">Đang tải tin tức…</p>`;
-
-  // "count" là tham số trả phí trên rss2json (báo lỗi nếu không có api_key)
-  // nên cắt bớt danh sách ở client bằng slice() thay vì gửi count= lên API.
-  const apiUrl=`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(NEWS_RSS_URL)}${NEWS_API_KEY?`&api_key=${NEWS_API_KEY}`:''}`;
-
-  fetch(apiUrl)
-    .then(res=>res.json())
-    .then(json=>{
-      if(json.status!=='ok' || !json.items || !json.items.length){ showFallback(); return; }
-      const items=json.items.slice(0,NEWS_MAX_COUNT).map(it=>({
-        title:it.title, pubDate:it.pubDate, link:it.link, author:it.author,
-        thumbnail:(it.enclosure&&it.enclosure.link) || it.thumbnail || ''
-      }));
-      el.innerHTML=items.map(newsCardHTML).join('');
-    })
-    .catch(showFallback);
-}
-
 /* ===== SLIDER: TIN THỊ TRƯỜNG MXV ===== */
 function renderMxvMarketNews(){
   const slider=document.getElementById('marketSlider');
@@ -692,7 +630,6 @@ function renderBarchartCalendar(){
   renderMonth();
 }
 
-renderNews();
 renderBarchartCalendar();
 renderMxvMarketNews();
 renderAiAnalysis();

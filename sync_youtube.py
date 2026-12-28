@@ -13,9 +13,11 @@ NS = {"atom": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/s
 
 
 def parse(feed):
+    # Chuỗi bài hướng dẫn: xếp video đăng trước lên trước (#1, #2, ...).
+    entries = sorted(ET.fromstring(feed).findall("atom:entry", NS), key=lambda e: e.findtext("atom:published", namespaces=NS))
     return [
         {"id": entry.findtext("yt:videoId", namespaces=NS), "title": entry.findtext("atom:title", namespaces=NS)}
-        for entry in ET.fromstring(feed).findall("atom:entry", NS)
+        for entry in entries
     ]
 
 
