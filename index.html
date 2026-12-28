@@ -93,19 +93,19 @@
     </div>
   </section>
 
-  <!-- TIN THỊ TRƯỜNG MXV -->
+  <!-- TIN THỊ TRƯỜNG: tự đồng bộ từ RSS Commodities.vn vào data/market-news.js -->
   <section id="tin-thi-truong">
     <div class="sec-head">
       <div>
         <h2>Tin <span>thị trường</span></h2>
-        <p class="sec-sub">Diễn biến giá Nông Sản, Kim Loại, Nguyên liệu công nghiệp</p>
+        <p class="sec-sub">Tin nhanh kinh tế và hàng hóa. Nguồn: <a href="https://commodities.vn/c/breaking-news/" target="_blank" rel="noopener noreferrer">Commodities.vn</a></p>
       </div>
       <div class="market-slider-controls" aria-label="Điều khiển tin thị trường">
         <button class="market-slider-btn" type="button" data-market-prev aria-label="Tin trước" title="Tin trước">‹</button>
         <button class="market-slider-btn" type="button" data-market-next aria-label="Tin tiếp theo" title="Tin tiếp theo">›</button>
       </div>
     </div>
-    <div class="market-slider" id="marketSlider" aria-label="Tin thị trường mới nhất từ MXV" tabindex="0">
+    <div class="market-slider" id="marketSlider" aria-label="Tin thị trường mới nhất từ Commodities.vn" tabindex="0">
       <div class="market-track" id="marketNews"></div>
     </div>
   </section>
@@ -286,7 +286,7 @@
 
 <script src="data/articles.js"></script>
 <script src="data/mxv-documents.js"></script>
-<script src="data/mxv-market-news.js"></script>
+<script src="data/market-news.js"></script>
 <script src="data/barchart-calendar.js"></script>
 <script src="data/ai-analysis.js"></script>
 <script src="data/ai-prices.js"></script>

@@ -94,15 +94,15 @@ function loadGvizJSONP(sheetId, opts, onData, onError){
   document.body.appendChild(script);
 }
 
-/* ===== SLIDER: TIN THỊ TRƯỜNG MXV ===== */
-function renderMxvMarketNews(){
+/* ===== SLIDER: TIN THỊ TRƯỜNG (data/market-news.js) ===== */
+function renderMarketNews(){
   const slider=document.getElementById('marketSlider');
   const track=document.getElementById('marketNews');
   if(!slider || !track)return;
 
-  const articles=typeof MXV_MARKET_NEWS==='undefined'?[]:MXV_MARKET_NEWS.articles||[];
+  const articles=typeof MARKET_NEWS==='undefined'?[]:MARKET_NEWS;
   if(!articles.length){
-    track.innerHTML='<p class="market-empty">Chưa tải được tin thị trường MXV.</p>';
+    track.innerHTML='<p class="market-empty">Chưa tải được tin thị trường.</p>';
     return;
   }
 
@@ -631,7 +631,7 @@ function renderBarchartCalendar(){
 }
 
 renderBarchartCalendar();
-renderMxvMarketNews();
+renderMarketNews();
 renderAiAnalysis();
 renderVideos();
 renderMxvList();

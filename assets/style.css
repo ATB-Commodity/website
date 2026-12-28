@@ -200,7 +200,7 @@ main p,main li,.foot-legal{text-align:justify}
 .mxv-item h3{font-size:14.5px;font-weight:700;color:var(--navy);line-height:1.45}
 .mxv-item small{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
 
-/* MXV market news carousel */
+/* Market news carousel */
 .market-slider-controls{display:flex;gap:8px;flex-shrink:0}
 .market-slider-btn{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--navy);font:inherit;font-size:25px;line-height:1;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .market-slider-btn:hover:not(:disabled){background:var(--navy);border-color:var(--navy);color:#fff}
