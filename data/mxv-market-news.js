@@ -1,7 +1,14 @@
 window.MXV_MARKET_NEWS = {
-  "updatedAt": "2026-12-25T06:24:08+00:00",
+  "updatedAt": "2026-12-28T06:54:55+00:00",
   "source": "https://mxv.com.vn/vi/tin-tuc?tab=market",
   "articles": [
+    {
+      "title": "Thị trường hàng hóa thế giới biến động trái chiều trước kỳ nghỉ năm mới",
+      "date": "2026-12-28",
+      "category": "Nguyên liệu công nghiệp",
+      "url": "https://mxv.com.vn/vi/tin-tuc/thi-truong-hang-hoa-the-gioi-bien-dong-trai-chieu-truoc-ky-nghi-nam-moi",
+      "image": "https://mxv.com.vn/uploads/news/2026/12/4c274e79-c3d6-4823-9ef9-858c0328495f.webp"
+    },
     {
       "title": "Giá bạc bật tăng 2,3%, bông trượt đáy hai tuần trước kỳ nghỉ Giáng sinh",
       "date": "2026-12-25",
@@ -29,13 +36,6 @@ window.MXV_MARKET_NEWS = {
       "category": "Tin thị trường",
       "url": "https://mxv.com.vn/vi/tin-tuc/sat-han-eudr-ngay-3012-45percent-luong-ca-phe-xuat-khau-brazil-doi-mat-rao-can-truy-xuat",
       "image": "https://mxv.com.vn/uploads/news/2026/12/2c8cbd58-53aa-4bad-b0d9-b5906e58d85e.webp"
-    },
-    {
-      "title": "Sắc xanh bao phủ nông sản, MXV-Index nối dài đà tăng 4 phiên liên tiếp",
-      "date": "2026-12-22",
-      "category": "Nông sản",
-      "url": "https://mxv.com.vn/vi/tin-tuc/sac-xanh-bao-phu-nong-san-mxv-index-noi-dai-da-tang-4-phien-lien-tiep",
-      "image": "https://mxv.com.vn/uploads/news/2026/12/ce78bc7e-9692-42df-b5e7-7cc72390f689.webp"
     }
   ]
 };
