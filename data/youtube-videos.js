@@ -19,5 +19,9 @@ window.YOUTUBE_VIDEOS = [
   {
     "id": "x0rXAHDKzSc",
     "title": "Hợp đồng đáo hạn thì sao? Quên đóng có bị giao 127 tấn ngô? | Búp Phi giải đáp #5"
+  },
+  {
+    "id": "2c-ROerl8gA",
+    "title": "Ai vận hành thị trường hàng hóa phái sinh ở Việt Nam? | Búp Phi giải đáp #6"
   }
 ];
