@@ -1,6 +1,6 @@
 """Cập nhật giá, biểu đồ, hỗ trợ/kháng cự và xu hướng cho mục "Nhận định từ ATB Commodity".
 
-Chỉ ghi data/ai-prices.js. Phần chữ trong data/ai-analysis.js do người của ATB duyệt, script không đụng tới.
+Chỉ ghi data/ai-prices.js. Phần chữ trong data/ai-analysis.js do tác vụ hẹn giờ "nhan-dinh-atb" viết, script không đụng tới.
 Một mã lỗi thì dừng và không ghi gì, website giữ nguyên số liệu cũ kèm ngày cũ.
 """
 import json

@@ -1,7 +1,7 @@
-// Phần chữ của mục "Nhận định từ ATB Commodity". Chỉ đăng bài đã được người của ATB duyệt; bản nháp thì đặt draft thành true.
+// Phần chữ của mục "Nhận định từ ATB Commodity". Tác vụ hẹn giờ "nhan-dinh-atb" của Claude viết lại mỗi sáng thứ 3 đến thứ 7, không qua duyệt; phải qua check_ai_analysis.py mới được đăng.
 // Giá, biểu đồ, hỗ trợ/kháng cự, xu hướng: tự cập nhật trong data/ai-prices.js theo mã "price". Vì vậy không viết mức giá vào note/risk.
 // date: ngày viết phần chữ, hiện cạnh "Tin tác động". items rỗng thì cả mục tự ẩn.
-// manualPrice: dùng cho Robusta, phải sửa tay vì chưa có nguồn giá tự động.
+// manualPrice: dùng cho Robusta, tác vụ đọc từ Barchart vì Yahoo không có mã này.
 window.AI_ANALYSIS = {
   "draft": false,
   "date": "2026-12-24",
