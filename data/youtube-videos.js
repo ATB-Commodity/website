@@ -23,5 +23,13 @@ window.YOUTUBE_VIDEOS = [
   {
     "id": "2c-ROerl8gA",
     "title": "Ai vận hành thị trường hàng hóa phái sinh ở Việt Nam? | Búp Phi giải đáp #6"
+  },
+  {
+    "id": "MQnVd_4dYTQ",
+    "title": "Hàng hóa phái sinh có hợp pháp ở Việt Nam không? | Búp Phi giải đáp #7"
+  },
+  {
+    "id": "frLhSuX7CW0",
+    "title": "5 nguyên tắc cần nhớ trước lần giao dịch hàng hóa đầu tiên | Búp Phi giải đáp #8"
   }
 ];
