@@ -67,29 +67,33 @@
     <div class="sec-head">
       <div>
         <h2>Lịch <span>kinh tế</span></h2>
-        <p class="sec-sub">Lịch công bố các dự liệu và báo cáo quan trọng được tổng hợp bởi ATB Commodity.</p>
+        <p class="sec-sub">Báo cáo hàng hóa, dữ liệu vĩ mô và sự kiện địa chính trị tác động đến giá hàng hóa, theo giờ Việt Nam.</p>
       </div>
     </div>
-    <div class="barchart-calendar" id="barchartCalendar">
-      <div class="calendar-toolbar">
-        <div class="calendar-month-nav">
-          <button class="calendar-nav-btn" type="button" data-calendar-prev aria-label="Tháng trước" title="Tháng trước">‹</button>
-          <h3 id="calendarMonthTitle"></h3>
-          <button class="calendar-nav-btn" type="button" data-calendar-next aria-label="Tháng sau" title="Tháng sau">›</button>
+    <div class="cal" id="commodityCalendar">
+      <button class="cal-next" type="button" data-cal="next" hidden></button>
+      <div class="cal-toolbar">
+        <div class="cal-week">
+          <button class="calendar-nav-btn" type="button" data-cal="prev" aria-label="Tuần trước" title="Tuần trước">‹</button>
+          <b data-cal="range"></b>
+          <button class="calendar-nav-btn" type="button" data-cal="following" aria-label="Tuần sau" title="Tuần sau">›</button>
+          <button class="margin-chip" type="button" data-cal="today">Hôm nay</button>
+        </div>
+        <div class="margin-filters" role="group" aria-label="Lọc theo nhãn tin">
+          <button class="margin-chip" type="button" data-group="">Tất cả</button>
+          <button class="margin-chip" type="button" data-group="Nông sản">Nông sản</button>
+          <button class="margin-chip" type="button" data-group="NLCN">NLCN</button>
+          <button class="margin-chip" type="button" data-group="Kim loại">Kim loại</button>
+          <button class="margin-chip" type="button" data-group="Năng lượng">Năng lượng</button>
+          <button class="margin-chip" type="button" data-group="Vĩ mô">Vĩ mô</button>
+          <button class="margin-chip" type="button" data-group="Địa chính trị">Địa chính trị</button>
         </div>
       </div>
-      <div class="calendar-month-tabs" id="calendarMonthTabs" role="tablist" aria-label="Chọn tháng"></div>
-      <div class="calendar-weekdays" aria-hidden="true">
-        <span>Th 2</span><span>Th 3</span><span>Th 4</span><span>Th 5</span><span>Th 6</span><span>Th 7</span><span>CN</span>
+      <div class="cal-days" data-cal="days"></div>
+      <div class="cal-panel" aria-live="polite">
+        <h3 data-cal="title"></h3>
+        <div data-cal="events"></div>
       </div>
-      <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="Lịch sự kiện"></div>
-      <section class="calendar-day-panel" aria-live="polite">
-        <div class="calendar-day-heading">
-          <h4 id="calendarDayTitle"></h4>
-          <span id="calendarDayCount"></span>
-        </div>
-        <div class="calendar-events" id="calendarEvents"></div>
-      </section>
     </div>
   </section>
 
@@ -287,7 +291,7 @@
 <script src="data/articles.js"></script>
 <script src="data/mxv-documents.js"></script>
 <script src="data/market-news.js"></script>
-<script src="data/barchart-calendar.js"></script>
+<script src="data/commodity-calendar.js"></script>
 <script src="data/ai-analysis.js"></script>
 <script src="data/ai-prices.js"></script>
 <script src="data/youtube-videos.js"></script>
