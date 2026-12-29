@@ -1,5 +1,5 @@
 window.MXV_DOCUMENTS = {
-  "updatedAt": "2026-12-28T06:54:55+00:00",
+  "updatedAt": "2026-12-29T20:08:09+00:00",
   "sources": {
     "ky-quy": "https://mxv.com.vn/vi/van-ban-dieu-hanh?cat=ky-quy",
     "lich-nghi": "https://mxv.com.vn/vi/van-ban-dieu-hanh?cat=lich-nghi"
@@ -177,13 +177,13 @@ window.MXV_DOCUMENTS = {
       "url": "https://mxv.com.vn/uploads/documents/2026/12/d5a3c63f-29fa-451c-9130-c27b9e833050.pdf"
     },
     {
-      "id": "01a27e67-24df-71d3-8f7f-e72c1191847b",
+      "id": "01a2c0b4-24e5-7039-b29f-34baecfa35fe",
       "category": "lich-nghi",
-      "number": "480/TB/GD-MXV",
-      "title": "Thông báo nghỉ giao dịch một số mặt hàng tại Sở Giao dịch Hàng hóa Việt Nam",
-      "date": "2026-05-20",
+      "number": "Số: 499/TB/GD-MXV",
+      "title": "Thông báo V/v: Nghỉ giao dịch một số mặt hàng tại Sở Giao dịch Hàng hoá Việt Nam",
+      "date": "2026-05-28",
       "summary": "",
-      "url": "https://mxv.com.vn/uploads/documents/2026/12/10099287-6942-4691-a3e6-65050469414c.pdf"
+      "url": "https://mxv.com.vn/uploads/documents/legacy/vi/upload/file/2026/05/499tb-nghi-giao-dich-mot-so-mat-hang-tai-so-giao-dich-hang-hoa-viet-nam.pdf"
     }
   ]
 };
