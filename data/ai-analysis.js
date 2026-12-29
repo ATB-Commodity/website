@@ -4,7 +4,7 @@
 // manualPrice: dùng cho Robusta, tác vụ đọc từ Barchart vì Yahoo không có mã này.
 window.AI_ANALYSIS = {
   "draft": false,
-  "date": "2026-12-24",
+  "date": "2026-12-29",
   "items": [
     {
       "group": "Kim loại",
@@ -12,12 +12,12 @@ window.AI_ANALYSIS = {
       "price": "SI",
       "unit": "USD/oz",
       "decimals": 2,
-      "note": "USD suy yếu và Mỹ – Trung gia hạn đình chiến thương mại hỗ trợ giá bạc.",
-      "risk": "Thanh khoản mỏng dịp lễ có thể khuếch đại biến động. USD yếu thêm có thể kéo dài nhịp hồi.",
+      "note": "Lãi suất Mỹ cao, USD mạnh lên và nhu cầu công nghiệp kém khả quan tại Trung Quốc gây sức ép lên giá bạc.",
+      "risk": "Thị trường đã nghiêng nhiều về khả năng Fed tăng lãi suất cuối tháng 1. Nếu dữ liệu Mỹ yếu đi làm kỳ vọng này giảm, giá bạc có thể hồi phục.",
       "sources": [
         {
-          "name": "MXV 25/12",
-          "url": "https://mxv.com.vn/vi/tin-tuc/gia-bac-bat-tang-23percent-bong-truot-day-hai-tuan-truoc-ky-nghi-giang-sinh"
+          "name": "MXV 29/12",
+          "url": "https://mxv.com.vn/vi/tin-tuc/sac-do-bao-trum-thi-truong-hang-hoa-phien-mo-cua-lai-gia-bac-va-bong-cung-lao-doc"
         }
       ]
     },
@@ -27,16 +27,16 @@ window.AI_ANALYSIS = {
       "price": "HG",
       "unit": "USD/lb",
       "decimals": 4,
-      "note": "Đồng dồn về Mỹ trước khả năng áp thuế đã đưa tồn kho tại Mỹ vượt 1 triệu tấn.",
-      "risk": "Tồn kho Thượng Hải rất thấp (khoảng 30.000 tấn đầu tháng 12) có thể đẩy giá tăng.",
+      "note": "USD mạnh lên và lợi suất trái phiếu Mỹ ở mức cao khiến đồng đắt hơn với người mua ngoài Mỹ, kéo giá giảm.",
+      "risk": "Một mỏ của Anglo American tại Chile tạm ngừng khai thác 15 ngày làm việc từ 24/12. Gián đoạn kéo dài có thể hỗ trợ giá.",
       "sources": [
         {
-          "name": "MXV 10/12",
-          "url": "https://mxv.com.vn/vi/tin-tuc/thi-truong-hang-hoa-phan-hoa-gia-dong-tang-manh-lua-mi-cham-day"
+          "name": "Rio Times 28/12",
+          "url": "https://www.riotimesonline.com/copper-markets-latam-monday-december-28-2026/"
         },
         {
-          "name": "MXV 25/12",
-          "url": "https://mxv.com.vn/vi/tin-tuc/gia-bac-bat-tang-23percent-bong-truot-day-hai-tuan-truoc-ky-nghi-giang-sinh"
+          "name": "DailyForex 28/12",
+          "url": "https://www.dailyforex.com/forex-technical-analysis/2026/12/copper-forecast-28-december-2026/253207"
         }
       ]
     },
@@ -46,12 +46,12 @@ window.AI_ANALYSIS = {
       "price": "PL",
       "unit": "USD/oz",
       "decimals": 1,
-      "note": "Bạch kim đi cùng chiều với phần lớn nhóm kim loại khi USD hạ nhiệt.",
-      "risk": "Lợi suất trái phiếu Mỹ 10 năm quanh 5,04% vẫn gây sức ép lên kim loại quý.",
+      "note": "Hội đồng Đầu tư Bạch kim Thế giới (WPIC) ước tính năm 2026 dư cung 468.000 ounce, trái với dự báo thiếu hụt hồi tháng 5. Kỳ vọng Fed tăng lãi suất cũng gây áp lực.",
+      "risk": "WPIC dự báo thị trường thiếu hụt trở lại 279.000 ounce trong năm 2027, nhưng điều này phụ thuộc vào việc dòng tiền đầu tư quay lại.",
       "sources": [
         {
-          "name": "MXV 25/12",
-          "url": "https://mxv.com.vn/vi/tin-tuc/gia-bac-bat-tang-23percent-bong-truot-day-hai-tuan-truoc-ky-nghi-giang-sinh"
+          "name": "Startup Fortune 29/12",
+          "url": "https://startupfortune.com/platinum-is-ending-2026-under-half-its-peak-as-a-shortage-turns-to-surplus/"
         }
       ]
     },
@@ -61,16 +61,16 @@ window.AI_ANALYSIS = {
       "price": "ZC",
       "unit": "cent/giạ",
       "decimals": 2,
-      "note": "USDA hạ dự báo xuất khẩu ngô Mỹ và nâng tồn kho cuối vụ lên 1,858 tỷ giạ.",
-      "risk": "Bán hàng xuất khẩu tuần đến 17/12 đạt 80,2 triệu giạ, vượt dự đoán. Nhu cầu tiếp tục mạnh có thể giúp giá hồi phục.",
+      "note": "Quỹ bán ra và lo ngại thương mại Mỹ – Trung kéo giá ngô giảm. Ông Trump nói kế hoạch Trung Quốc tăng mua nông sản Mỹ đã đổ vỡ.",
+      "risk": "Các quỹ đang bán ròng 227.812 hợp đồng, nhiều nhất từ tháng 8/2024, nên hoạt động mua bù có thể khiến giá bật lên.",
       "sources": [
         {
-          "name": "Total Farm Marketing 24/12",
-          "url": "https://www.totalfarmmarketing.com/tfm-midday-update-12-24-2026/"
+          "name": "Brownfield 28/12",
+          "url": "https://brownfieldagnews.com/news/soybeans-corn-wheat-see-pressure-monday/"
         },
         {
-          "name": "AgriNews 26/12",
-          "url": "https://www.agrinews-pubs.com/business/2026/12/26/usda-lowers-corn-export-projection/"
+          "name": "Barchart 28/12",
+          "url": "https://finance.yahoo.com/markets/commodities/articles/grain-cotton-futures-hit-hard-154304474.html"
         }
       ]
     },
@@ -80,16 +80,16 @@ window.AI_ANALYSIS = {
       "price": "ZS",
       "unit": "cent/giạ",
       "decimals": 2,
-      "note": "Khô nóng tại miền Trung và Đông Bắc Brazil khiến nhiều tổ chức hạ dự báo sản lượng.",
-      "risk": "Mưa được dự báo cải thiện ở miền Bắc Brazil. Nhu cầu Trung Quốc còn yếu, nhập khẩu tháng 11 giảm 2 triệu tấn so với cùng kỳ.",
+      "note": "Giá giảm do lo Trung Quốc bớt mua nông sản Mỹ và dự báo khả năng mưa ở Brazil cải thiện từ đầu tháng 1.",
+      "risk": "Khô nóng có thể đã gây thiệt hại cho một phần vụ đậu Brazil. Chuyên gia Michael Cordonnier hạ dự báo sản lượng xuống 178 triệu tấn, thấp hơn mức 186 triệu tấn của USDA.",
       "sources": [
         {
-          "name": "MXV 22/12",
-          "url": "https://mxv.com.vn/vi/tin-tuc/sac-xanh-bao-phu-nong-san-mxv-index-noi-dai-da-tang-4-phien-lien-tiep"
+          "name": "Total Farm Marketing 28/12",
+          "url": "https://www.totalfarmmarketing.com/tfm-midday-update-12-28-2026/"
         },
         {
-          "name": "Total Farm Marketing 24/12",
-          "url": "https://www.totalfarmmarketing.com/tfm-midday-update-12-24-2026/"
+          "name": "Brownfield 28/12",
+          "url": "https://brownfieldagnews.com/news/soybeans-corn-wheat-see-pressure-monday/"
         }
       ]
     },
@@ -99,12 +99,12 @@ window.AI_ANALYSIS = {
       "price": "ZM",
       "unit": "USD/tấn ngắn",
       "decimals": 1,
-      "note": "Đơn hàng 232.000 tấn của Mỹ sang Philippines và thời tiết Brazil hỗ trợ giá.",
-      "risk": "Giá phụ thuộc nhiều vào dự báo mưa tại Brazil và dễ biến động hai chiều khi thanh khoản mỏng.",
+      "note": "Khô đậu giảm cùng đậu tương, thêm áp lực khi nhà đầu tư điều chỉnh chênh lệch giá giữa khô đậu và dầu đậu.",
+      "risk": "Cây trồng tại một số vùng Nam Mỹ vẫn có thể chịu khô nóng trước khi mưa về, đây là yếu tố có thể hỗ trợ giá.",
       "sources": [
         {
-          "name": "MXV 22/12",
-          "url": "https://mxv.com.vn/vi/tin-tuc/sac-xanh-bao-phu-nong-san-mxv-index-noi-dai-da-tang-4-phien-lien-tiep"
+          "name": "Brownfield 28/12",
+          "url": "https://brownfieldagnews.com/news/soybeans-corn-wheat-see-pressure-monday/"
         }
       ]
     },
@@ -114,16 +114,16 @@ window.AI_ANALYSIS = {
       "price": "ZL",
       "unit": "cent/lb",
       "decimals": 2,
-      "note": "Tồn kho dầu đậu Mỹ tháng 11 ở mức cao nhất 5 tháng, kìm hãm đà tăng.",
-      "risk": "Giá thường chịu ảnh hưởng từ dầu thô. Căng thẳng Trung Đông có thể làm giá đổi hướng nhanh.",
+      "note": "Dầu đậu nhích nhẹ, đi ngược đậu tương, nhờ hoạt động điều chỉnh chênh lệch giá giữa dầu đậu và khô đậu.",
+      "risk": "Dầu thô và đậu tương cùng giảm trong phiên 28/12. Nếu hai thị trường này yếu thêm, dầu đậu có thể khó giữ đà.",
       "sources": [
         {
-          "name": "MXV 22/12",
-          "url": "https://mxv.com.vn/vi/tin-tuc/sac-xanh-bao-phu-nong-san-mxv-index-noi-dai-da-tang-4-phien-lien-tiep"
+          "name": "Brownfield 28/12",
+          "url": "https://brownfieldagnews.com/news/soybeans-corn-wheat-see-pressure-monday/"
         },
         {
-          "name": "DTN 24/12",
-          "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/24/oil-ends-christmas-week-lower-amid"
+          "name": "Brownfield (giá đóng cửa 28/12)",
+          "url": "https://brownfieldagnews.com/news/closing-grain-and-livestock-futures-december-28-2026/"
         }
       ]
     },
@@ -133,20 +133,16 @@ window.AI_ANALYSIS = {
       "price": "ZW",
       "unit": "cent/giạ",
       "decimals": 2,
-      "note": "IKAR nâng dự báo xuất khẩu lúa mỳ Nga lên 40,5 triệu tấn, làm tăng cạnh tranh từ Biển Đen.",
-      "risk": "Các quỹ đang bán ròng lớn, nên mua bù có thể đẩy giá bật mạnh. Nga cũng chưa chốt thuế và hạn ngạch xuất khẩu 2027.",
+      "note": "Lúa mỳ giảm theo ngô và đậu tương. USD mạnh lên và lượng kiểm định xuất khẩu Mỹ thấp hơn cả tuần trước lẫn cùng kỳ gây thêm áp lực.",
+      "risk": "Xung đột Nga – Ukraine tiếp diễn sau đợt ngừng bắn Giáng sinh, tiếp tục hạn chế xuất khẩu qua Biển Đen và có thể hỗ trợ giá.",
       "sources": [
         {
-          "name": "Total Farm Marketing 24/12",
-          "url": "https://www.totalfarmmarketing.com/tfm-midday-update-12-24-2026/"
+          "name": "Brownfield 28/12",
+          "url": "https://brownfieldagnews.com/news/soybeans-corn-wheat-see-pressure-monday/"
         },
         {
-          "name": "Total Farm Marketing (sáng 24/12)",
-          "url": "https://www.totalfarmmarketing.com/tfm-morning-update-12-24-2026/"
-        },
-        {
-          "name": "MXV 21/12",
-          "url": "https://mxv.com.vn/vi/tin-tuc/nga-can-nhac-gia-han-thue-xuat-khau-ngu-coc-0percent-den-het-quy-i2027"
+          "name": "Total Farm Marketing 28/12",
+          "url": "https://www.totalfarmmarketing.com/tfm-midday-update-12-28-2026/"
         }
       ]
     },
@@ -155,12 +151,16 @@ window.AI_ANALYSIS = {
       "name": "Robusta",
       "unit": "USD/tấn",
       "decimals": 0,
-      "note": "Các quỹ đang bán ròng ở mức cao nhất hơn 6 năm, nên hoạt động mua bù có thể hỗ trợ giá.",
-      "risk": "USDA dự báo sản lượng Việt Nam đạt kỷ lục 33,2 triệu bao. Sau chuỗi phiên tăng liên tiếp, áp lực chốt lời có thể xuất hiện.",
+      "note": "London nghỉ lễ ngày 28/12. Trước kỳ nghỉ, giá tăng chủ yếu do lo ngại các quỹ mua bù, khi vị thế bán ròng ở mức cao nhất hơn 6 năm.",
+      "risk": "Nguồn cung Việt Nam dồi dào: USDA dự báo sản lượng kỷ lục 33,2 triệu bao, xuất khẩu tháng 11 tăng 15%. Áp lực chốt lời có thể xuất hiện sau chuỗi phiên tăng.",
       "sources": [
         {
           "name": "MXV 24/12",
           "url": "https://mxv.com.vn/vi/tin-tuc/nang-luong-gay-suc-ep-len-mxv-index-bat-chap-ca-phe-tang-hon-5percent"
+        },
+        {
+          "name": "Reuters/Maritime Professional 28/12",
+          "url": "https://maritimeprofessional.com/news/coffee-futures-fall-from-eight-425324"
         },
         {
           "name": "Barchart",
@@ -186,12 +186,12 @@ window.AI_ANALYSIS = {
       "price": "SB",
       "unit": "cent/lb",
       "decimals": 2,
-      "note": "Ấn Độ cho nhập khẩu đường thô miễn thuế đến hết 7/2027, có thể làm tăng nhu cầu nhập khẩu.",
-      "risk": "Sản lượng Ấn Độ được dự báo giảm 5,4% và El Niño mạnh có thể thắt chặt nguồn cung, kéo giá hồi phục.",
+      "note": "Đồng real Brazil yếu đi khuyến khích xuất khẩu, trong khi sản lượng đường Brazil nửa cuối tháng 11 tăng 74% so với cùng kỳ, kéo giá giảm.",
+      "risk": "Ấn Độ có thể nhập 2–3 triệu tấn đường trong niên vụ 2026/27 và El Niño mạnh đe dọa sản lượng, có thể hỗ trợ giá.",
       "sources": [
         {
-          "name": "MXV 15/12",
-          "url": "https://mxv.com.vn/vi/tin-tuc/gia-bac-lao-doc-gia-duong-khoi-sac-mxv-index-lui-ve-2443-diem"
+          "name": "Barchart/Nasdaq 28/12",
+          "url": "https://www.nasdaq.com/articles/sugar-prices-fall-brazilian-real-weakness"
         }
       ]
     },
@@ -201,12 +201,16 @@ window.AI_ANALYSIS = {
       "price": "CT",
       "unit": "cent/lb",
       "decimals": 2,
-      "note": "Bán hàng xuất khẩu Mỹ trong tuần đến 17/12 chỉ đạt 55.668 kiện, thấp thứ hai từ đầu niên vụ.",
-      "risk": "Tồn kho bông toàn cầu được dự báo xuống thấp nhất kể từ niên vụ 2011–2012, có thể hỗ trợ giá.",
+      "note": "Bông giảm mạnh khi các quỹ đóng bớt vị thế mua, xuất khẩu Mỹ chậm lại và triển vọng thương mại Mỹ – Trung xấu đi.",
+      "risk": "Tồn kho bông toàn cầu cuối kỳ được dự báo xuống thấp nhất 15 năm, có thể hỗ trợ giá về trung hạn.",
       "sources": [
         {
-          "name": "MXV 25/12",
-          "url": "https://mxv.com.vn/vi/tin-tuc/gia-bac-bat-tang-23percent-bong-truot-day-hai-tuan-truoc-ky-nghi-giang-sinh"
+          "name": "MXV 29/12",
+          "url": "https://mxv.com.vn/vi/tin-tuc/sac-do-bao-trum-thi-truong-hang-hoa-phien-mo-cua-lai-gia-bac-va-bong-cung-lao-doc"
+        },
+        {
+          "name": "Barchart 28/12",
+          "url": "https://finance.yahoo.com/markets/commodities/articles/grain-cotton-futures-hit-hard-154304474.html"
         }
       ]
     }
