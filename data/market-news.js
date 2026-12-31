@@ -1,6 +1,13 @@
 // File tự sinh bởi sync_market_news.py, không sửa tay.
 window.MARKET_NEWS = [
   {
+    "title": "Biên bản FOMC tháng 12/2026: Fed để ngỏ các đợt tăng lãi suất “mạnh tay” trong năm 2027",
+    "date": "2026-12-31",
+    "category": "Kinh tế vĩ mô",
+    "url": "https://commodities.vn/bien-ban-fomc-thang-12-2026-fed-de-ngo-cac-dot-tang-lai-suat-manh-tay-trong-nam-2027/",
+    "image": "https://media.commodities.vn/2026/12/images-1-1.jpg"
+  },
+  {
     "title": "Mỹ không kích cảng Havana của Cuba: Đòn răn đe quân sự và toan tính địa chính trị tại Caribe",
     "date": "2026-12-28",
     "category": "Kinh tế vĩ mô",
@@ -27,12 +34,5 @@ window.MARKET_NEWS = [
     "category": "Năng lượng",
     "url": "https://commodities.vn/gia-khi-dot-chau-au-xuong-thap-nhat-4-thang-sau-tuyen-bo-cua-ong-trump-ve-iran/",
     "image": "https://media.commodities.vn/2026/12/Screenshot-2026-12-25-110259.png"
-  },
-  {
-    "title": "Lạm phát Mỹ đã “qua đỉnh”, nhưng vì sao thị trường lại cược Fed sắp tăng lãi suất?",
-    "date": "2026-12-24",
-    "category": "Kinh tế vĩ mô",
-    "url": "https://commodities.vn/lam-phat-my-da-qua-dinh-nhung-vi-sao-thi-truong-lai-cuoc-fed-sap-tang-lai-suat/",
-    "image": "https://media.commodities.vn/2026/12/238b352d-087a-4ad8-9fb1-68cfabac5110-1706285064813-17062850662281332179791-17955922449002054972110.jpg"
   }
 ];
