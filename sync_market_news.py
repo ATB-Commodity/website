@@ -11,7 +11,8 @@ from urllib.request import Request, urlopen
 
 FEED_URL = "https://commodities.vn/c/breaking-news/feed/"
 OUTPUT_PATH = Path(__file__).parent / "data" / "market-news.js"
-MAX_ARTICLES = 5
+MAX_ARTICLES = 9
+MAX_PAGES = 3  # RSS chỉ trả 6 bài mỗi trang
 VIETNAM = timezone(timedelta(hours=7))
 
 
@@ -36,12 +37,18 @@ def parse(feed):
             "url": url,
             "image": image,
         })
-    return articles[:MAX_ARTICLES]
+    return articles
 
 
 if __name__ == "__main__":
-    with urlopen(Request(FEED_URL, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as response:
-        articles = parse(response.read())
+    found = {}  # theo url: bài mới đăng giữa hai lần tải có thể đẩy bài cũ sang trang sau
+    for page in range(1, MAX_PAGES + 1):
+        with urlopen(Request(f"{FEED_URL}?paged={page}", headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as response:
+            for article in parse(response.read()):
+                found.setdefault(article["url"], article)
+        if len(found) >= MAX_ARTICLES:
+            break
+    articles = list(found.values())[:MAX_ARTICLES]
     if not articles:
         raise SystemExit("RSS không trả về bài nào, giữ nguyên dữ liệu cũ.")
     OUTPUT_PATH.write_text(

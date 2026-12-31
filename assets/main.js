@@ -94,52 +94,53 @@ function loadGvizJSONP(sheetId, opts, onData, onError){
   document.body.appendChild(script);
 }
 
-/* ===== SLIDER: TIN THỊ TRƯỜNG (data/market-news.js) ===== */
+/* ===== TIN THỊ TRƯỜNG (data/market-news.js) ===== */
 function renderMarketNews(){
-  const slider=document.getElementById('marketSlider');
-  const track=document.getElementById('marketNews');
-  if(!slider || !track)return;
+  const list=document.getElementById('marketNews');
+  if(!list)return;
 
   const articles=typeof MARKET_NEWS==='undefined'?[]:MARKET_NEWS;
   if(!articles.length){
-    track.innerHTML='<p class="market-empty">Chưa tải được tin thị trường.</p>';
+    list.innerHTML='<p class="market-empty">Chưa tải được tin thị trường.</p>';
     return;
   }
 
-  track.innerHTML=articles.slice(0,5).map(article=>{
+  list.innerHTML=articles.slice(0,9).map(article=>{
     const [year,month,day]=(article.date||'').split('-');
     const date=year&&month&&day?`${day}/${month}/${year}`:'';
     const image=article.image
-      ? `<img class="market-card-image" src="${escapeHTML(article.image)}" alt="" loading="lazy">`
-      : '<div class="market-card-image market-card-image-empty"></div>';
+      ? `<img src="${escapeHTML(article.image)}" alt="" loading="lazy">`
+      : '';
     return `<a class="market-card" href="${escapeHTML(article.url)}" target="_blank" rel="noopener noreferrer">
-      ${image}
+      <div class="market-card-image">${image}</div>
       <div class="market-card-body">
         <div class="market-card-meta"><span>${escapeHTML(article.category)}</span><time>${escapeHTML(date)}</time></div>
         <h3>${escapeHTML(article.title)}</h3>
       </div>
     </a>`;
   }).join('');
-
-  const previous=document.querySelector('[data-market-prev]');
-  const next=document.querySelector('[data-market-next]');
-  const updateControls=()=>{
-    previous.disabled=slider.scrollLeft<=1;
-    next.disabled=slider.scrollLeft+slider.clientWidth>=slider.scrollWidth-1;
-  };
-  const scrollByCard=direction=>{
-    const card=track.querySelector('.market-card');
-    const gap=parseFloat(getComputedStyle(track).columnGap)||0;
-    slider.scrollBy({left:direction*(card.getBoundingClientRect().width+gap),behavior:'smooth'});
-  };
-  previous.addEventListener('click',()=>scrollByCard(-1));
-  next.addEventListener('click',()=>scrollByCard(1));
-  slider.addEventListener('scroll',updateControls,{passive:true});
-  window.addEventListener('resize',updateControls);
-  updateControls();
+  bindCardSlider(list,document.getElementById('marketControls'))();
 }
 
-/* ===== SLIDE THẺ DÙNG CHUNG (nhận định, video) ===== */
+/* ===== SLIDE GIỚI THIỆU (data/promos.js) ===== */
+function renderPromos(){
+  const slider=document.getElementById('promoSlider');
+  if(!slider)return;
+  const promos=typeof PROMOS==='undefined'?[]:PROMOS;
+  if(!promos.length){slider.closest('.promo').hidden=true;return}
+  slider.innerHTML=promos.map(promo=>`<article class="promo-slide">
+    <h3>${escapeHTML(promo.title)}</h3>
+    ${promo.image?`<img src="${escapeHTML(promo.image)}" alt="" loading="lazy">`
+      :promo.points?`<ul>${promo.points.map(([mark,label])=>`<li><b>${escapeHTML(mark)}</b><span>${escapeHTML(label)}</span></li>`).join('')}</ul>`:''}
+    <p>${escapeHTML(promo.text)}</p>
+    ${!promo.button?'':promo.url
+      ? `<a class="promo-btn" href="${escapeHTML(promo.url)}"${/^https:/.test(promo.url)?' target="_blank" rel="noopener noreferrer"':''}>${escapeHTML(promo.button)}</a>`
+      : `<button class="promo-btn" type="button" onclick="openModal()">${escapeHTML(promo.button)}</button>`}
+  </article>`).join('');
+  bindCardSlider(slider,document.getElementById('promoControls'))();
+}
+
+/* ===== SLIDE THẺ DÙNG CHUNG (tin, giới thiệu, nhận định, video) ===== */
 function bindCardSlider(slider,controls){
   const previous=controls.querySelector('[data-slider-prev]'),next=controls.querySelector('[data-slider-next]');
   const updateControls=()=>{
@@ -171,8 +172,11 @@ function renderVideos(){
   if(!section || typeof YOUTUBE_VIDEOS==='undefined' || !YOUTUBE_VIDEOS.length)return;
   const slider=document.getElementById('videoSlider');
   slider.innerHTML=YOUTUBE_VIDEOS.map(video=>`<article class="video-card">
+    <div class="video-head">
+      <div class="video-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6"/></svg></div>
+      <h3 title="${escapeHTML(video.title)}">${escapeHTML(video.title.split(' | ')[0])}</h3>
+    </div>
     <div class="video-media">${videoThumbHTML(video)}</div>
-    <h3>${escapeHTML(video.title)}</h3>
   </article>`).join('');
   const media=[...slider.querySelectorAll('.video-media')];
   let playing=-1;
@@ -261,18 +265,16 @@ function bindAiChart(chart,item){
 }
 function aiCardHTML(item){
   const tone={'Tăng':'green','Giảm':'red'}[item.trend]||'navy';
-  // Dữ liệu do AI viết: chỉ nhận link https để chặn javascript: và link lạ kiểu khác.
-  const priceSource=item.source?[{name:'Yahoo Finance',url:`https://finance.yahoo.com/quote/${item.source}/history`}]:[];
-  const sources=[...(item.sources||[]),...priceSource].filter(s=>/^https:\/\//i.test(s.url))
-    .map(s=>`<a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(s.name)}</a>`).join(', ');
   const chart=item.bars
     ? aiChartHTML(item)
-    : `<div class="ai-tv"><tv-advanced-chart symbol="${escapeHTML(item.tradingview)}" interval="D" timezone="Asia/Ho_Chi_Minh" hide-top-toolbar hide-side-toolbar></tv-advanced-chart></div>
+    : `<div class="ai-tv"><tv-advanced-chart symbol="${escapeHTML(item.tradingview)}" interval="D" timezone="Asia/Ho_Chi_Minh" theme="dark" hide-top-toolbar hide-side-toolbar></tv-advanced-chart></div>
     <p class="ai-card-note">Biểu đồ là giá CFD từ TradingView, có thể lệch với giá kỳ hạn dùng trong nhận định.</p>`;
   return `<article class="ai-card">
-    <div class="ai-card-head"><h3>${escapeHTML(item.symbol)}</h3><span class="tag ${tone}">${escapeHTML(item.trend)}</span></div>
+    <div class="ai-card-head"><span class="ai-code" aria-hidden="true">${escapeHTML(item.price||item.name.slice(0,2).toUpperCase())}</span><span class="tag ${tone}">${escapeHTML(item.trend)}</span></div>
+    <h3>${escapeHTML(item.symbol)}</h3>
     ${chart}
     <dl>
+      <div><dt>Giá đóng cửa</dt><dd>${aiPrice(item,item.close)}</dd></div>
       <div><dt>Hỗ trợ (đáy 20 phiên)</dt><dd>${aiPrice(item,item.support)}</dd></div>
       <div><dt>Kháng cự (đỉnh 20 phiên)</dt><dd>${aiPrice(item,item.resistance)}</dd></div>
       <div class="ai-unit">Đơn vị: ${escapeHTML(item.unit)}</div>
@@ -280,7 +282,6 @@ function aiCardHTML(item){
     <p>${escapeHTML(aiPriceSummary(item))}</p>
     <p><b>Tin tác động (${escapeHTML(aiDate(AI_ANALYSIS.date))}):</b> ${escapeHTML(item.note)}</p>
     <p><b>Rủi ro:</b> ${escapeHTML(item.risk)}</p>
-    ${sources?`<p class="ai-card-sources">Nguồn: ${sources}</p>`:''}
   </article>`;
 }
 function renderAiAnalysis(){
@@ -635,6 +636,7 @@ function renderCommodityCalendar(){
 
 renderCommodityCalendar();
 renderMarketNews();
+renderPromos();
 renderAiAnalysis();
 renderVideos();
 renderMxvList();
