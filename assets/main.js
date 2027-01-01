@@ -208,23 +208,27 @@ function aiPriceSummary(item){
 }
 function aiReadout(item,bar){
   const [,month,day]=bar[0].split('-');
+  if(bar.length<5)return `${day}/${month} · Đóng ${aiPrice(item,bar[1])}`;
   const [open,high,low,close]=bar.slice(1).map(v=>aiPrice(item,v));
   return `${day}/${month} · Mở ${open} · Cao ${high} · Thấp ${low} · Đóng ${close}`;
 }
 // Nến 40 phiên. Nến tăng rỗng, nến giảm đặc để không chỉ phân biệt bằng màu.
+// Phiên chỉ có giá đóng cửa (Robusta từ SFI) vẽ gạch ngang; cả biểu đồ đều vậy thì vẽ đường.
 function aiChartHTML(item){
-  const W=320,H=190,plotW=256,top=10,plotH=156,step=plotW/item.bars.length;
-  const high=Math.max(item.resistance,...item.bars.map(b=>b[2]));
-  const low=Math.min(item.support,...item.bars.map(b=>b[3]));
+  const W=320,H=190,plotW=256,top=10,plotH=156,step=plotW/item.bars.length,line=item.bars.every(b=>b.length<5);
+  const high=Math.max(item.resistance,...item.bars.map(b=>b.length<5?b[1]:b[2]));
+  const low=Math.min(item.support,...item.bars.map(b=>b.length<5?b[1]:b[3]));
   const y=v=>top+(high-v)/(high-low)*plotH;
-  const candles=item.bars.map(([,o,h,l,c],i)=>{
-    const x=(i+.5)*step,bodyTop=y(Math.max(o,c)),bodyBottom=y(Math.min(o,c));
+  const candles=line?`<path class="ai-line" d="M${item.bars.map((b,i)=>`${(i+.5)*step} ${y(b[1])}`).join('L')}"/>`:item.bars.map((bar,i)=>{
+    const x=(i+.5)*step,[,o,h,l,c]=bar;
+    if(bar.length<5)return `<path class="ai-line" d="M${x-3} ${y(o)}h6"/>`;
+    const bodyTop=y(Math.max(o,c)),bodyBottom=y(Math.min(o,c));
     return `<g class="${c>=o?'up':'down'}"><path d="M${x} ${y(h)}V${bodyTop}M${x} ${bodyBottom}V${y(l)}"/><rect x="${x-2}" y="${bodyTop}" width="4" height="${Math.max(1,bodyBottom-bodyTop)}"/></g>`;
   }).join('');
   const level=(name,value)=>`<path class="ai-level" d="M0 ${y(value)}H${plotW}"/><text x="${plotW+5}" y="${y(value)-2}">${name}</text><text class="ai-level-value" x="${plotW+5}" y="${y(value)+10}">${aiPrice(item,value)}</text>`;
   const dayMonth=bar=>bar[0].split('-').reverse().slice(0,2).join('/');
   const last=item.bars.at(-1);
-  return `<div class="ai-chart" tabindex="0" role="group" aria-label="Biểu đồ nến ${escapeHTML(item.symbol)}, dùng phím mũi tên trái phải để xem từng phiên">
+  return `<div class="ai-chart" tabindex="0" role="group" aria-label="Biểu đồ ${line?'đường':'nến'} ${escapeHTML(item.symbol)}, dùng phím mũi tên trái phải để xem từng phiên">
     <p class="ai-readout" aria-live="polite">${aiReadout(item,last)}</p>
     <svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
       ${candles}${level('Kháng cự',item.resistance)}${level('Hỗ trợ',item.support)}
@@ -285,10 +289,16 @@ function aiCardHTML(item){
   </article>`;
 }
 // Ghép chữ với giá. Thiếu giá thì bỏ mặt hàng đó, không hiện mục trống.
+// Robusta: giá đóng cửa tích lũy từ SFI (sync_robusta.py). Chưa đủ 20 phiên của kỳ hạn thì thẻ dùng biểu đồ TradingView.
+function robustaCloses(contract){
+  const [month,year]=contract.split('/');
+  const closes=(typeof ROBUSTA_CLOSES==='undefined'?{}:ROBUSTA_CLOSES)[`LRC${'FGHJKMNQUVXZ'[month-1]}${year.slice(-2)}`]||[];
+  return closes.length>=20?closes.slice(-40):undefined;
+}
 function getAiItems(){
   const prices=typeof AI_PRICES==='undefined'?{}:AI_PRICES;
   return AI_ANALYSIS.items
-    .map(item=>({...item,...(item.manualPrice||prices[item.price])}))
+    .map(item=>({...item,...(item.manualPrice?{...item.manualPrice,bars:robustaCloses(item.manualPrice.contract)}:prices[item.price])}))
     .filter(item=>item.date);
 }
 function renderAiAnalysis(){

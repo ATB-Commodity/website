@@ -269,6 +269,7 @@ main p,main li,.foot-legal{text-align:justify}
 .ai-chart .ai-level-value{fill:var(--navy);font-size:11px;font-weight:700}
 .ai-chart .up{stroke:var(--teal);fill:var(--card)}
 .ai-chart .down{stroke:var(--down);fill:var(--down)}
+.ai-chart .ai-line{fill:none;stroke:var(--teal);stroke-width:2;stroke-linejoin:round}
 .ai-level{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 4}
 .ai-cursor{stroke:var(--muted)}
 .ai-readout{text-align:left;min-height:32px;font-size:11px;line-height:16px;color:var(--muted);font-variant-numeric:tabular-nums}

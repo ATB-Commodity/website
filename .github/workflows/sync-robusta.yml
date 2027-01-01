@@ -1,0 +1,42 @@
+name: Sync Robusta closes
+
+on:
+  schedule:
+    # 06:07 giờ Việt Nam, sau khi sàn London đóng; lần 11:07 dự phòng, trước giờ mở cửa.
+    - cron: "7 23 * * 1-5"
+    - cron: "7 4 * * 2-6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Test Robusta sync
+        run: python -m unittest test_sync_robusta
+
+      - name: Fetch Robusta close
+        run: python sync_robusta.py
+
+      - name: Commit new session
+        run: |
+          git add data/robusta-prices.js
+          if git diff --cached --quiet; then
+            echo "No new session."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: sync Robusta close"
+          git pull --rebase
+          git push
