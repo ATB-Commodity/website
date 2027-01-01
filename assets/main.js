@@ -649,6 +649,18 @@ function quoteRowHTML({name,detail,price,volume,change,locale}){
     <td class="quote-wide"><b>${price}</b></td><td class="quote-wide">${amount}</td><td class="quote-wide">${badge}</td>
     <td class="quote-narrow"><b>${price}</b><small>KL ${amount}</small>${badge}</td></tr>`;
 }
+// Đầu tên hàng -> biểu tượng trong assets/icon-san-pham.svg. Tên dài đứng trước: "bạch kim" trước "bạc".
+const QUOTE_ICONS=[['bạch kim','bach-kim'],['bạc','bac'],['đồng','dong'],['nhôm','nhom'],['niken','niken'],['thép','thep'],
+  ['ngô','ngo'],['lúa mỳ kansas','lua-my-kansas'],['lúa mỳ','lua-my'],['đậu tương','dau-tuong'],['khô đậu','kho-dau'],['dầu đậu','dau-dau'],
+  ['cà phê arabica','arabica'],['cà phê robusta','robusta'],['robusta','robusta'],['bông','bong'],['cotton','bong'],['đường','duong'],['cao su','cao-su'],['ca cao','ca-cao']];
+function quoteIconHTML(name){
+  const text=name.normalize('NFC').toLowerCase(),icon=QUOTE_ICONS.find(([start])=>text.startsWith(start));
+  return icon?`<svg aria-hidden="true"><use href="assets/icon-san-pham.svg#${icon[1]}"></use></svg>`:'';
+}
+function tapeItemHTML({name,price,change,locale}){
+  const percent=Number.isFinite(change)?`${change>0?'+':''}${change.toLocaleString(locale,{minimumFractionDigits:2,maximumFractionDigits:2})}%`:'';
+  return `<div class="tape-item">${quoteIconHTML(name)}<div><b>${escapeHTML(name)}</b>${price} <span class="${change>0?'up':change<0?'down':''}">${percent}</span></div></div>`;
+}
 // Giá cuối phiên của ATB. Giá và khối lượng là của hợp đồng chuẩn, không phải Micro.
 function closingQuotes(group){
   const items=getAiItems().filter(item=>!group||item.group===group).sort((a,b)=>(b.volume||0)-(a.volume||0)).slice(0,6);
@@ -679,8 +691,15 @@ function renderQuoteBoard(){
   if(!board || typeof AI_ANALYSIS==='undefined')return;
   const tabs=document.getElementById('quoteTabs');
   let group='',sfi=null;
+  const quotes=name=>sfi?sfiQuotes(sfi,name):closingQuotes(name);
+  const renderTape=()=>{
+    const rows=[...tabs.querySelectorAll('button')].flatMap(tab=>quotes(tab.dataset.quoteGroup).rows);
+    const items=[...new Map(rows.map(row=>[row.name,row])).values()].map(tapeItemHTML).join('');
+    document.getElementById('quoteTapeTrack').innerHTML=`<div class="tape-set">${items}</div><div class="tape-set" aria-hidden="true">${items}</div>`;
+    document.getElementById('quoteTape').hidden=!items;
+  };
   const render=()=>{
-    const view=sfi?sfiQuotes(sfi,group):closingQuotes(group);
+    const view=quotes(group);
     document.getElementById('quoteDate').textContent=view.date;
     document.getElementById('quoteSource').textContent=view.source;
     board.querySelector('[data-quote-price]').textContent=view.price;
@@ -701,12 +720,14 @@ function renderQuoteBoard(){
       if(sfi&&Date.now()-sfi.time>3e5)sfi=null;
     }
     render();
+    renderTape();
   };
   tabs.addEventListener('click',event=>{
     const button=event.target.closest('[data-quote-group]');
     if(button){group=button.dataset.quoteGroup;render();}
   });
   render();
+  renderTape();
   board.hidden=false;
   if(!SFI_PRICES_URL)return;
   load();

@@ -44,8 +44,24 @@ nav.menu a:hover,nav.menu a.active{border-bottom-color:var(--red);color:var(--re
 /* Khối tràn hết bề ngang màn hình, nội dung vẫn thẳng cột với .wrap */
 .full-bleed{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%)}
 
-/* ===== TICKER WIDGET STRIP ===== */
-.ticker-strip{padding-inline:0;background:var(--card);border:solid var(--line);border-width:1px 0}
+/* ===== DẢI GIÁ CHẠY ===== */
+.tape{padding-inline:0;overflow:hidden;background:var(--card);border:solid var(--line);border-width:1px 0}
+.tape:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+.tape-track{display:flex;width:max-content;animation:tape 75s linear infinite}
+.tape:hover .tape-track,.tape:focus .tape-track{animation-play-state:paused}
+/* Mỗi bản rộng ít nhất bằng màn hình để vòng lặp không bị hở */
+.tape-set{display:flex;flex:none;justify-content:space-around;min-width:100vw}
+.tape-item{display:flex;align-items:center;gap:10px;padding:11px 20px;border-right:1px solid var(--line);font-size:12.5px;line-height:1.5;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tape-item b{display:block;color:var(--ink);font-weight:700}
+.tape-item svg{flex:none;width:28px;height:28px;border-radius:50%}
+.tape-item .up{color:var(--up)}
+.tape-item .down{color:var(--down)}
+@keyframes tape{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+  .tape{overflow-x:auto}
+  .tape-track{animation:none}
+  .tape-set[aria-hidden]{display:none}
+}
 
 /* ===== HERO ===== */
 .hero{padding:60px 0 56px;display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
@@ -63,8 +79,6 @@ nav.menu a:hover,nav.menu a.active{border-bottom-color:var(--red);color:var(--re
 .board-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 20px 50px rgba(18,58,99,.15)}
 .board-card .bar{background:var(--navy);color:#fff;font-size:13px;font-weight:700;letter-spacing:.5px;padding:11px 16px;display:flex;justify-content:space-between}
 .board-card .bar span{color:#8fb3d1;font-weight:500;font-size:11.5px}
-/* Thu nhỏ để hiện được nhiều mã cùng lúc */
-tv-ticker-tape{display:block;width:100%;zoom:.8}
 .hero-board{position:relative}
 .hero-candles{position:absolute;top:-70px;right:-20px;width:80%;color:var(--navy);opacity:.06}
 /* Bảng giá trang chủ */

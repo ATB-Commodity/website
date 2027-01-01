@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="assets/atb-footer-logo.png" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=20270101">
 </head>
 <body>
 
@@ -73,11 +73,8 @@
 </div>
   </div>
 
-  <!-- TICKER: TradingView Ticker Tape widget -->
-  <div class="ticker-strip full-bleed">
-    <script type="module" src="https://widgets.tradingview-widget.com/w/vi_VN/tv-ticker-tape.js"></script>
-    <tv-ticker-tape symbols="BLACKBULL:ARABICA,BLACKBULL:ROBUSTA,BLACKBULL:CORN,BLACKBULL:WHEAT,BLACKBULL:SOYBEAN,BLACKBULL:SUGAR,TVC:GOLD,TVC:SILVER,TVC:PLATINUM,BLACKBULL:COPPER,TVC:USOIL,TVC:UKOIL" hide-chart show-hover></tv-ticker-tape>
-  </div>
+  <!-- DẢI GIÁ CHẠY: cùng dữ liệu với bảng giá, renderQuoteBoard trong main.js -->
+  <div class="tape full-bleed" id="quoteTape" tabindex="0" role="region" aria-label="Dải giá hàng hóa" hidden><div class="tape-track" id="quoteTapeTrack"></div></div>
 
   <!-- SẢN PHẨM GIAO DỊCH -->
   <section id="san-pham">
@@ -388,6 +385,6 @@
 <script src="data/ai-analysis.js"></script>
 <script src="data/ai-prices.js"></script>
 <script src="data/youtube-videos.js"></script>
-<script src="assets/main.js"></script>
+<script src="assets/main.js?v=20270101"></script>
 </body>
 </html>
