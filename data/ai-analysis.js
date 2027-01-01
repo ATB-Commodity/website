@@ -4,7 +4,7 @@
 // manualPrice: dùng cho Robusta, tác vụ đọc từ Barchart vì Yahoo không có mã này.
 window.AI_ANALYSIS = {
   "draft": false,
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "items": [
     {
       "group": "Kim loại",
@@ -12,20 +12,16 @@ window.AI_ANALYSIS = {
       "price": "SI",
       "unit": "USD/oz",
       "decimals": 2,
-      "note": "Biên bản họp Fed cho thấy khả năng tiếp tục tăng lãi suất trong năm 2027, cùng USD gần mức cao nhất năm, kéo giá bạc giảm trong phiên 30/12.",
-      "risk": "Bạc hồi phục trong phiên 31/12 sau khi Mỹ công bố thuế nhập khẩu đồng. Kỳ vọng Fed tăng lãi suất hạ nhiệt cũng có thể hỗ trợ giá.",
+      "note": "Bạc bật tăng mạnh trong phiên 31/12 cùng nhịp hồi phục của vàng, vốn được hỗ trợ bởi lực mua kỹ thuật và điều chỉnh vị thế cuối năm, dù USD mạnh lên.",
+      "risk": "Thị trường đang tính đến khả năng Fed tăng thêm 0,25 điểm % trong tháng 1. Lo ngại kinh tế chậm lại cũng có thể làm yếu nhu cầu bạc công nghiệp.",
       "sources": [
         {
-          "name": "GoldStockCanada 30/12",
-          "url": "https://goldstockcanada.com/news/post-market-summary-for-precious-metals-december-30-2026-3528"
+          "name": "GoldStockCanada 31/12",
+          "url": "https://goldstockcanada.com/news/post-market-summary-for-precious-metals-december-31-2026-3531"
         },
         {
-          "name": "Yahoo Finance 30/12",
-          "url": "https://finance.yahoo.com/personal-finance/investing/article/silver-price-today-wednesday-december-30-2026-silver-continues-to-lose-momentum-as-year-end-nears-145338201.html"
-        },
-        {
-          "name": "ZeroHedge 31/12",
-          "url": "https://www.zerohedge.com/commodities/copper-surges-trump-unleashes-surprise-tariffs-threatening-another-global-squeeze"
+          "name": "Trading Economics 31/12",
+          "url": "https://tradingeconomics.com/commodity/silver"
         }
       ]
     },
@@ -35,16 +31,12 @@ window.AI_ANALYSIS = {
       "price": "HG",
       "unit": "USD/lb",
       "decimals": 4,
-      "note": "Đồng nhích lên trong phiên 30/12. Sau phiên này, Mỹ công bố thuế 15% với đồng tinh luyện nhập khẩu từ 1/1/2027, khiến giá COMEX tăng vọt trong phiên 31/12.",
-      "risk": "Giá đã thu hẹp một phần mức tăng sau tin thuế nên có thể còn biến động mạnh. USD mạnh và khả năng Fed tăng lãi suất vẫn là sức ép.",
+      "note": "Đồng COMEX tăng vọt trong phiên 31/12 sau khi Mỹ công bố thuế 15% với đồng tinh luyện nhập khẩu từ 1/1/2027, dự kiến lên 30% từ đầu năm 2028.",
+      "risk": "Mỹ đang có khoảng 1,7 triệu tấn đồng tinh luyện tồn kho, tương đương một năm tiêu thụ. Nếu lượng hàng này được bán ra, đà tăng của giá có thể bị kìm lại.",
       "sources": [
         {
-          "name": "Seoul Economic Daily 31/12",
-          "url": "https://en.sedaily.com/world/2026/12/31/copper-futures-surge-18-percent-as-trump-imposes-15-percent"
-        },
-        {
-          "name": "Rio Times 30/12",
-          "url": "https://www.riotimesonline.com/copper-markets-latam-wednesday-december-30-2026/"
+          "name": "CTOL Digital 31/12",
+          "url": "https://www.ctol.digital/news/trump-refined-copper-tariffs-comex-lme-premium-us-stockpiles/"
         }
       ]
     },
@@ -54,16 +46,16 @@ window.AI_ANALYSIS = {
       "price": "PL",
       "unit": "USD/oz",
       "decimals": 1,
-      "note": "Bạch kim giảm trong phiên 30/12 khi biên bản họp Fed củng cố khả năng tiếp tục tăng lãi suất, gây bất lợi cho nhóm kim loại quý.",
-      "risk": "Giá bật tăng trong phiên 31/12. Hội đồng Đầu tư Bạch kim Thế giới (WPIC) dự báo thị trường chuyển từ dư cung năm 2026 sang thiếu hụt 279.000 ounce năm 2027.",
+      "note": "Bạch kim tăng mạnh trong phiên 31/12 nhờ kỳ vọng thiếu cung trở lại: WPIC dự báo thị trường thiếu 279.000 ounce năm 2027, sau khi dư 468.000 ounce năm 2026.",
+      "risk": "Chỉ báo RSI cho thấy giá đã vào vùng quá mua, còn thanh khoản cuối năm mỏng. Lãi suất Mỹ cao, USD mạnh và doanh số ô tô Trung Quốc yếu cũng là sức ép.",
       "sources": [
-        {
-          "name": "GoldStockCanada 30/12",
-          "url": "https://goldstockcanada.com/news/post-market-summary-for-precious-metals-december-30-2026-3528"
-        },
         {
           "name": "Trading Economics 31/12",
           "url": "https://tradingeconomics.com/commodity/platinum"
+        },
+        {
+          "name": "GoldStockCanada 31/12",
+          "url": "https://goldstockcanada.com/news/post-market-summary-for-precious-metals-december-31-2026-3531"
         }
       ]
     },
@@ -73,12 +65,16 @@ window.AI_ANALYSIS = {
       "price": "ZC",
       "unit": "cent/giạ",
       "decimals": 2,
-      "note": "Ngô giảm nhẹ do hoạt động chốt lời, bán kỹ thuật và giá dầu thô đi xuống. Tồn kho ethanol Mỹ tăng 708.000 thùng so với tuần trước.",
-      "risk": "Mỹ vừa bán 100.000 tấn ngô cho khách hàng chưa công bố. Thời tiết tại một số vùng Argentina và Brazil vẫn cần theo dõi.",
+      "note": "Ngô giảm nhẹ trong phiên 31/12 do quỹ đầu tư bán ra và lực bán kỹ thuật. Doanh số xuất khẩu tuần của Mỹ đạt 1,32 triệu tấn, giảm 35% so với tuần trước.",
+      "risk": "Thời tiết ở một số vùng Nam Mỹ gây lo ngại cho diện tích ngô vụ hai của Brazil. Báo cáo cung cầu ngày 12/1 của USDA có thể làm giá biến động.",
       "sources": [
         {
-          "name": "Brownfield 30/12",
-          "url": "https://brownfieldagnews.com/news/wheat-manages-firm-wednesday-finish/"
+          "name": "Brownfield 31/12",
+          "url": "https://brownfieldagnews.com/news/soybeans-see-gains-in-last-session-of-2026/"
+        },
+        {
+          "name": "Total Farm Marketing 31/12",
+          "url": "https://www.totalfarmmarketing.com/tfm-midday-update-12-31-2026/"
         }
       ]
     },
@@ -88,16 +84,20 @@ window.AI_ANALYSIS = {
       "price": "ZS",
       "unit": "cent/giạ",
       "decimals": 2,
-      "note": "Đậu tương giảm nhẹ dù Trung Quốc mua 339.000 tấn đậu Mỹ. Thị trường còn hoài nghi nhu cầu này có bền không, trong khi dầu đậu và dầu thô đi xuống.",
-      "risk": "Báo cáo cung cầu ngày 12/1 của USDA có thể làm thay đổi kỳ vọng. Thời tiết bất lợi kéo dài ở Nam Mỹ trong giai đoạn cây phát triển cũng có thể hỗ trợ giá.",
+      "note": "Đậu tương tăng trong phiên 31/12 nhờ dầu đậu và dầu thô đi lên. Mỹ bán thêm 123.000 tấn cho khách chưa công bố, doanh số xuất khẩu tuần cũng hồi phục.",
+      "risk": "Tổng lượng bán công bố trong hai ngày là 462.000 tấn, thấp hơn mức 700.000 tấn thị trường đồn đoán. USD mạnh cũng có thể cản trở xuất khẩu của Mỹ.",
       "sources": [
         {
-          "name": "Brownfield 30/12",
-          "url": "https://brownfieldagnews.com/news/wheat-manages-firm-wednesday-finish/"
+          "name": "Brownfield 31/12",
+          "url": "https://brownfieldagnews.com/news/soybeans-see-gains-in-last-session-of-2026/"
         },
         {
-          "name": "Total Farm Marketing 30/12",
-          "url": "https://www.totalfarmmarketing.com/tfm-midday-update-12-30-2026/"
+          "name": "Pro Farmer 31/12",
+          "url": "https://www.profarmer.com/news/after-bell/after-bell-soybeans-notch-gains-supported-soy-oil"
+        },
+        {
+          "name": "Total Farm Marketing 31/12",
+          "url": "https://www.totalfarmmarketing.com/tfm-midday-update-12-31-2026/"
         }
       ]
     },
@@ -107,20 +107,20 @@ window.AI_ANALYSIS = {
       "price": "ZM",
       "unit": "USD/tấn ngắn",
       "decimals": 1,
-      "note": "Khô đậu tăng nhờ nhà đầu tư điều chỉnh chênh lệch giá giữa khô đậu và dầu đậu, cùng lực mua xuất hiện cuối phiên.",
-      "risk": "Dự báo mưa nhiều hơn tại Brazil từ cuối tuần này có thể giúp ổn định sản lượng đậu tương và gây áp lực lên giá khô đậu.",
+      "note": "Khô đậu gần như đi ngang trong phiên 31/12 khi nhà đầu tư điều chỉnh vị thế cuối năm, không theo đà tăng của đậu tương và dầu đậu.",
+      "risk": "Một số vùng miền Đông và Đông Bắc Brazil được dự báo ít mưa sang tuần tới. Nếu thời tiết cải thiện, nỗi lo nguồn cung sẽ giảm và gây áp lực lên giá.",
       "sources": [
         {
-          "name": "Brownfield 30/12",
-          "url": "https://brownfieldagnews.com/news/wheat-manages-firm-wednesday-finish/"
+          "name": "Brownfield 31/12",
+          "url": "https://brownfieldagnews.com/news/soybeans-see-gains-in-last-session-of-2026/"
         },
         {
-          "name": "Pro Farmer 30/12",
-          "url": "https://www.profarmer.com/news/after-bell/after-bell-wheat-holds-pressure-moves-lower-corn-soybeans"
+          "name": "Pro Farmer 31/12",
+          "url": "https://www.profarmer.com/news/after-bell/after-bell-soybeans-notch-gains-supported-soy-oil"
         },
         {
-          "name": "Total Farm Marketing 30/12",
-          "url": "https://www.totalfarmmarketing.com/tfm-midday-update-12-30-2026/"
+          "name": "Total Farm Marketing 31/12",
+          "url": "https://www.totalfarmmarketing.com/tfm-midday-update-12-31-2026/"
         }
       ]
     },
@@ -130,16 +130,16 @@ window.AI_ANALYSIS = {
       "price": "ZL",
       "unit": "cent/lb",
       "decimals": 2,
-      "note": "Dầu đậu giảm khi dầu thô xuống mức thấp nhất hai tuần và nhà đầu tư điều chỉnh chênh lệch giá giữa dầu đậu và khô đậu.",
-      "risk": "Dầu đậu đang chịu ảnh hưởng nhiều từ dầu thô, nên nếu dầu thô hồi phục, giá có thể đảo chiều.",
+      "note": "Dầu đậu tăng trong phiên 31/12 theo dầu thô, khi dầu WTI tăng gần 6% sau tin Mỹ cân nhắc nối lại các cuộc tấn công Iran.",
+      "risk": "Đà tăng dựa nhiều vào dầu thô và tin địa chính trị, nên giá có thể đảo chiều nếu căng thẳng hạ nhiệt. USD mạnh lên cũng là yếu tố bất lợi.",
       "sources": [
         {
-          "name": "Pro Farmer 30/12",
-          "url": "https://www.profarmer.com/news/after-bell/after-bell-wheat-holds-pressure-moves-lower-corn-soybeans"
+          "name": "Pro Farmer 31/12",
+          "url": "https://www.profarmer.com/news/after-bell/after-bell-soybeans-notch-gains-supported-soy-oil"
         },
         {
-          "name": "Brownfield 30/12",
-          "url": "https://brownfieldagnews.com/news/wheat-manages-firm-wednesday-finish/"
+          "name": "Brownfield 31/12",
+          "url": "https://brownfieldagnews.com/news/soybeans-see-gains-in-last-session-of-2026/"
         }
       ]
     },
@@ -149,16 +149,20 @@ window.AI_ANALYSIS = {
       "price": "ZW",
       "unit": "cent/giạ",
       "decimals": 2,
-      "note": "Lúa mỳ nhích lên cuối phiên nhờ hoạt động mua bù và mua kỹ thuật, bất chấp USD mạnh lên.",
-      "risk": "Nhu cầu với lúa mỳ Mỹ còn chậm và USD ở mức cao nhất 21 tháng làm giảm sức cạnh tranh xuất khẩu. Đây là yếu tố có thể khiến giá suy yếu trở lại.",
+      "note": "Lúa mỳ giảm trong phiên 31/12 do USD mạnh lên, lệnh ngừng bắn dịp năm mới ở Biển Đen và doanh số xuất khẩu tuần của Mỹ giảm 35%.",
+      "risk": "Lệnh ngừng bắn chỉ là tạm thời và được đánh giá ít tác động tới thương mại nông sản Biển Đen. Giá một số loại lúa mỳ Mỹ cũng đã cạnh tranh hơn.",
       "sources": [
         {
-          "name": "Brownfield 30/12",
-          "url": "https://brownfieldagnews.com/news/wheat-manages-firm-wednesday-finish/"
+          "name": "Brownfield 31/12",
+          "url": "https://brownfieldagnews.com/news/soybeans-see-gains-in-last-session-of-2026/"
         },
         {
-          "name": "Total Farm Marketing 30/12",
-          "url": "https://www.totalfarmmarketing.com/tfm-midday-update-12-30-2026/"
+          "name": "Pro Farmer 31/12",
+          "url": "https://www.profarmer.com/news/after-bell/after-bell-soybeans-notch-gains-supported-soy-oil"
+        },
+        {
+          "name": "Total Farm Marketing 31/12",
+          "url": "https://www.totalfarmmarketing.com/tfm-midday-update-12-31-2026/"
         }
       ]
     },
@@ -167,12 +171,12 @@ window.AI_ANALYSIS = {
       "name": "Robusta",
       "unit": "USD/tấn",
       "decimals": 0,
-      "note": "Robusta giảm phiên thứ hai liên tiếp. Nguồn cung Việt Nam dồi dào vẫn là sức ép: USDA dự báo sản lượng kỷ lục 33,2 triệu bao, xuất khẩu tháng 11 tăng 15%.",
-      "risk": "Tồn kho Robusta trên sàn ICE xuống thấp nhất một tháng. El Niño có thể gây khô hạn ở Tây Nguyên đầu năm 2027 và hỗ trợ giá.",
+      "note": "Robusta hồi phục trong phiên 31/12 nhờ hoạt động mua bù, khi tồn kho trên sàn ICE xuống thấp nhất một tháng, còn 5.862 lô.",
+      "risk": "Nguồn cung Việt Nam vẫn là sức ép: USDA dự báo sản lượng kỷ lục 33,2 triệu bao, xuất khẩu 11 tháng tăng 18,3%. Mưa nhiều gần đây ở Tây Nguyên cũng có lợi cho cây.",
       "sources": [
         {
-          "name": "Barchart/Nasdaq 30/12",
-          "url": "https://www.nasdaq.com/articles/arabica-coffee-rebounds-pending-brazil-coffee-gradings-fall"
+          "name": "Barchart 31/12",
+          "url": "https://www.barchart.com/story/news/9497815/robusta-coffee-rebounds-as-ice-inventories-fall"
         },
         {
           "name": "Barchart (giá)",
@@ -182,14 +186,14 @@ window.AI_ANALYSIS = {
       "tradingview": "BLACKBULL:ROBUSTA",
       "manualPrice": {
         "contract": "3/2027",
-        "date": "2026-12-30",
+        "date": "2026-12-31",
         "trend": "Trung tính",
-        "close": 2834,
-        "change": -1.05,
-        "sma20": 2792,
-        "sma50": 2984,
+        "close": 2849,
+        "change": 0.53,
+        "sma20": 2790,
+        "sma50": 2973,
         "support": 2564,
-        "resistance": 2962
+        "resistance": 2937
       }
     },
     {
@@ -198,12 +202,12 @@ window.AI_ANALYSIS = {
       "price": "SB",
       "unit": "cent/lb",
       "decimals": 2,
-      "note": "Đường xuống mức thấp nhất 6 tuần khi đồng real Brazil yếu đi khuyến khích xuất khẩu. Dầu thô giảm cũng có thể khiến các nhà máy chuyển thêm mía sang làm đường.",
-      "risk": "Ấn Độ có thể nhập tới 3 triệu tấn đường trong niên vụ 2026/27, còn sản lượng vùng Trung Nam Brazil đến giữa tháng 12 giảm 7,7% so với cùng kỳ.",
+      "note": "Đường nhích lên trong phiên 31/12 nhờ mua bù khi dầu thô tăng mạnh. Dầu cao hơn khuyến khích nhà máy dùng thêm mía để sản xuất ethanol thay vì đường.",
+      "risk": "Sản lượng đường Ấn Độ từ tháng 10 đến hết tháng 12 đạt 14,16 triệu tấn, tăng 19% so với cùng kỳ. Nguồn cung tốt hơn có thể gây áp lực lên giá.",
       "sources": [
         {
-          "name": "Barchart 30/12",
-          "url": "https://www.barchart.com/story/news/9483710/sugar-prices-fall-on-weakness-in-the-brazilian-real-and-crude-oil"
+          "name": "Barchart 31/12",
+          "url": "https://www.barchart.com/story/news/9497837/sugar-prices-supported-by-strength-in-crude-oil"
         }
       ]
     },
@@ -213,16 +217,16 @@ window.AI_ANALYSIS = {
       "price": "CT",
       "unit": "cent/lb",
       "decimals": 2,
-      "note": "Bông hồi phục kỹ thuật sau đợt giảm mạnh những phiên trước, dù dầu thô giảm và USD mạnh lên.",
-      "risk": "Nhịp tăng có thể chỉ là điều chỉnh ngắn trong xu hướng yếu. Các quỹ tiếp tục giảm vị thế mua ròng, bớt 1.756 hợp đồng trong tuần đến 28/12.",
+      "note": "Bông giảm nhẹ trong phiên 31/12 sau khi doanh số xuất khẩu tuần của Mỹ chỉ đạt khoảng 24.400 kiện, thấp nhất từ đầu niên vụ.",
+      "risk": "Lượng bông Mỹ giao đi trong tuần tăng 5,32% so với tuần trước và dầu thô tăng mạnh. Đây là các yếu tố có thể hỗ trợ giá.",
       "sources": [
         {
-          "name": "Pro Farmer 30/12",
-          "url": "https://www.profarmer.com/news/after-bell/after-bell-wheat-holds-pressure-moves-lower-corn-soybeans"
+          "name": "Barchart 31/12",
+          "url": "https://www.barchart.com/story/news/9499813/cotton-posts-mixed-trade-to-close-the-year"
         },
         {
-          "name": "Barchart 30/12",
-          "url": "https://www.barchart.com/story/news/9486340/cotton-rallies-back-on-wednesday"
+          "name": "Pro Farmer 31/12",
+          "url": "https://www.profarmer.com/news/after-bell/after-bell-soybeans-notch-gains-supported-soy-oil"
         }
       ]
     }
