@@ -51,14 +51,24 @@
       <p class="hero-note">✓ Miễn phí bản tin hằng ngày &nbsp;·&nbsp; ✓ Hỗ trợ 1-1 qua Zalo &nbsp;·&nbsp; ✓ Đồng hành từ 2017</p>
     </div>
 
-<!-- BẢNG GIÁ: TradingView Market Overview widget -->
-<div class="hero-board">
+<!-- BẢNG GIÁ: renderQuoteBoard trong main.js. Giá Saigon Futures qua worker/sfi-prices.js; chưa có thì dùng data/ai-prices.js và manualPrice trong data/ai-analysis.js -->
+<div class="hero-board" id="quoteBoard" hidden>
 <svg class="hero-candles" viewBox="0 0 400 300" fill="currentColor" aria-hidden="true"><path d="M58 60h4v190h-4zM45 100h30v110H45zM148 20h4v170h-4zM135 50h30v90h-30zM238 80h4v200h-4zM225 120h30v120h-30zM328 0h4v210h-4zM315 30h30v130h-30z"/></svg>
-<div class="tv-wrap">
-<div class="tv-head"><b>Bảng giá trực tuyến</b><span>GMT +7</span></div>
-<script type="module" src="https://widgets.tradingview-widget.com/w/vi_VN/tv-market-overview.js"></script>
-
-<tv-market-overview symbol-sectors='[{"sectionName":"Kim Loại","symbols":["PEPPERSTONE:XAUUSD","PEPPERSTONE:XAGUSD","SKILLING:PLATINUM","SKILLING:COPPER","SWISSQUOTE:OILUSD"]},{"sectionName":"Nông Sản","symbols":["SKILLING:WHEAT","SKILLING:CORN","FUSIONMARKETS:SOYBEAN","WHSELFINVEST:SOYBEANOIL"]},{"sectionName":"Nguyên Liệu Công Nghiệp","symbols":["BLACKBULL:ROBUSTA","BLACKBULL:ARABICA","BLACKBULL:COCOA","BLACKBULL:COTTON","BLACKBULL:SUGAR"]}]' class="tv-board"></tv-market-overview>
+<div class="quote-wrap">
+<div class="quote-head">
+<div><h2>Bảng giá hàng hóa</h2><p id="quoteDate"></p></div>
+<div class="quote-tabs" id="quoteTabs" role="tablist" aria-label="Chọn nhóm hàng hóa">
+<button type="button" role="tab" aria-controls="quoteRows" aria-selected="true" data-quote-group="">Tất cả</button>
+<button type="button" role="tab" aria-controls="quoteRows" aria-selected="false" data-quote-group="Nông sản">Nông sản</button>
+<button type="button" role="tab" aria-controls="quoteRows" aria-selected="false" data-quote-group="Nguyên liệu công nghiệp">Nguyên liệu CN</button>
+<button type="button" role="tab" aria-controls="quoteRows" aria-selected="false" data-quote-group="Kim loại">Kim loại</button>
+</div>
+</div>
+<table class="quote-table">
+<thead><tr><th>Sản phẩm</th><th class="quote-wide" data-quote-price></th><th class="quote-wide" data-quote-volume></th><th class="quote-wide">+/- (%)</th><th class="quote-narrow" data-quote-narrow></th></tr></thead>
+<tbody id="quoteRows"></tbody>
+</table>
+<p class="quote-foot">Theo khối lượng giao dịch cao nhất. <span id="quoteSource"></span></p>
 </div>
 </div>
   </div>

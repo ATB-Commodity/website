@@ -284,15 +284,17 @@ function aiCardHTML(item){
     <p><b>Rủi ro:</b> ${escapeHTML(item.risk)}</p>
   </article>`;
 }
+// Ghép chữ với giá. Thiếu giá thì bỏ mặt hàng đó, không hiện mục trống.
+function getAiItems(){
+  const prices=typeof AI_PRICES==='undefined'?{}:AI_PRICES;
+  return AI_ANALYSIS.items
+    .map(item=>({...item,...(item.manualPrice||prices[item.price])}))
+    .filter(item=>item.date);
+}
 function renderAiAnalysis(){
   const section=document.getElementById('nhan-dinh');
   if(!section || typeof AI_ANALYSIS==='undefined')return;
-  const prices=typeof AI_PRICES==='undefined'?{}:AI_PRICES;
-  // Thiếu giá thì bỏ thẻ đó, không hiện thẻ trống.
-  const allItems=AI_ANALYSIS.items
-    .map(item=>({...item,...(item.manualPrice||prices[item.price])}))
-    .filter(item=>item.date)
-    .map(item=>({...item,symbol:`${item.name} ${item.contract}`}));
+  const allItems=getAiItems().map(item=>({...item,symbol:`${item.name} ${item.contract}`}));
   if(!allItems.length)return;
   const tabs=document.getElementById('aiTabs'),grid=document.getElementById('aiGrid');
   const groups=[...new Set(allItems.map(item=>item.group))];
@@ -634,7 +636,86 @@ function renderCommodityCalendar(){
   render();
 }
 
+/* ===== BẢNG GIÁ TRANG CHỦ: giá Saigon Futures; chưa bật hoặc chưa tải được thì dùng giá cuối phiên của mục Nhận định ===== */
+// Địa chỉ Worker (worker/sfi-prices.js). Để trống là tắt, bảng dùng giá cuối phiên.
+const SFI_PRICES_URL='https://gia-hang-hoa.cskh-t4u.workers.dev/';
+function quoteRowHTML({name,detail,price,volume,change,locale}){
+  const tone=change>0?'up':change<0?'down':'',arrow={up:'▲ ',down:'▼ '}[tone]||'';
+  const badge=Number.isFinite(change)
+    ? `<span class="quote-change ${tone}">${arrow}${Math.abs(change).toLocaleString(locale,{minimumFractionDigits:2,maximumFractionDigits:2})}%</span>`
+    : '-';
+  const amount=volume?volume.toLocaleString(locale):'-';
+  return `<tr><td><b>${escapeHTML(name)}</b><small>${escapeHTML(detail)}</small></td>
+    <td class="quote-wide"><b>${price}</b></td><td class="quote-wide">${amount}</td><td class="quote-wide">${badge}</td>
+    <td class="quote-narrow"><b>${price}</b><small>KL ${amount}</small>${badge}</td></tr>`;
+}
+// Giá cuối phiên của ATB. Giá và khối lượng là của hợp đồng chuẩn, không phải Micro.
+function closingQuotes(group){
+  const items=getAiItems().filter(item=>!group||item.group===group).sort((a,b)=>(b.volume||0)-(a.volume||0)).slice(0,6);
+  const date=items.map(item=>item.date).sort().at(-1);
+  return {
+    date:date?`Giá phiên ${aiDate(date)}`:'',price:'Giá đóng cửa',volume:'KL TB 20 phiên',source:'Giá đóng cửa, không phải trực tuyến.',
+    rows:items.map(item=>({
+      name:`${item.name.replace(' Micro','')} ${item.contract}`,
+      detail:[item.source?.split('.')[0],item.group.replace('công nghiệp','CN'),item.date===date?'':`phiên ${aiDate(item.date).slice(0,5)}`].filter(Boolean).join(' · '),
+      price:aiPrice(item,item.close),volume:item.volume,change:item.change,locale:'vi-VN',
+    })),
+  };
+}
+function sfiQuotes(data,group){
+  return {
+    date:`Cập nhật: ${new Date(data.time).toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})} (GMT+7)`,
+    price:'Giá khớp',volume:'Khối lượng',source:'Nguồn: SFI Research.',
+    rows:data.groups[group].map(row=>({
+      name:row.description||row.symbol,
+      detail:`${row.symbol} · ${String(row.category??'').replace('công nghiệp','CN')}`,
+      price:Number.isFinite(row.lastPrice)?row.lastPrice.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4}):'-',
+      volume:row.volume,change:row.priceChangePercent,locale:'en-US',
+    })),
+  };
+}
+function renderQuoteBoard(){
+  const board=document.getElementById('quoteBoard');
+  if(!board || typeof AI_ANALYSIS==='undefined')return;
+  const tabs=document.getElementById('quoteTabs');
+  let group='',sfi=null;
+  const render=()=>{
+    const view=sfi?sfiQuotes(sfi,group):closingQuotes(group);
+    document.getElementById('quoteDate').textContent=view.date;
+    document.getElementById('quoteSource').textContent=view.source;
+    board.querySelector('[data-quote-price]').textContent=view.price;
+    board.querySelector('[data-quote-volume]').textContent=view.volume;
+    board.querySelector('[data-quote-narrow]').textContent=`${view.price} / ${view.volume}`;
+    document.getElementById('quoteRows').innerHTML=view.rows.map(quoteRowHTML).join('')||'<tr><td colspan="5">Chưa có dữ liệu.</td></tr>';
+    tabs.querySelectorAll('button').forEach(tab=>tab.setAttribute('aria-selected',tab.dataset.quoteGroup===group));
+  };
+  const load=async()=>{
+    if(document.hidden)return;
+    try{
+      const response=await fetch(SFI_PRICES_URL);
+      if(!response.ok)throw new Error(`HTTP ${response.status}`);
+      sfi=await response.json();
+    }catch(error){
+      console.warn('Chưa đọc được giá Saigon Futures:',error);
+      // Mất kết nối quá 5 phút thì về giá cuối phiên, không để giá cũ như giá mới.
+      if(sfi&&Date.now()-sfi.time>3e5)sfi=null;
+    }
+    render();
+  };
+  tabs.addEventListener('click',event=>{
+    const button=event.target.closest('[data-quote-group]');
+    if(button){group=button.dataset.quoteGroup;render();}
+  });
+  render();
+  board.hidden=false;
+  if(!SFI_PRICES_URL)return;
+  load();
+  setInterval(load,15e3);
+  document.addEventListener('visibilitychange',load);
+}
+
 renderCommodityCalendar();
+renderQuoteBoard();
 renderMarketNews();
 renderPromos();
 renderAiAnalysis();

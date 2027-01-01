@@ -65,13 +65,30 @@ nav.menu a:hover,nav.menu a.active{border-bottom-color:var(--red);color:var(--re
 .board-card .bar span{color:#8fb3d1;font-weight:500;font-size:11.5px}
 /* Thu nhỏ để hiện được nhiều mã cùng lúc */
 tv-ticker-tape{display:block;width:100%;zoom:.8}
-.tv-board{display:block;width:100%;max-width:850px;height:467px}
 .hero-board{position:relative}
 .hero-candles{position:absolute;top:-70px;right:-20px;width:80%;color:var(--navy);opacity:.06}
-.tv-wrap{position:relative;min-width:0;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:32px;overflow:hidden;box-shadow:0 40px 80px -24px rgba(18,58,99,.3)}
-.tv-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;color:var(--navy);font-size:13px;letter-spacing:.8px;text-transform:uppercase}
-.tv-head b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:9px;border-radius:50%;background:var(--up)}
-.tv-head span{color:var(--muted);font-size:11px;font-weight:600}
+/* Bảng giá trang chủ */
+.quote-wrap{position:relative;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -24px rgba(18,58,99,.3)}
+.quote-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.quote-head h2{color:var(--navy);font-size:17px;font-weight:800}
+.quote-head p,.quote-foot{color:var(--muted);font-size:11.5px;text-align:left}
+.quote-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.quote-tabs button{padding:6px 10px;border:0;border-radius:99px;background:var(--bg);color:var(--muted);font:inherit;font-size:11.5px;font-weight:600;white-space:nowrap;cursor:pointer}
+.quote-tabs button[aria-selected=true]{background:var(--red);color:#fff}
+.quote-tabs button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.quote-table{display:table;width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.quote-table th{padding:10px 10px;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+.quote-table td{padding:8px 10px;color:var(--muted);border-top:1px solid var(--line)}
+.quote-table :is(th,td){text-align:right}
+.quote-table :is(th,td):first-child{padding-left:18px;text-align:left}
+.quote-table :is(th,td):last-child,.quote-table .quote-wide:nth-child(4){padding-right:18px}
+.quote-table b{display:block;color:var(--ink);font-weight:600}
+.quote-table small{display:block;font-size:11.5px}
+.quote-change{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.quote-change.up{background:color-mix(in srgb,var(--up) 10%,transparent);color:var(--up)}
+.quote-change.down{background:color-mix(in srgb,var(--down) 10%,transparent);color:var(--down)}
+.quote-table .quote-narrow{display:none}
+.quote-foot{padding:12px 18px;border-top:1px solid var(--line)}
 .calendar-nav-btn{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--navy);font:inherit;font-size:23px;line-height:1;cursor:pointer}
 .calendar-nav-btn:hover:not(:disabled){background:var(--navy);border-color:var(--navy);color:#fff}
 .calendar-nav-btn:disabled{opacity:.35;cursor:default}
@@ -564,7 +581,6 @@ footer h4{color:#fff;font-size:13.5px;font-weight:700;margin:0 0 10px;line-heigh
   .btn.quick-margin-link{display:inline-block;margin-left:auto;padding:8px 12px;font-size:12.5px;white-space:nowrap}
   .nav .btn{padding:9px 14px;font-size:13px}
 
-  .tv-board{height:380px}
   .cal-toolbar{padding:14px 16px}
   .cal-next{padding:14px 16px}
   .cal-next span:last-child{margin-left:0}
@@ -586,7 +602,10 @@ footer h4{color:#fff;font-size:13.5px;font-weight:700;margin:0 0 10px;line-heigh
   .cal-event{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}
   .cal-event time small{display:inline;margin-left:8px}
   .cal-event>div{grid-column:1/-1;grid-row:2}
-  .tv-wrap{padding:16px;border-radius:24px}
+  .quote-table .quote-wide{display:none}
+  .quote-table .quote-narrow{display:table-cell}
+  .quote-table th.quote-narrow{width:42%;white-space:normal}
+  .quote-narrow .quote-change{margin-top:3px}
   .market-card{align-items:flex-start;gap:14px;padding:12px;border-radius:18px}
   .market-card-image{flex-basis:104px;aspect-ratio:1}
   .market-card h3{font-size:14.5px}

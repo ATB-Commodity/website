@@ -60,7 +60,7 @@ def completed_bars(result, now):
     last_day = local.date() if local.hour >= 17 else local.date() - timedelta(days=1)
     quote = result["indicators"]["quote"][0]
     bars = []
-    for stamp, *prices in zip(result["timestamp"], quote["open"], quote["high"], quote["low"], quote["close"]):
+    for stamp, *prices, volume in zip(result["timestamp"], *(quote[key] for key in ("open", "high", "low", "close", "volume"))):
         # +6 giờ: giữ đúng ngày khi đổi giờ mùa hè, và tính phiên tối (mở từ 18:00) sang ngày kế tiếp.
         day = (datetime.fromtimestamp(stamp, zone) + timedelta(hours=6)).date()
         if day > last_day or None in prices:
@@ -68,12 +68,14 @@ def completed_bars(result, now):
         open_, high, low, close = (round(price, 4) for price in prices)
         # Yahoo đôi khi trả giá mở/đóng nằm ngoài biên độ phiên.
         high, low = max(high, close), min(low, close)
-        bars.append([day.isoformat(), min(max(open_, low), high), high, low, close])
+        bars.append([day.isoformat(), min(max(open_, low), high), high, low, close, volume or 0])
     return bars
 
 
 def summarize(bars):
     closes = [bar[4] for bar in bars]
+    # Yahoo thường để khối lượng phiên mới nhất bằng 0, nên bỏ số 0 và lấy trung bình 20 phiên.
+    volumes = [bar[5] for bar in bars[-20:] if bar[5]]
     close, sma20, sma50 = closes[-1], sum(closes[-20:]) / 20, sum(closes[-50:]) / 50
     trend = "Tăng" if close > max(sma20, sma50) else "Giảm" if close < min(sma20, sma50) else "Trung tính"
     return {
@@ -85,7 +87,8 @@ def summarize(bars):
         "sma50": round(sma50, 4),
         "support": min(bar[3] for bar in bars[-20:]),
         "resistance": max(bar[2] for bar in bars[-20:]),
-        "bars": bars[-CHART_BARS:],
+        "volume": round(sum(volumes) / len(volumes)) if volumes else None,
+        "bars": [bar[:5] for bar in bars[-CHART_BARS:]],
     }
 
 
