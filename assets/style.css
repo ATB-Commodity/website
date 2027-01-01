@@ -467,7 +467,7 @@ main p,main li,.foot-legal{text-align:justify}
   .video-card:hover .video-icon{color:#0d1722}
   .hero-cta .btn.ghost:hover{background:#263b52}
   .board-card,.calendar-nav-btn,
-  .widget-frame,.chart-frame,.margin-toolbar,.margin-search,
+  .widget-frame,.chart-frame,.margin-toolbar,.margin-table-wrap,.margin-search,
   .article-detail,.article-attachment,.modal,.field input{background-color:var(--card);color:var(--ink)}
   .board-card,.article-detail,.modal{box-shadow:0 12px 34px rgba(0,0,0,.24)}
   .board-card .bar{background:#263d56}
