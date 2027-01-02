@@ -21,6 +21,11 @@ class SyncVangBacTest(unittest.TestCase):
 
     def test_history_drops_days_without_price(self):
         self.assertEqual(sync.clean_history([{"date": "2026-01-02"}, {"date": "2026-01-03", "buy": 1, "sell": 2}]), [["2026-01-03", 1, 2]])
+        self.assertEqual(sync.clean_history([]), [])
+
+    def test_history_drops_wrong_unit_days(self):
+        rows = [{"date": f"2026-08-0{day}", "buy": buy, "sell": buy + 50} for day, buy in enumerate((2155000, 2151, 2135000), 1)]
+        self.assertEqual([day[0] for day in sync.clean_history(rows)], ["2026-08-01", "2026-08-03"])
 
     def test_history_is_fetched_once_a_day(self):
         calls = []

@@ -10,6 +10,7 @@ import re
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from statistics import median
 from urllib.request import Request, urlopen
 
 
@@ -52,8 +53,12 @@ def clean_types(rows, brands):
 
 
 def clean_history(rows):
-    """[ngày, mua, bán]; bỏ ngày thiếu giá."""
-    return [[row["date"], row["buy"], row["sell"]] for row in rows if price(row.get("buy")) and price(row.get("sell"))]
+    """[ngày, mua, bán]; bỏ ngày thiếu giá và ngày nguồn ghi sai đơn vị (ví dụ 2.151 thay vì 2.151.000)."""
+    days = [[row["date"], row["buy"], row["sell"]] for row in rows if price(row.get("buy")) and price(row.get("sell"))]
+    if not days:
+        return []
+    middle = median(day[2] for day in days)
+    return [day for day in days if all(middle / 5 < value < middle * 5 for value in day[1:])]
 
 
 def write(path, data):

@@ -189,6 +189,109 @@ nav.menu a:hover,nav.menu a.active{border-bottom-color:var(--red);color:var(--re
   .product-card{height:auto;min-height:96px}
 }
 
+/* ===== GIÁ VÀNG BẠC (assets/vang-bac.js) ===== */
+.metal,.metal-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.metal>.metal-card:first-child{grid-column:1/-1}
+/* Hai bảng cao bằng nhau, dòng giãn đều để lấp chỗ trống */
+.metal{align-items:stretch}
+.metal>.metal-card{display:flex;flex-direction:column}
+.metal [data-metal-table]{display:grid;flex:1}
+.metal-card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(18,58,99,.25)}
+.metal-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:16px 18px 0}
+.metal-bar>b{flex:1;color:var(--navy);font-size:14.5px}
+.metal-switch,.metal-ranges{display:flex;gap:4px}
+.metal-switch{padding:4px;border-radius:99px;background:var(--bg)}
+:is(.metal-switch,.metal-ranges) button{padding:7px 14px;border:0;border-radius:99px;background:none;color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer}
+.metal-ranges button{padding:7px 11px;border-radius:8px;background:var(--bg)}
+.metal-switch button[aria-pressed="true"]{background:var(--red);color:#fff}
+.metal-ranges button[aria-pressed="true"]{background:#123a63;color:#fff}
+.metal-switch.is-large{width:fit-content;margin:0 auto 26px;border:1px solid var(--line);background:var(--card)}
+.metal-switch.is-large button{padding:12px 34px;font-size:16px}
+:is(.metal,.metal-page) :is(button,select,svg):focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.metal-chart{min-height:300px;padding:10px 18px 14px}
+.metal-chart svg{display:block;max-width:100%;touch-action:pan-y}
+.metal-chart text{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.metal-grid{stroke:var(--line);stroke-width:1}
+.metal-buy,.metal-sell{fill:none;stroke-width:2;stroke-linejoin:round}
+.metal-buy{stroke:var(--down)}
+.metal-sell{stroke:var(--up)}
+.metal-area{fill:var(--down);opacity:.08}
+.metal-cursor{stroke:var(--muted);stroke-dasharray:3 3}
+.metal-readout,.metal-legend{display:flex;flex-wrap:wrap;gap:4px 16px;min-height:22px;margin-bottom:8px;color:var(--muted);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.metal-readout b{color:var(--navy)}
+:is(.metal-readout,.metal-legend) .is-buy{color:var(--down)}
+:is(.metal-readout,.metal-legend) .is-sell{color:var(--up)}
+.metal-message{padding:40px 18px;color:var(--muted);font-size:13.5px;text-align:center}
+.metal-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px}
+.metal-title :is(h2,h3){color:var(--navy);font-size:17px;font-weight:800}
+.metal-title h3{white-space:nowrap}
+.metal-title>span{color:var(--muted);font-size:12px;text-align:right}
+.metal-table td:nth-child(4),.metal-table th:nth-child(4):last-child{white-space:nowrap}
+.metal-more{display:block;padding:12px 18px;border-top:1px solid var(--line);color:var(--teal);font-size:13px;font-weight:700;text-align:right}
+.metal-more:hover,.metal-pick:hover{color:var(--red)}
+.metal-note{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.6}
+.metal-note a{text-decoration:underline}
+.metal-page{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.metal-page>.metal-switch.is-large{margin-bottom:0}
+.metal-heading{text-align:center}
+.metal-heading h1{color:var(--navy);font-size:34px;font-weight:900;line-height:1.25;letter-spacing:-.8px}
+.metal-heading h1 span{color:var(--teal)}
+.metal-heading p{margin-top:6px;color:var(--muted);font-size:14px;text-align:center}
+.metal-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.metal-pair .metal-box{padding:10px}
+.metal-pair .metal-box b{font-size:13.5px}
+.metal-controls label>span{white-space:nowrap}
+.metal-controls label{display:flex;align-items:center;gap:8px;min-width:0;color:var(--navy);font-size:13.5px;font-weight:700}
+.metal-controls select{min-width:0;max-width:360px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.metal-controls .metal-ranges button:not([aria-pressed="true"]){background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.metal-main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;padding:18px}
+.metal-main .metal-chart{min-height:360px;padding:0}
+.metal-legend{justify-content:flex-end}
+.metal-legend span::before{content:"";display:inline-block;width:16px;height:3px;margin-right:6px;vertical-align:middle;background:currentColor}
+.metal-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.metal-current{align-self:start;display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:12px}
+.metal-current h3{color:var(--navy);font-size:15.5px;font-weight:800;line-height:1.4}
+.metal-source{color:var(--muted);font-size:12px;text-align:left}
+.metal-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metal-box{min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px}
+.metal-box :is(span,small){display:block;color:var(--muted);font-size:11.5px;font-weight:600}
+.metal-box b{display:block;margin:3px 0;color:var(--navy);font-size:15.5px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.metal-current>.metal-box b,.metal-world .metal-box b{font-size:25px}
+.metal-box.is-sell{background:color-mix(in srgb,var(--up) 7%,transparent)}
+.metal-box.is-sell b{color:var(--up)}
+.metal-box.is-buy{background:color-mix(in srgb,var(--down) 6%,transparent)}
+.metal-box.is-buy b{color:var(--down)}
+.metal-split{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.metal-world{display:grid;gap:12px;padding:0 18px 18px}
+.metal-pick{padding:0;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.metal-world .metal-pick{color:var(--teal);font-size:13px;font-weight:700}
+.metal-brands{padding:0 18px 14px}
+.metal-scroll{overflow-x:auto}
+@media(max-width:920px){
+  .metal,.metal-split,.metal-main{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .metal-bar>b{flex-basis:100%;order:3}
+  .metal-ranges{max-width:100%;overflow-x:auto}
+  .metal-ranges button{padding:7px;font-size:11.5px}
+  .metal-chart{padding-inline:12px}
+  .metal-heading h1{font-size:26px}
+  .metal-switch.is-large button{padding:11px 26px;font-size:15px}
+  .metal-controls label{width:100%}
+  .metal-controls select{flex:1}
+  .metal-main{padding:14px}
+  .metal-stats{gap:8px}
+  .metal-stats .metal-box{padding:9px}
+  .metal-stats .metal-box b{font-size:12.5px}
+  .metal-table{font-size:11.5px}
+  .metal-table th{font-size:10px;letter-spacing:0}
+  .metal-table :is(th,td){padding-inline:3px}
+  .metal-table :is(th,td):first-child{padding-left:12px}
+  .metal-table :is(th,td):last-child{padding-right:10px}
+  .metal-table small{font-size:10.5px}
+  .metal-table .quote-change{padding:2px 4px;font-size:10px}
+}
+
 /* ===== SECTIONS ===== */
 section{padding-block:32px;scroll-margin-top:56px}
 .sec-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:26px;gap:20px}

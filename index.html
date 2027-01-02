@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="assets/atb-footer-logo.png" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20270102">
+<link rel="stylesheet" href="assets/style.css?v=20270102b">
 </head>
 <body>
 
@@ -26,7 +26,7 @@
     <nav class="menu" id="mainMenu">
       <a href="#" class="active">Trang chủ</a>
       <a href="#lich-kinh-te">Lịch kinh tế</a>
-      <a href="#tin-thi-truong">Tin thị trường</a>
+      <a href="gia-vang-bac.html">Giá Vàng Bạc</a>
       <a href="#mxv">Tin điều hành MXV</a>
       <a href="ky-quy.html" class="nav-margin-link">Bảng ký quỹ</a>
     </nav>
@@ -151,16 +151,32 @@
     </aside>
   </section>
 
-  <!-- GIÁ BẠC TRONG NƯỚC: widget Nhịp Số -->
-  <section id="bieu-do">
+  <!-- GIÁ VÀNG BẠC: assets/vang-bac.js, dữ liệu Nhịp Số -->
+  <section id="gia-vang-bac">
     <div class="sec-head">
-      <div>
-        <h2>Giá <span>bạc</span></h2>
+      <h2>Giá <span>Vàng Bạc</span></h2>
+      <a class="more" href="gia-vang-bac.html">Xem chi tiết →</a>
+    </div>
+    <div class="metal" id="metalHome">
+      <div class="metal-card">
+        <div class="metal-bar">
+          <div class="metal-switch"><button type="button" data-metal="gold" aria-pressed="true">Vàng</button><button type="button" data-metal="silver" aria-pressed="false">Bạc</button></div>
+          <b data-metal-name></b>
+          <div class="metal-ranges" data-metal-ranges></div>
+        </div>
+        <div class="metal-chart" data-metal-chart><p class="metal-message">Đang tải biểu đồ…</p></div>
+      </div>
+      <div class="metal-card">
+        <div class="metal-title"><h3>Bảng giá vàng</h3><span>VNĐ/lượng · Nguồn: <a href="https://nhipso.vn" target="_blank" rel="noopener noreferrer">Nhịp Số</a></span></div>
+        <div data-metal-table="gold"><p class="metal-message">Đang tải giá…</p></div>
+        <a class="metal-more" href="gia-vang-bac.html#vang">Xem chi tiết giá vàng →</a>
+      </div>
+      <div class="metal-card">
+        <div class="metal-title"><h3>Bảng giá bạc</h3><span>VNĐ/lượng · Nguồn: <a href="https://nhipso.vn" target="_blank" rel="noopener noreferrer">Nhịp Số</a></span></div>
+        <div data-metal-table="silver"><p class="metal-message">Đang tải giá…</p></div>
+        <a class="metal-more" href="gia-vang-bac.html#bac">Xem chi tiết giá bạc →</a>
       </div>
     </div>
-    <!-- Public key của Nhịp Số, chỉ dùng được trên tên miền đã khai báo nên để công khai được -->
-    <div class="nhipso-widget" data-widget="silver" data-token="nhipso-pk-3421a39245a78904ebfb25671de207ecef3cc5e0688ece3725" data-layout="board" data-source="all" data-chart="false"></div>
-    <script src="https://nhipso.vn/embed.js" async></script>
   </section>
 
   <!-- NHẬN ĐỊNH: dữ liệu trong data/ai-analysis.js, ẩn khi chưa có bài -->
@@ -357,5 +373,6 @@
 <script src="data/robusta-prices.js"></script>
 <script src="data/youtube-videos.js"></script>
 <script src="assets/main.js?v=20270102"></script>
+<script src="assets/vang-bac.js?v=20270102"></script>
 </body>
 </html>
