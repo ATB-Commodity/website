@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="assets/atb-footer-logo.png" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20270101b">
+<link rel="stylesheet" href="assets/style.css?v=20270102">
 </head>
 <body>
 
@@ -76,84 +76,53 @@
   <!-- DẢI GIÁ CHẠY: cùng dữ liệu với bảng giá, renderQuoteBoard trong main.js -->
   <div class="tape full-bleed" id="quoteTape" tabindex="0" role="region" aria-label="Dải giá hàng hóa" hidden><div class="tape-track" id="quoteTapeTrack"></div></div>
 
+  <!-- LỊCH KINH TẾ -->
+  <section id="lich-kinh-te">
+    <div class="cal" id="commodityCalendar">
+      <div class="cal-main">
+        <div class="cal-head">
+          <h2>Lịch Kinh Tế</h2>
+          <div class="cal-bar">
+            <button class="cal-today" type="button" data-cal="today">Hôm nay</button>
+            <button class="cal-next" type="button" data-cal="next" hidden></button>
+          </div>
+        </div>
+        <div class="cal-panel" aria-live="polite" tabindex="0" role="region" aria-label="Tin trong ngày">
+          <h3 data-cal="title"></h3>
+          <div data-cal="events"></div>
+        </div>
+      </div>
+      <div class="cal-side">
+        <div class="cal-months" data-cal="months"></div>
+        <div class="cal-weekdays" aria-hidden="true"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
+        <div class="cal-days" data-cal="days"></div>
+        <p class="cal-legend"><span class="is-holiday">Ngày nghỉ</span><span>Số tin</span><span class="is-high">Có tin quan trọng</span></p>
+      </div>
+    </div>
+  </section>
+
   <!-- SẢN PHẨM GIAO DỊCH -->
   <section id="san-pham">
-    <div class="sec-head">
-      <h2>Sản phẩm <span>giao dịch</span></h2>
-      <a class="more" href="ky-quy.html">Xem bảng ký quỹ →</a>
-    </div>
-    <div class="product-grid">
+    <div class="product-row">
+      <div class="product-title">
+        <h2>Sản phẩm <span>giao dịch</span></h2>
+        <a href="ky-quy.html">Xem bảng ký quỹ →</a>
+      </div>
       <a class="product-card" href="ky-quy.html">
         <img src="assets/sp-kim-loai.webp" alt="" loading="lazy">
         <h3>Kim loại</h3>
-        <ul>
-          <li><svg aria-hidden="true"><use href="assets/icon-san-pham.svg#bac"></use></svg>Bạc</li>
-          <li><svg aria-hidden="true"><use href="assets/icon-san-pham.svg#bach-kim"></use></svg>Bạch kim</li>
-          <li><svg aria-hidden="true"><use href="assets/icon-san-pham.svg#dong"></use></svg>Đồng</li>
-          <li><svg aria-hidden="true"><use href="assets/icon-san-pham.svg#nhom"></use></svg>Nhôm</li>
-          <li><svg aria-hidden="true"><use href="assets/icon-san-pham.svg#thep"></use></svg>Thép</li>
-          <li><svg aria-hidden="true"><use href="assets/icon-san-pham.svg#niken"></use></svg>Niken</li>
-        </ul>
+        <p>Bạc · Bạch kim · Đồng · Nhôm · Thép · Niken</p>
       </a>
       <a class="product-card" href="ky-quy.html">
         <img src="assets/sp-nong-san.webp" alt="" loading="lazy">
         <h3>Nông sản</h3>
-        <ul>
-          <li><svg aria-hidden="true"><use href="assets/icon-san-pham.svg#ngo"></use></svg>Ngô</li>
-          <li><svg aria-hidden="true"><use href="assets/icon-san-pham.svg#lua-my"></use></svg>Lúa Mỳ</li>
-          <li><svg aria-hidden="true"><use href="assets/icon-san-pham.svg#dau-tuong"></use></svg>Đậu Tương</li>
-          <li><svg aria-hidden="true"><use href="assets/icon-san-pham.svg#kho-dau"></use></svg>Khô Đậu</li>
-          <li><svg aria-hidden="true"><use href="assets/icon-san-pham.svg#dau-dau"></use></svg>Dầu Đậu</li>
-          <li><svg aria-hidden="true"><use href="assets/icon-san-pham.svg#lua-my-kansas"></use></svg>Lúa Mỳ Kansas</li>
-        </ul>
+        <p>Ngô · Lúa Mỳ · Đậu Tương · Khô Đậu · Dầu Đậu · Lúa Mỳ Kansas</p>
       </a>
       <a class="product-card" href="ky-quy.html">
         <img src="assets/sp-nguyen-lieu.webp" alt="" loading="lazy">
         <h3>Nguyên liệu công nghiệp</h3>
-        <ul>
-          <li><svg aria-hidden="true"><use href="assets/icon-san-pham.svg#arabica"></use></svg>Cafe Arabica</li>
-          <li><svg aria-hidden="true"><use href="assets/icon-san-pham.svg#robusta"></use></svg>Cafe Robusta</li>
-          <li><svg aria-hidden="true"><use href="assets/icon-san-pham.svg#bong"></use></svg>Bông Sợi</li>
-          <li><svg aria-hidden="true"><use href="assets/icon-san-pham.svg#duong"></use></svg>Đường 11</li>
-          <li><svg aria-hidden="true"><use href="assets/icon-san-pham.svg#cao-su"></use></svg>Cao Su</li>
-          <li><svg aria-hidden="true"><use href="assets/icon-san-pham.svg#ca-cao"></use></svg>Ca Cao</li>
-        </ul>
+        <p>Cafe Arabica · Cafe Robusta · Bông Sợi · Đường 11 · Cao Su · Ca Cao</p>
       </a>
-    </div>
-  </section>
-
-  <!-- LỊCH KINH TẾ -->
-  <section id="lich-kinh-te">
-    <div class="sec-head">
-      <div>
-        <h2>Lịch <span>kinh tế</span></h2>
-        <p class="sec-sub">Báo cáo hàng hóa, dữ liệu vĩ mô và sự kiện địa chính trị tác động đến giá hàng hóa, theo giờ Việt Nam.</p>
-      </div>
-    </div>
-    <div class="cal" id="commodityCalendar">
-      <button class="cal-next" type="button" data-cal="next" hidden></button>
-      <div class="cal-toolbar">
-        <div class="cal-week">
-          <button class="calendar-nav-btn" type="button" data-cal="prev" aria-label="Tuần trước" title="Tuần trước">‹</button>
-          <b data-cal="range"></b>
-          <button class="calendar-nav-btn" type="button" data-cal="following" aria-label="Tuần sau" title="Tuần sau">›</button>
-          <button class="margin-chip" type="button" data-cal="today">Hôm nay</button>
-        </div>
-        <div class="margin-filters" role="group" aria-label="Lọc theo nhãn tin">
-          <button class="margin-chip" type="button" data-group="">Tất cả</button>
-          <button class="margin-chip" type="button" data-group="Nông sản">Nông sản</button>
-          <button class="margin-chip" type="button" data-group="NLCN">NLCN</button>
-          <button class="margin-chip" type="button" data-group="Kim loại">Kim loại</button>
-          <button class="margin-chip" type="button" data-group="Năng lượng">Năng lượng</button>
-          <button class="margin-chip" type="button" data-group="Vĩ mô">Vĩ mô</button>
-          <button class="margin-chip" type="button" data-group="Địa chính trị">Địa chính trị</button>
-        </div>
-      </div>
-      <div class="cal-days" data-cal="days"></div>
-      <div class="cal-panel" aria-live="polite">
-        <h3 data-cal="title"></h3>
-        <div data-cal="events"></div>
-      </div>
     </div>
   </section>
 
@@ -182,21 +151,22 @@
     </aside>
   </section>
 
-  <!-- BIỂU ĐỒ GIÁ -->
+  <!-- GIÁ BẠC TRONG NƯỚC: widget Nhịp Số -->
   <section id="bieu-do">
     <div class="sec-head">
       <div>
-        <h2>Biểu đồ <span>giá</span></h2>
+        <h2>Giá <span>bạc</span></h2>
       </div>
     </div>
-    <div class="chart-frame">
-      <script type="module" src="https://widgets.tradingview-widget.com/w/vi_VN/tv-advanced-chart.js"></script>
-      <tv-advanced-chart class="silver-chart" symbol="TVC:SILVER" interval="240" timezone="Asia/Ho_Chi_Minh" allow-symbol-change show-drawing-toolbar show-details></tv-advanced-chart>
-    </div>
+    <!-- Public key của Nhịp Số, chỉ dùng được trên tên miền đã khai báo nên để công khai được -->
+    <div class="nhipso-widget" data-widget="silver" data-token="nhipso-pk-3421a39245a78904ebfb25671de207ecef3cc5e0688ece3725" data-layout="board" data-source="all" data-chart="false"></div>
+    <script src="https://nhipso.vn/embed.js" async></script>
   </section>
 
   <!-- NHẬN ĐỊNH: dữ liệu trong data/ai-analysis.js, ẩn khi chưa có bài -->
   <section id="nhan-dinh" class="full-bleed" hidden>
+    <!-- Biểu đồ dự phòng của thẻ Robusta khi chưa đủ 20 phiên -->
+    <script type="module" src="https://widgets.tradingview-widget.com/w/vi_VN/tv-advanced-chart.js"></script>
     <div class="sec-head">
       <div>
         <p class="sec-kicker" id="aiMeta"></p>
@@ -386,6 +356,6 @@
 <script src="data/ai-prices.js"></script>
 <script src="data/robusta-prices.js"></script>
 <script src="data/youtube-videos.js"></script>
-<script src="assets/main.js?v=20270101b"></script>
+<script src="assets/main.js?v=20270102"></script>
 </body>
 </html>

@@ -552,7 +552,6 @@ function renderCommodityCalendar(){
     return {date:`${p.year}-${p.month}-${p.day}`,time:`${p.hour}:${p.minute}`};
   };
   const addDays=(day,count)=>new Date(Date.parse(day+'T00:00:00Z')+count*864e5).toISOString().slice(0,10);
-  const mondayOf=day=>addDays(day,-((new Date(day+'T00:00:00Z').getUTCDay()+6)%7));
   const format=(day,options)=>new Intl.DateTimeFormat('vi-VN',{...options,timeZone:'UTC'}).format(new Date(day+'T00:00:00Z'));
   const shortDate=day=>day.slice(8)+'/'+day.slice(5,7);
 
@@ -564,14 +563,16 @@ function renderCommodityCalendar(){
     const at=toInstant(day,time,report.zone||timeZone);
     return {...report,...vietnam(at),at};
   }).sort((a,b)=>a.at-b.at||(b.impact||0)-(a.impact||0)||a.order-b.order);
-  const firstWeek=mondayOf(events[0].date),lastWeek=mondayOf(events.at(-1).date);
-
-  const clampWeek=week=>week<firstWeek?firstWeek:week>lastWeek?lastWeek:week;
-  let today=vietnam(Date.now()).date,selected=today,week=clampWeek(mondayOf(today)),group='';
-  const visible=event=>event.holiday||!group||event.tags.includes(group);
+  const firstMonth=events[0].date.slice(0,7),lastMonth=events.at(-1).date.slice(0,7);
+  const addMonths=(month,count)=>{
+    const [year,number]=month.split('-').map(Number);
+    return new Date(Date.UTC(year,number-1+count)).toISOString().slice(0,7);
+  };
+  const clampMonth=month=>month<firstMonth?firstMonth:month>lastMonth?lastMonth:month;
+  let today=vietnam(Date.now()).date,selected=today,month=clampMonth(today.slice(0,7));
 
   const renderNext=()=>{
-    const next=events.find(event=>event.impact===3&&visible(event)&&event.at>Date.now());
+    const next=events.find(event=>event.impact===3&&event.at>Date.now());
     $('next').hidden=!next;
     if(!next)return;
     const minutes=Math.ceil((next.at-Date.now())/6e4),days=Math.floor(minutes/1440),hours=Math.floor(minutes%1440/60);
@@ -580,56 +581,53 @@ function renderCommodityCalendar(){
     $('next').innerHTML=`<span>Báo cáo quan trọng sắp tới</span><b>${escapeHTML(next.name)}</b><span>${next.allDay?'':next.time+' '}ngày ${shortDate(next.date)} · còn ${left}</span>`;
   };
   const eventHTML=event=>{
-    if(event.holiday)return `<article class="cal-event cal-holiday"><time>${event.time}</time><div><h4>${escapeHTML(event.name)}</h4><p>${escapeHTML(event.note)}</p></div></article>`;
+    if(event.holiday)return `<article class="cal-event"><h4>${escapeHTML(event.name)}</h4><p>${escapeHTML(event.note)}</p><div class="cal-meta"><time>${event.time}</time></div></article>`;
     const done=event.allDay?event.date<today:event.at<=Date.now();
-    return `<article class="cal-event${done?' is-done':''}${event.allDay?' cal-all-day':''}">
-      <time>${event.time}<small>${done?'Đã qua':event.allDay&&event.date===today?'Hôm nay':'Sắp tới'}</small></time>
-      <div>
-        <h4>${escapeHTML(event.name)}</h4>
-        <div class="cal-tags">${event.tags.map(tag=>`<span class="cal-tag" data-tag="${escapeHTML(tag)}">${escapeHTML(tag)}</span>`).join('')}</div>
-        <p>${escapeHTML(event.note)}</p>
-        <p class="cal-affects"><b>Ảnh hưởng:</b> ${escapeHTML(event.affects)}${event.url?` · <a href="${escapeHTML(event.url)}" target="_blank" rel="noopener noreferrer">Xem số liệu →</a>`:''}</p>
+    return `<article class="cal-event${done?' is-done':''}">
+      <h4>${escapeHTML(event.name)}</h4>
+      <p>${escapeHTML(event.note)}</p>
+      <p class="cal-affects"><b>Ảnh hưởng:</b> ${escapeHTML(event.affects)}${event.url?` · <a href="${escapeHTML(event.url)}" target="_blank" rel="noopener noreferrer">Xem số liệu →</a>`:''}</p>
+      <div class="cal-meta">
+        <time>${event.time}</time>${done?'Đã qua':event.allDay&&event.date===today?'Hôm nay':'Sắp tới'}
+        <span class="cal-impact cal-impact-${event.impact}">${impactLabels[event.impact]}</span>
+        <span class="cal-tags">${event.tags.map(tag=>`<span class="cal-tag" data-tag="${escapeHTML(tag)}">${escapeHTML(tag)}</span>`).join('')}</span>
       </div>
-      <span class="cal-impact cal-impact-${event.impact}">${impactLabels[event.impact]}</span>
     </article>`;
   };
+  const listHTML=list=>`<div class="cal-list">${list.map(eventHTML).join('')}</div>`;
+  const monthButton=(target,label,attributes='')=>`<button type="button" data-month="${target}"${target<firstMonth||target>lastMonth?' disabled':''} ${attributes}>${label}</button>`;
+  const monthLabel=value=>`Th${Number(value.slice(5))}/${value.slice(2,4)}`;
   const render=()=>{
     renderNext();
-    $('range').textContent=`${shortDate(week)} – ${shortDate(addDays(week,6))}/${addDays(week,6).slice(0,4)}`;
-    $('prev').disabled=week<=firstWeek;
-    $('following').disabled=week>=lastWeek;
-    root.querySelectorAll('[data-group]').forEach(button=>{
-      button.classList.toggle('active',button.dataset.group===group);
-      button.setAttribute('aria-pressed',button.dataset.group===group);
-    });
-    $('days').innerHTML=Array.from({length:7},(_,index)=>{
-      const day=addDays(week,index),list=events.filter(event=>event.date===day&&visible(event));
-      const high=list.some(event=>event.impact===3);
-      return `<button type="button" class="cal-day${day===today?' is-today':''}" data-date="${day}" aria-pressed="${day===selected}" aria-label="${format(day,{weekday:'long',day:'numeric',month:'long'})}${day===today?', hôm nay':''}, ${list.length} sự kiện${high?', có tin quan trọng':''}">
-        <small>${day===today?'Hôm nay':index===6?'CN':`Thứ ${index+2}`}</small><b>${Number(day.slice(8))}</b>
-        <span class="cal-count${high?' is-high':''}">${list.length||''}</span></button>`;
+    const before=addMonths(month,-1),after=addMonths(month,1);
+    $('months').innerHTML=monthButton(before,'‹','class="cal-arrow" aria-label="Tháng trước"')+monthButton(before,monthLabel(before))
+      +monthButton(month,monthLabel(month),'aria-current="true"')+monthButton(after,monthLabel(after))+monthButton(after,'›','class="cal-arrow" aria-label="Tháng sau"');
+    const first=month+'-01',length=new Date(Date.parse(after+'-01T00:00:00Z')-1).getUTCDate();
+    const offset=(new Date(first+'T00:00:00Z').getUTCDay()+6)%7;
+    $('days').innerHTML=Array.from({length},(_,index)=>{
+      const day=addDays(first,index),list=events.filter(event=>event.date===day&&!event.holiday);
+      const holiday=events.find(event=>event.date===day&&event.holiday),high=list.some(event=>event.impact===3);
+      const style=`${(index+offset)%7>4?' is-weekend':''}${holiday?' is-holiday':''}${day===today?' is-today':''}`;
+      return `<button type="button" class="cal-day${style}" data-date="${day}"${index?'':` style="grid-column:${offset+1}"`} aria-pressed="${day===selected}" aria-label="${format(day,{weekday:'long',day:'numeric',month:'long'})}${day===today?', hôm nay':''}${holiday?`, nghỉ ${escapeHTML(holiday.name)}`:''}, ${list.length} sự kiện${high?', có tin quan trọng':''}">
+        <b>${index+1}</b><span class="cal-count${high?' is-high':holiday&&!list.length?' is-off':''}">${list.length||(holiday?'Nghỉ':'')}</span></button>`;
     }).join('');
-    const list=events.filter(event=>event.date===selected&&visible(event));
+    const list=events.filter(event=>event.date===selected);
     $('title').textContent=(selected===today?'Hôm nay, ':'')+format(selected,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
     // Ngày trống: hiện luôn ngày kế tiếp có báo cáo.
-    const following=list.length?null:events.find(event=>event.date>selected&&visible(event))?.date;
-    $('events').innerHTML=(list.map(eventHTML).join('')||'<p class="cal-empty">Không có báo cáo nào trong ngày này.</p>')
-      +(following?`<h3 class="cal-following">Tiếp theo: ${format(following,{weekday:'long',day:'numeric',month:'long'})}</h3>${events.filter(event=>event.date===following&&visible(event)).map(eventHTML).join('')}`:'')
+    const following=list.length?null:events.find(event=>event.date>selected)?.date;
+    $('events').innerHTML=(list.length?listHTML(list):'<p class="cal-empty">Không có báo cáo nào trong ngày này.</p>')
+      +(following?`<h3 class="cal-following">Tiếp theo: ${format(following,{weekday:'long',day:'numeric',month:'long'})}</h3>${listHTML(events.filter(event=>event.date===following))}`:'')
       +(selected>detailedUntil?`<p class="cal-empty">Lịch chi tiết hiện có đến ${shortDate(detailedUntil)}/${detailedUntil.slice(0,4)}. Sau ngày này chưa có bán hàng xuất khẩu, NOPA, ISM, CCI và một số tin khác.</p>`:'');
   };
-  const goTo=day=>{selected=day;week=clampWeek(mondayOf(day));render()};
-  const moveWeek=count=>{
-    const start=addDays(week,count*7),end=addDays(start,6);
-    goTo(today>=start&&today<=end?today:events.find(event=>event.date>=start&&event.date<=end&&visible(event))?.date||start);
-  };
-
-  $('prev').addEventListener('click',()=>moveWeek(-1));
-  $('following').addEventListener('click',()=>moveWeek(1));
+  const goTo=day=>{selected=day;month=clampMonth(day.slice(0,7));render();root.querySelector('.cal-panel').scrollTop=0};
   $('today').addEventListener('click',()=>goTo(today));
   $('next').addEventListener('click',event=>goTo(event.currentTarget.dataset.date));
   root.addEventListener('click',event=>{
-    const chip=event.target.closest('[data-group]'),day=event.target.closest('.cal-day');
-    if(chip){group=chip.dataset.group;render()}
+    const target=event.target.closest('[data-month]')?.dataset.month,day=event.target.closest('.cal-day');
+    if(target&&target!==month){
+      goTo(today.startsWith(target)?today:events.find(event=>event.date.startsWith(target))?.date||target+'-01');
+      root.querySelector('[data-month][aria-current]').focus();
+    }
     if(day){
       goTo(day.dataset.date);
       root.querySelector(`.cal-day[data-date="${selected}"]`).focus();

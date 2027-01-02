@@ -103,80 +103,90 @@ nav.menu a:hover,nav.menu a.active{border-bottom-color:var(--red);color:var(--re
 .quote-change.down{background:color-mix(in srgb,var(--down) 10%,transparent);color:var(--down)}
 .quote-table .quote-narrow{display:none}
 .quote-foot{padding:12px 18px;border-top:1px solid var(--line)}
-.calendar-nav-btn{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--navy);font:inherit;font-size:23px;line-height:1;cursor:pointer}
-.calendar-nav-btn:hover:not(:disabled){background:var(--navy);border-color:var(--navy);color:#fff}
-.calendar-nav-btn:disabled{opacity:.35;cursor:default}
-/* Lịch kinh tế hàng hóa */
-.cal{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.cal-next{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;width:100%;padding:14px 22px;border:0;background:linear-gradient(120deg,#0b2743,#1a5a8a);color:#bcd6ea;font:inherit;font-size:13px;text-align:left;cursor:pointer}
+/* Lịch kinh tế hàng hóa: tin trong ngày bên trái, lịch tháng bên phải */
+.cal{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px -24px rgba(18,58,99,.25)}
+.cal-main{min-width:0}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:12px;border-bottom:2px solid var(--line)}
+.cal-head h2{color:var(--navy);font-size:25px;font-weight:900;letter-spacing:-.5px;white-space:nowrap}
+.cal-bar{display:flex;flex:1;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:8px 14px 8px 10px;border-radius:10px;background:rgba(21,155,176,.1)}
+.cal-next{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:2px 12px;min-width:0;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;text-align:right;cursor:pointer}
 .cal-next[hidden]{display:none}
-.cal-next b{color:#fff;font-size:14.5px}
-.cal-next span:last-child{margin-left:auto;color:#fff;font-weight:600}
+.cal-next b{color:var(--navy);font-size:13px}
+.cal-next span:last-child{color:var(--ink);font-weight:600}
 .cal-next:hover b{text-decoration:underline}
-.cal-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:16px 22px}
-.cal-week{display:flex;align-items:center;gap:10px;color:var(--navy);font-size:15px}
-.cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:solid var(--line);border-width:1px 0}
-.cal-day{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:12px 2px;border:0;border-right:1px solid var(--line);background:none;color:var(--muted);font:inherit;cursor:pointer}
-.cal-day:last-child{border-right:0}
-.cal-day small{font-size:11.5px;font-weight:600;white-space:nowrap}
-.cal-day b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--navy);font-size:17px}
-.cal-day:hover{background:rgba(21,155,176,.07)}
-.cal-day[aria-pressed="true"]{background:rgba(21,155,176,.13);box-shadow:inset 0 -3px 0 var(--teal)}
-.cal-day.is-today small{color:var(--red);font-weight:800}
-.cal-day.is-today b{background:#e11f24;color:#fff}
-.cal-day:focus-visible,.cal-next:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
-.cal-count{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:rgba(91,113,136,.18);color:var(--ink);font-size:11px;font-weight:700;line-height:20px;text-align:center}
-.cal-count:empty{visibility:hidden}
-.cal-count.is-high{background:#e11f24;color:#fff}
-.cal-panel{padding:18px 22px 10px}
-.cal-panel h3{color:var(--navy);font-size:16px;font-weight:800}
+.cal :is(button,.cal-panel):focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+.cal-panel{height:470px;margin-top:10px;padding-right:8px;overflow-y:auto}
+.cal-panel h3{color:var(--navy);font-size:14px;font-weight:800}
 .cal-panel h3::first-letter{text-transform:uppercase}
-.cal-panel .cal-following{margin-top:6px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
-.cal-event{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
-.cal-event:last-child{border-bottom:0}
-.cal-event time{color:var(--teal);font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
-.cal-event time small{display:block;margin-top:2px;color:var(--muted);font-size:11px;font-weight:600}
+.cal-panel .cal-following{margin-top:4px}
+.cal-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+.cal-event{display:flex;flex-direction:column;padding:6px 0;border-bottom:1px dashed var(--line)}
+.cal-event h4{color:var(--navy);font-size:13px;font-weight:700;line-height:1.35}
+.cal-event p{margin-top:2px;color:var(--muted);font-size:11.5px;line-height:1.4;text-align:left}
+.cal-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;margin-top:auto;padding-top:4px;color:var(--muted);font-size:11px}
+.cal-meta time{color:var(--teal);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
 .cal-event.is-done time{color:var(--muted)}
-.cal-event h4{color:var(--navy);font-size:14.5px;font-weight:700;line-height:1.45}
-.cal-event p{margin-top:4px;color:var(--muted);font-size:13px;line-height:1.55;text-align:left}
 .cal-affects b{color:var(--ink)}
-.cal-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.cal-tag{padding:2px 9px;border-radius:5px;background:#e6eef7;color:#123a63;font-size:11px;font-weight:700}
+.cal-side{display:flex;flex-direction:column;overflow:hidden;border-radius:12px;background:var(--bg)}
+.cal-months{display:flex;align-items:center;justify-content:space-between;padding:7px 8px;background:#123a63}
+.cal-months button{padding:7px 9px;border:1px solid transparent;border-radius:7px;background:none;color:#a9c3da;font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.cal-months button:hover:not(:disabled){color:#fff}
+.cal-months button[aria-current]{border-color:#fff;color:#fff}
+.cal-months button:disabled{opacity:.35;cursor:default}
+.cal-months .cal-arrow{color:#fff;font-size:20px;line-height:1}
+.cal-weekdays,.cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:0 10px;text-align:center}
+.cal-weekdays{padding-block:12px 4px;color:var(--muted);font-size:12px;font-weight:600}
+.cal-day{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:62px;padding:5px 0;border:0;border-radius:8px;background:none;color:var(--navy);font:inherit;cursor:pointer}
+.cal-day b{display:grid;place-items:center;width:29px;height:29px;border-radius:8px;font-size:14px}
+.cal-day.is-weekend{color:var(--muted)}
+.cal-day:hover b{background:rgba(21,155,176,.16)}
+.cal-day.is-holiday b{background:rgba(225,31,36,.15);color:var(--down)}
+.cal-day.is-today b{border-radius:50%;background:#123a63;color:#fff}
+.cal-day[aria-pressed="true"] b{box-shadow:0 0 0 2px var(--teal)}
+.cal-count{min-width:16px;padding:0 4px;border-radius:8px;background:rgba(91,113,136,.18);color:var(--ink);font-size:10px;font-weight:700;line-height:15px}
+.cal-count:empty{display:none}
+.cal-count.is-high{background:#e11f24;color:#fff}
+.cal-count.is-off{padding:0;background:none;color:var(--down)}
+.cal-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin-top:auto;padding:10px 10px 14px;color:var(--muted);font-size:11px}
+.cal-legend span::before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%;background:rgba(91,113,136,.45)}
+.cal-legend .is-holiday::before{border-radius:2px;background:rgba(225,31,36,.35)}
+.cal-legend .is-high::before{background:#e11f24}
+.cal-today{flex:none;padding:6px 13px;border:0;border-radius:99px;background:var(--red);color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.cal-tags{display:flex;flex-wrap:wrap;gap:4px}
+.cal-tag{padding:1px 6px;border-radius:4px;background:#e6eef7;color:#123a63;font-size:10px;font-weight:700}
 .cal-tag[data-tag="Nông sản"]{background:#e3f4e8;color:#14632f}
 .cal-tag[data-tag="NLCN"]{background:#f4e9dd;color:#74421a}
 .cal-tag[data-tag="Kim loại"]{background:#e4e8ee;color:#3b4a5c}
 .cal-tag[data-tag="Năng lượng"]{background:#fdeccb;color:#7a4a00}
 .cal-tag[data-tag="Địa chính trị"]{background:#f9e0ea;color:#8c1d4b}
 .cal-affects a{color:var(--teal);font-weight:700;white-space:nowrap}
-.cal-holiday time,.cal-all-day time{font-size:13px}
-.cal-impact{padding:4px 10px;border-radius:99px;background:rgba(91,113,136,.16);color:var(--ink);font-size:11px;font-weight:700;white-space:nowrap}
+.cal-impact{padding:2px 8px;border-radius:99px;background:rgba(91,113,136,.16);color:var(--ink);font-size:10px;font-weight:700;white-space:nowrap}
 .cal-impact-3{background:#e11f24;color:#fff}
 .cal-impact-2{background:#fef3e2;color:#8a4207}
 .cal-empty{padding:16px 0;color:var(--muted);font-size:13px}
 
 /* ===== SẢN PHẨM GIAO DỊCH ===== */
-.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.product-card{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:400px;padding:26px;border-radius:24px;overflow:hidden;color:#fff;background:#0b2743;box-shadow:0 18px 36px -18px rgba(11,39,67,.55);transition:transform .3s,box-shadow .3s}
+.product-row{display:grid;grid-template-columns:200px repeat(3,minmax(0,1fr));gap:20px;align-items:center}
+.product-title h2{color:var(--navy);font-size:26px;font-weight:900;line-height:1.2;letter-spacing:-.5px}
+.product-title h2 span{color:var(--teal)}
+.product-title a{display:inline-block;margin-top:8px;color:var(--teal);font-size:13px;font-weight:700}
+.product-card{position:relative;isolation:isolate;height:118px;padding:18px;border-radius:10px;overflow:hidden;color:#fff;background:#0b2743}
 .product-card img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .5s}
-/* Lớp phủ để chữ luôn đọc rõ trên ảnh */
-.product-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(11,39,67,.05) 15%,rgba(11,39,67,.82) 52%,rgba(7,26,46,.96))}
-.product-card h3{margin-bottom:14px;font-size:23px;font-weight:800;line-height:1.3;letter-spacing:-.3px}
-.product-card ul{display:grid;grid-template-columns:repeat(2,1fr);gap:15px 12px;list-style:none}
-.product-card li{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;white-space:nowrap}
-.product-card li svg{flex:none;width:26px;height:26px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
-.product-card::after{content:"→";position:absolute;top:20px;right:20px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(11,39,67,.6);font-size:17px;transition:.3s}
-.product-card:hover{transform:translateY(-6px);box-shadow:0 26px 44px -18px rgba(11,39,67,.7)}
+.product-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to right,rgba(7,26,46,.92),rgba(11,39,67,.6))}
+.product-card h3{font-size:17px;font-weight:800;line-height:1.3}
+.product-card p{margin-top:6px;color:#d5e3ef;font-size:12px;line-height:1.5;text-align:left}
 .product-card:hover img{transform:scale(1.06)}
-.product-card:hover::after{background:#fff;color:#0b2743}
 .product-card:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 @media(max-width:920px){
-  .product-card{min-height:380px;padding:20px}
-  .product-card ul{grid-template-columns:1fr;gap:11px}
-}
-@media(max-width:600px){
-  .product-grid{grid-template-columns:1fr;gap:14px}
-  .product-card{min-height:290px}
-  .product-card ul{grid-template-columns:repeat(2,1fr);gap:14px 12px}
+  .cal,.product-row{grid-template-columns:1fr}
+  /* Lịch tháng lên trước danh sách tin, để bấm ngày là thấy tin ngay bên dưới */
+  .cal-main{display:contents}
+  .cal-head{order:-2;min-width:0}
+  .cal-side{order:-1}
+  .cal-panel{margin-top:0}
+  .cal-panel{height:auto;padding-right:0;overflow:visible}
+  .product-row{gap:12px}
+  .product-card{height:auto;min-height:96px}
 }
 
 /* ===== SECTIONS ===== */
@@ -188,8 +198,6 @@ section{padding-block:32px;scroll-margin-top:56px}
 .sec-head a.more:hover{color:var(--red)}
 .sec-sub{font-size:14px;color:var(--muted);margin-top:6px;max-width:600px}
 .widget-frame{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.chart-frame{width:100%;height:560px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.silver-chart{display:block;width:100%;height:100%}
 
 /* Đoạn văn căn đều hai bên; tiêu đề, bảng và popup giữ nguyên */
 main p,main li,.foot-legal{text-align:justify}
@@ -467,8 +475,8 @@ main p,main li,.foot-legal{text-align:justify}
   .video-card:nth-child(3n){--tone:#93b8ff;--tint:#1d2c4a}
   .video-card:hover .video-icon{color:#0d1722}
   .hero-cta .btn.ghost:hover{background:#263b52}
-  .board-card,.calendar-nav-btn,
-  .widget-frame,.chart-frame,.margin-toolbar,.margin-table-wrap,.margin-search,
+  .board-card,
+  .widget-frame,.margin-toolbar,.margin-table-wrap,.margin-search,
   .article-detail,.article-attachment,.modal,.field input{background-color:var(--card);color:var(--ink)}
   .board-card,.article-detail,.modal{box-shadow:0 12px 34px rgba(0,0,0,.24)}
   .board-card .bar{background:#263d56}
@@ -494,7 +502,6 @@ main p,main li,.foot-legal{text-align:justify}
   .modal-overlay{background:rgba(0,0,0,.76)}
   .field input{border-color:#40546a}
   .modal-success .ok{background:#1b3b30;color:#83dfac}
-  .calendar-nav-btn:hover:not(:disabled){background:#304b68;border-color:#304b68;color:#fff}
   .cta{background:linear-gradient(120deg,#091421,#162d45 55%,#164451)}
   @media(max-width:920px){
     nav.menu{background:#111d2b;border-color:#304256}
@@ -596,11 +603,6 @@ footer h4{color:#fff;font-size:13.5px;font-weight:700;margin:0 0 10px;line-heigh
   .btn.quick-margin-link{display:inline-block;margin-left:auto;padding:8px 12px;font-size:12.5px;white-space:nowrap}
   .nav .btn{padding:9px 14px;font-size:13px}
 
-  .cal-toolbar{padding:14px 16px}
-  .cal-next{padding:14px 16px}
-  .cal-next span:last-child{margin-left:0}
-  .cal-panel{padding:16px 16px 6px}
-  .chart-frame{height:440px}
   .card-slider{grid-auto-columns:calc((100% - 20px)/2)}
   .market-list,.promo .card-slider{grid-auto-columns:100%}
 
@@ -613,10 +615,13 @@ footer h4{color:#fff;font-size:13.5px;font-weight:700;margin:0 0 10px;line-heigh
   .hero-cta .btn{width:100%;text-align:center}
   .eyebrow{font-size:10px;letter-spacing:.8px}
   .logo-img{width:58px}
-  .cal-day small{font-size:10px}
-  .cal-event{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}
-  .cal-event time small{display:inline;margin-left:8px}
-  .cal-event>div{grid-column:1/-1;grid-row:2}
+  .cal{gap:20px;padding:16px}
+  .cal-head{flex-direction:column;align-items:stretch;gap:10px}
+  .cal-next{justify-content:flex-start;text-align:left}
+    .cal-list{grid-template-columns:1fr}
+  .cal-event{padding:13px 0}
+  .cal-event h4{font-size:14.5px}
+  .cal-event p{font-size:13px}
   .quote-table .quote-wide{display:none}
   .quote-table .quote-narrow{display:table-cell}
   .quote-table th.quote-narrow{width:42%;white-space:normal}
