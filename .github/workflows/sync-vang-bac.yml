@@ -1,0 +1,43 @@
+name: Sync gold and silver prices
+
+on:
+  schedule:
+    # Mỗi giờ từ 08:17 đến 18:17 giờ Việt Nam, lúc các thương hiệu đổi giá.
+    - cron: "17 1-11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Test sync
+        run: python -m unittest test_sync_vang_bac
+
+      - name: Fetch prices
+        env:
+          NHIPSO_SECRET_KEY: ${{ secrets.NHIPSO_SECRET_KEY }}
+        run: python sync_vang_bac.py
+
+      - name: Commit changed prices
+        run: |
+          [ -d data/vang-bac ] && git add data/vang-bac
+          if git diff --cached --quiet; then
+            echo "Prices are unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: sync gold and silver prices"
+          git pull --rebase
+          git push
